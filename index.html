@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <meta name="description" content="Zarra — o‘qishni boshlashni osonlashtiradigan mikro-mutolaa va diqqat vositasi." />
+  <title>Zarra — kichik mutolaa, haqiqiy siljish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #fffefa;
+      --surface-2: #f0eee8;
+      --ink: #242923;
+      --muted: #6f766e;
+      --line: #e4e2da;
+      --accent: #a85e26;
+      --accent-strong: #8c4c20;
+      --accent-soft: #f2e8dc;
+      --green: #426b58;
+      --green-soft: #e7eee8;
+      --shadow: 0 14px 40px rgba(35, 39, 33, .07);
+      --shadow-lg: 0 24px 70px rgba(27, 32, 28, .17);
+      --radius: 22px;
+      --reader-font: 19px;
+    }
+    body.dark {
+      --bg: #171a18;
+      --surface: #202521;
+      --surface-2: #282e29;
+      --ink: #edf0e9;
+      --muted: #b1b9af;
+      --line: #394139;
+      --accent: #e0a06b;
+      --accent-strong: #f0b684;
+      --accent-soft: #3a2c22;
+      --green: #a5c4ae;
+      --green-soft: #293a30;
+      --shadow: 0 14px 40px rgba(0,0,0,.20);
+      --shadow-lg: 0 24px 70px rgba(0,0,0,.45);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; transition: background .25s, color .25s; }
+    body.no-scroll { overflow: hidden; }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 62%, transparent); outline-offset: 3px; }
+    .container { width: min(1140px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 91%, transparent); backdrop-filter: blur(16px); }
+    .nav { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 180px; }
+    .brand-mark { height: 37px; width: 37px; border: 1.5px solid var(--accent); border-radius: 12px 12px 12px 4px; color: var(--accent); display: grid; place-items: center; font-family: 'Literata', Georgia, serif; font-size: 23px; line-height: 1; transform: rotate(-3deg); }
+    .brand-name { display: block; font-size: 17px; font-weight: 700; letter-spacing: -.045em; }
+    .brand-note { display: block; margin-top: 1px; color: var(--muted); font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 29px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a.active { color: var(--accent-strong); position: relative; }
+    .nav-links a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -9px; height: 2px; border-radius: 2px; background: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 9px; }
+    .view-panel { display: none; min-height: calc(100vh - 152px); }
+    .view-panel.active { display: block; animation: view-enter .2s ease both; }
+    @keyframes view-enter { from { opacity: .65; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .today-pill { padding: 8px 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .today-pill b { color: var(--ink); font-weight: 700; }
+    .icon-btn { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 17px; border-radius: 12px; border: 1px solid transparent; font-size: 12px; font-weight: 700; transition: transform .18s, background .18s, border-color .18s, color .18s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #fffaf5; background: var(--accent); box-shadow: 0 8px 19px color-mix(in srgb, var(--accent) 22%, transparent); }
+    .btn-primary:hover { background: var(--accent-strong); }
+    .btn-secondary { color: var(--ink); background: var(--surface); border-color: var(--line); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-quiet { color: var(--muted); background: transparent; border-color: transparent; padding-inline: 10px; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .hero { padding: 66px 0 52px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 80% 6%, color-mix(in srgb, var(--accent-soft) 82%, transparent), transparent 42%); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(440px, 1.05fr); align-items: center; gap: 50px; min-width: 0; }
+    .hero-grid > * { min-width: 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--green); text-transform: uppercase; letter-spacing: .13em; font-size: 9px; font-weight: 700; }
+    .eyebrow::before { content: ''; display: inline-block; width: 19px; height: 1px; background: var(--green); }
+    h1, h2, h3, .serif { font-family: 'Literata', Georgia, serif; font-weight: 500; }
+    h1 { max-width: 560px; margin: 18px 0 17px; font-size: clamp(42px, 5.2vw, 66px); letter-spacing: -.055em; line-height: 1.06; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .hero-copy > p { max-width: 470px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .hero-footnote { display: flex; align-items: center; gap: 9px; margin-top: 29px; color: var(--muted); font-size: 10px; }
+    .hero-footnote span:first-child { width: 27px; height: 27px; display: grid; place-items: center; color: var(--green); background: var(--green-soft); border-radius: 9px; font-size: 13px; }
+    .matcher { position: relative; width: 100%; min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 23px; background: var(--surface); box-shadow: var(--shadow); }
+    .matcher-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+    .matcher-top h2 { margin: 0; font-size: 21px; letter-spacing: -.03em; }
+    .matcher-top p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .step-label { padding: 6px 9px; border-radius: 7px; background: var(--surface-2); color: var(--muted); font-size: 9px; font-weight: 700; white-space: nowrap; }
+    .field-label { display: block; margin-bottom: 10px; color: var(--ink); font-size: 11px; font-weight: 700; }
+    .choice-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 21px; }
+    .choice { min-height: 59px; padding: 10px 9px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); text-align: left; transition: border-color .18s, background .18s, transform .18s; }
+    .choice:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .choice.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    .choice b { display: block; font-size: 12px; }
+    .choice small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.35; }
+    .focus-choices { grid-template-columns: repeat(3, 1fr); }
+    .focus-choice { min-height: 77px; }
+    .focus-choice .choice-icon { display: block; margin-bottom: 5px; font-size: 15px; }
+    .matcher-submit { width: 100%; margin-top: 2px; }
+    .match-area { min-width: 0; padding-top: 18px; }
+    .match-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
+    .match-heading strong { font-size: 11px; }
+    .match-heading span { color: var(--muted); font-size: 9px; }
+    .match-primary { padding: 15px; border-radius: 15px; border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line)); background: linear-gradient(120deg, var(--accent-soft), var(--surface)); display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
+    /* Minimalist physical-book silhouette used throughout the app. */
+    .book-mark { --cover-tint: color-mix(in srgb, var(--book-color, #857b69) 20%, var(--surface)); height: 84px; width: 64px; flex: 0 0 auto; padding: 9px 7px 8px 12px; display: flex; flex-direction: column; justify-content: space-between; position: relative; isolation: isolate; overflow: visible; border: 1px solid color-mix(in srgb, var(--book-color, #857b69) 34%, var(--line)); border-radius: 4px 7px 7px 4px; color: var(--ink); background: linear-gradient(145deg, color-mix(in srgb, var(--cover-tint) 94%, white), var(--cover-tint)); box-shadow: 3px 6px 12px rgba(29,34,29,.12), inset 0 1px rgba(255,255,255,.55); }
+    body.dark .book-mark { --cover-tint: color-mix(in srgb, var(--book-color, #857b69) 29%, var(--surface)); box-shadow: 3px 6px 13px rgba(0,0,0,.27), inset 0 1px rgba(255,255,255,.07); }
+    .book-mark::before { content: ''; position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; width: 8px; border-radius: 3px 0 0 3px; background: linear-gradient(90deg, color-mix(in srgb, var(--book-color, #857b69) 46%, #252720), color-mix(in srgb, var(--book-color, #857b69) 24%, transparent)); border-right: 1px solid rgba(0,0,0,.12); box-shadow: inset -1px 0 rgba(255,255,255,.2); pointer-events: none; }
+    .book-mark::after { content: ''; position: absolute; z-index: 3; right: -4px; top: 3px; bottom: 3px; width: 4px; border-radius: 0 2px 2px 0; background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--surface) 90%, var(--ink)) 0 1px, color-mix(in srgb, var(--line) 85%, var(--surface)) 1px 2px); box-shadow: 1px 2px 2px rgba(0,0,0,.10); pointer-events: none; }
+    .book-mark span { position: relative; z-index: 1; min-width: 0; }
+    .book-mark .cover-stamp { display: block; overflow: hidden; margin-left: 3px; color: var(--muted); font-size: 5.5px; font-weight: 800; letter-spacing: .10em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+    .book-mark .cover-copy { display: flex; flex: 1; min-height: 0; margin-left: 3px; align-items: flex-start; justify-content: center; }
+    .book-mark .cover-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-family: 'Literata', Georgia, serif; font-size: 10px; line-height: 1.18; font-weight: 600; letter-spacing: -.025em; }
+    .book-mark .cover-meta { display: block; overflow: hidden; margin-left: 3px; color: var(--muted); font-size: 5.2px; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
+    .match-copy { min-width: 0; }
+    .match-kicker { color: var(--accent-strong); font-size: 8px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .match-copy h3 { margin: 4px 0 2px; font-size: 18px; line-height: 1.25; }
+    .match-author { color: var(--muted); font-size: 9px; }
+    .match-reason { margin: 8px 0 10px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .match-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .match-actions .btn { padding: 8px 11px; border-radius: 9px; font-size: 10px; }
+    .alternatives { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+    .alternative { min-width: 0; padding: 10px 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); text-align: left; color: var(--ink); }
+    .recommendation-strip { position: relative; width: auto; min-width: 0; height: 330px; margin: 18px -18px 0; overflow: hidden; isolation: isolate; }
+    .recommendation-strip::before, .recommendation-strip::after { content: ''; position: absolute; top: 0; bottom: 0; width: 38px; z-index: 4; pointer-events: none; }
+    .recommendation-strip::before { left: 0; background: linear-gradient(90deg, var(--surface), transparent); }
+    .recommendation-strip::after { right: 0; background: linear-gradient(270deg, var(--surface), transparent); }
+    .recommendation-track { display: flex; align-items: center; width: max-content; padding: 40px 0 50px; animation: recommendation-drift 42s linear infinite; will-change: transform; }
+    .recommendation-set { display: flex; align-items: center; gap: 18px; padding: 0 18px 0 6px; transform: rotate(-8deg); transform-origin: center center; }
+    .recommendation-strip:hover .recommendation-track, .recommendation-strip:focus-within .recommendation-track { animation-play-state: paused; }
+    .recommendation-chip { position: relative; isolation: isolate; display: flex; flex: 0 0 auto; flex-direction: column; justify-content: space-between; gap: 10px; width: 156px; height: 222px; padding: 17px 13px 14px 19px; border: 1px solid color-mix(in srgb, var(--book-color, #857b69) 34%, var(--line)); border-radius: 4px 8px 8px 4px; background: linear-gradient(145deg, color-mix(in srgb, var(--book-color, #857b69) 20%, var(--surface)), color-mix(in srgb, var(--book-color, #857b69) 13%, var(--surface))); color: var(--ink); text-align: left; box-shadow: 4px 8px 15px rgba(29,34,29,.12), inset 0 1px rgba(255,255,255,.5); transform: translateY(0); transition: transform .2s, border-color .2s, box-shadow .2s, background .2s; }
+    body.dark .recommendation-chip { background: linear-gradient(145deg, color-mix(in srgb, var(--book-color, #857b69) 31%, var(--surface)), color-mix(in srgb, var(--book-color, #857b69) 22%, var(--surface))); box-shadow: 4px 8px 15px rgba(0,0,0,.27), inset 0 1px rgba(255,255,255,.05); }
+    .recommendation-chip::before { content: ''; position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; width: 11px; border-radius: 3px 0 0 3px; background: linear-gradient(90deg, color-mix(in srgb, var(--book-color, #857b69) 48%, #262923), color-mix(in srgb, var(--book-color, #857b69) 22%, transparent)); border-right: 1px solid rgba(0,0,0,.13); box-shadow: inset -1px 0 rgba(255,255,255,.2); pointer-events: none; }
+    .recommendation-chip::after { content: ''; position: absolute; z-index: 3; right: -5px; top: 4px; bottom: 4px; width: 5px; border-radius: 0 2px 2px 0; background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--surface) 90%, var(--ink)) 0 1px, color-mix(in srgb, var(--line) 85%, var(--surface)) 1px 2px); box-shadow: 1px 2px 2px rgba(0,0,0,.10); pointer-events: none; }
+    .recommendation-chip:hover, .recommendation-chip:focus-visible { transform: translateY(-6px) scale(1.025); border-color: var(--accent); box-shadow: 5px 12px 22px rgba(29,34,29,.17); }
+    .recommendation-chip.is-primary { width: 168px; height: 240px; border-color: color-mix(in srgb, var(--accent) 64%, var(--line)); background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 20%, var(--surface)), color-mix(in srgb, var(--book-color, #857b69) 15%, var(--surface))); box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 18%, transparent), inset 0 1px rgba(255,255,255,.55); }
+    body.dark .recommendation-chip.is-primary { background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 24%, var(--surface)), color-mix(in srgb, var(--book-color, #857b69) 28%, var(--surface))); }
+    .recommendation-chip .chip-rank { display: block; overflow: hidden; margin-left: 5px; color: var(--accent-strong); font-size: 8px; font-weight: 800; letter-spacing: .10em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+    .recommendation-chip .chip-title { display: -webkit-box; overflow: hidden; margin: 0 0 0 5px; -webkit-box-orient: vertical; -webkit-line-clamp: 4; font-family: 'Literata', Georgia, serif; font-size: 21px; font-weight: 500; line-height: 1.18; letter-spacing: -.035em; overflow-wrap: anywhere; }
+    .recommendation-chip .chip-meta { display: block; overflow: hidden; margin-left: 5px; padding-top: 9px; border-top: 1px solid color-mix(in srgb, var(--ink) 13%, transparent); color: var(--muted); font-size: 9px; line-height: 1.35; white-space: nowrap; text-overflow: ellipsis; }
+    @keyframes recommendation-drift { from { transform: translate3d(-50%,0,0); } to { transform: translate3d(0,0,0); } }
+    @media (prefers-reduced-motion: reduce) { .recommendation-track { animation: none; transform: none; } .recommendation-set[aria-hidden="true"] { display: none; } .recommendation-chip { transition: none; } }
+    .alternative:hover { border-color: var(--accent); }
+    .alternative b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+    .alternative small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .match-placeholder { padding: 18px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .section { padding: 69px 0; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 25px; }
+    .section-kicker { margin-bottom: 8px; color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .section-heading h2 { margin: 0; font-size: clamp(27px, 3vw, 36px); line-height: 1.15; letter-spacing: -.04em; }
+    .section-heading p { max-width: 510px; margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .barrier-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; align-items: stretch; }
+    .barrier-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .barrier-card { position: relative; min-height: 117px; padding: 16px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); color: var(--ink); text-align: left; transition: border-color .18s, transform .18s, box-shadow .18s; }
+    .barrier-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .barrier-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .barrier-icon { display: block; margin-bottom: 11px; font-size: 16px; }
+    .barrier-card b { display: block; font-size: 11px; }
+    .barrier-card small { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; line-height: 1.45; }
+    .barrier-count { position: absolute; top: 13px; right: 13px; padding: 4px 7px; border-radius: 7px; color: var(--muted); background: var(--surface-2); font-size: 8px; }
+    .strategy-panel { display: flex; flex-direction: column; padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface-2); }
+    .strategy-label { color: var(--green); font-size: 8px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .strategy-panel h3 { margin: 12px 0 7px; font-size: 19px; line-height: 1.2; }
+    .strategy-panel p { margin: 0 0 14px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .strategy-step { display: flex; gap: 9px; align-items: start; padding: 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); margin-top: auto; }
+    .strategy-step span { color: var(--green); font-size: 13px; }
+    .strategy-step b { display: block; font-size: 10px; }
+    .strategy-step small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.5; }
+    .strategy-panel .btn { margin-top: 12px; width: 100%; font-size: 10px; }
+    .data-table-block { margin-top: 34px; }
+    .table-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 12px; }
+    .table-heading h3 { margin: 0; font-size: 20px; letter-spacing: -.025em; }
+    .table-heading p { margin: 0; color: var(--muted); font-size: 9px; }
+    .table-scroll { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+    .data-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .data-table th { padding: 12px 13px; background: var(--surface-2); color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .035em; white-space: nowrap; }
+    .data-table td { padding: 12px 13px; border-top: 1px solid var(--line); color: var(--ink); font-size: 10px; line-height: 1.55; vertical-align: top; }
+    .data-table tbody tr:hover { background: color-mix(in srgb, var(--accent-soft) 35%, var(--surface)); }
+    .barrier-table { min-width: 760px; }
+    .barrier-table th:first-child { width: 20%; }
+    .barrier-table th:nth-child(2) { width: 27%; }
+    .barrier-table th:nth-child(3) { width: 38%; }
+    .barrier-table td:first-child { font-weight: 700; }
+    .table-count { display: inline-flex; min-width: 28px; justify-content: center; padding: 4px 7px; border-radius: 7px; background: var(--surface-2); color: var(--muted); font-size: 9px; font-variant-numeric: tabular-nums; }
+    .library-tools { display: flex; align-items: center; justify-content: space-between; gap: 13px; margin: 20px 0 13px; }
+    .library-tool-right { display: flex; align-items: center; gap: 13px; }
+    .view-toggle { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+    .view-toggle-btn { padding: 7px 10px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 9px; font-weight: 700; }
+    .view-toggle-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .library-table-wrap { margin-top: 19px; }
+    .library-table { min-width: 790px; }
+    .library-table th, .library-table td { padding: 11px 12px; }
+    .library-book-title { font-weight: 700; }
+    .library-book-sub { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; }
+    .progress-state { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .progress-state::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+    .progress-state.started::before { background: var(--accent); }
+    .progress-state.done::before { background: var(--green); }
+    .table-action { padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--accent-strong); font-size: 9px; font-weight: 700; white-space: nowrap; }
+    .table-action:hover { border-color: var(--accent); }
+    .search-box { position: relative; width: min(360px, 100%); }
+    .search-box span { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 13px; }
+    .search-box input { height: 42px; width: 100%; padding: 0 14px 0 38px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); font-size: 11px; }
+    .result-count { color: var(--muted); font-size: 10px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 9px; }
+    .filter-chip, .tag-chip { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 9px; transition: .18s; }
+    .filter-chip:hover, .tag-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-chip.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .tag-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); }
+    .book-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 19px; }
+    .library-card { min-width: 0; padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); transition: transform .18s, border-color .18s, box-shadow .18s; }
+    .library-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow); }
+    .library-card-top { display: flex; align-items: start; gap: 11px; }
+    .library-card .book-mark { flex: 0 0 68px; width: 68px; height: 100px; padding: 10px 6px 8px 10px; }
+    .library-card .book-mark .cover-stamp { font-size: 5px; }
+    .library-card .book-mark .cover-title { font-size: 10px; }
+    .library-card .book-mark .cover-meta { font-size: 4.8px; }
+    .library-main { min-width: 0; }
+    .library-category { color: var(--green); font-size: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
+    .library-card h3 { margin: 5px 0 3px; font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+    .library-author { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.45; }
+    .library-summary { min-height: 48px; margin: 12px 0 11px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .mini-tag { padding: 4px 7px; border-radius: 6px; background: var(--surface-2); color: var(--muted); font-size: 8px; }
+    .library-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .library-time { color: var(--muted); font-size: 9px; }
+    .text-button { padding: 5px 0; border: 0; background: transparent; color: var(--accent-strong); font-size: 9px; font-weight: 800; }
+    .text-button:hover { text-decoration: underline; }
+    .empty-state { grid-column: 1/-1; padding: 30px; text-align: center; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: 11px; }
+    .library-note { margin-top: 18px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .principle { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .principle span { color: var(--accent); font-size: 17px; }
+    .principle h3 { margin: 10px 0 6px; font-size: 16px; }
+    .principle p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0 35px; color: var(--muted); font-size: 9px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .footer-brand { color: var(--ink); font-weight: 800; font-size: 14px; }
+
+    /* Dialogs */
+    .overlay { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(20,24,21,.58); backdrop-filter: blur(7px); }
+    .overlay.open { display: flex; animation: fade-in .18s ease both; }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    .dialog { position: relative; width: min(720px, 100%); max-height: min(88vh, 850px); overflow: auto; padding: 27px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); animation: rise-in .2s ease both; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(9px) scale(.99); } to { opacity: 1; transform: none; } }
+    .dialog-narrow { width: min(560px, 100%); }
+    .dialog-close { position: sticky; float: right; top: 0; z-index: 2; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--muted); }
+    .dialog h2 { margin: 2px 44px 7px 0; font-size: 27px; letter-spacing: -.04em; }
+    .dialog-intro { margin: 0 0 21px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .detail-layout { display: grid; grid-template-columns: 110px 1fr; gap: 19px; align-items: start; }
+    .detail-layout > .book-mark { width: 110px; height: 150px; padding: 13px 10px 11px 15px; }
+    .detail-layout > .book-mark .cover-stamp { font-size: 7px; }
+    .detail-layout > .book-mark .cover-title { font-size: 18px; }
+    .detail-layout > .book-mark .cover-meta { font-size: 7px; }
+    .detail-content h2 { margin: 3px 0 4px; }
+    .detail-author { color: var(--muted); font-size: 10px; }
+    .detail-summary { margin: 14px 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
+    .detail-meta { display: flex; flex-wrap: wrap; gap: 7px; margin: 11px 0 15px; }
+    .meta-pill { padding: 6px 8px; border-radius: 7px; background: var(--surface-2); color: var(--muted); font-size: 9px; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .source-caption { display: block; margin-top: 9px; color: var(--muted); font-size: 9px; line-height: 1.5; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .form-field { min-width: 0; }
+    .form-field.full { grid-column: 1/-1; }
+    .form-field label { display: block; margin-bottom: 6px; color: var(--ink); font-size: 10px; font-weight: 700; }
+    .form-field input, .form-field textarea, .form-field select { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 11px; }
+    .form-field textarea { min-height: 90px; resize: vertical; line-height: 1.6; }
+    .form-help { display: block; margin-top: 5px; color: var(--muted); font-size: 8px; line-height: 1.5; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 17px; }
+
+    /* Reader */
+    .reader-overlay { padding: 0; }
+    .reader-shell { --reader-bg: #fffefa; --reader-ink: #292b26; --reader-muted: #747a70; --reader-line: #e7e2d8; position: relative; width: min(100%, 1160px); height: 100%; max-height: 100vh; display: flex; flex-direction: column; background: var(--reader-bg); color: var(--reader-ink); box-shadow: var(--shadow-lg); overflow: hidden; }
+    .reader-shell[data-theme="sepia"] { --reader-bg: #f1e7d4; --reader-ink: #4b3c2d; --reader-muted: #81705c; --reader-line: #ddcfb9; }
+    .reader-shell[data-theme="dark"] { --reader-bg: #1c211e; --reader-ink: #edf0e9; --reader-muted: #aeb9ad; --reader-line: #39443a; }
+    .reader-header { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 0 25px; border-bottom: 1px solid var(--reader-line); }
+    .reader-brand { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+    .reader-brand b { font-size: 13px; }
+    .reader-brand small { display: block; color: var(--reader-muted); font-size: 8px; }
+    .reader-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--reader-muted); font-size: 10px; }
+    .reader-tools { display: flex; align-items: center; gap: 6px; }
+    .reader-tool { min-width: 33px; height: 32px; padding: 0 9px; border: 1px solid var(--reader-line); border-radius: 8px; background: transparent; color: var(--reader-ink); font-size: 10px; }
+    .reader-tool:hover, .reader-tool.active { border-color: var(--accent); color: var(--accent-strong); }
+    .reader-progress-track { height: 3px; background: var(--reader-line); }
+    .reader-progress-track span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+    .reader-scroll { flex: 1; overflow: auto; overscroll-behavior: contain; scroll-behavior: smooth; }
+    .reading-page { width: min(690px, calc(100% - 44px)); margin: 0 auto; padding: 48px 0 70px; }
+    .reader-overline { color: var(--reader-muted); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    .reading-page h1 { margin: 13px 0 9px; max-width: none; color: var(--reader-ink); font-family: 'Literata', Georgia, serif; font-size: calc(var(--reader-font) * 1.9); line-height: 1.17; letter-spacing: -.04em; }
+    .reader-byline { margin: 0 0 22px; color: var(--reader-muted); font-size: 10px; }
+    .reader-demo-note { padding: 10px 12px; border-left: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--reader-muted); font-size: 9px; line-height: 1.55; }
+    .chapter-heading { margin: 32px 0 16px; font-family: 'Literata', Georgia, serif; font-size: calc(var(--reader-font) * 1.3); line-height: 1.3; }
+    .reading-page p { margin: 0 0 1.25em; color: var(--reader-ink); font-family: 'Literata', Georgia, serif; font-size: var(--reader-font); line-height: 1.85; }
+    .reader-end { margin-top: 36px; padding-top: 23px; border-top: 1px solid var(--reader-line); }
+    .chapter-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 28px; }
+    .chapter-actions .btn { font-size: 10px; }
+    .reflection { padding: 18px; border: 1px solid var(--reader-line); border-radius: 14px; background: color-mix(in srgb, var(--reader-ink) 3%, var(--reader-bg)); }
+    .reflection-kicker { color: var(--accent-strong); font-size: 8px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .reflection h2 { margin: 7px 0; font-family: 'Literata', Georgia, serif; font-size: 20px; font-weight: 500; }
+    .reflection-question { color: var(--reader-muted) !important; font-family: 'DM Sans', sans-serif !important; font-size: 11px !important; line-height: 1.6 !important; }
+    .reflection textarea { width: 100%; min-height: 72px; padding: 11px; border: 1px solid var(--reader-line); border-radius: 9px; background: var(--reader-bg); color: var(--reader-ink); font-family: 'DM Sans', sans-serif; font-size: 11px; resize: vertical; }
+    .reflection-bottom { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: 8px; color: var(--reader-muted); font-size: 8px; }
+    .peer-thoughts { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--reader-line); }
+    .peer-thoughts b { display: block; margin-bottom: 8px; font-family: 'DM Sans', sans-serif; font-size: 9px; }
+    .peer-thoughts p { margin: 5px 0; color: var(--reader-muted); font-family: 'DM Sans', sans-serif; font-size: 9px; line-height: 1.55; }
+    .reader-footer { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 13px; padding: 0 24px; border-top: 1px solid var(--reader-line); color: var(--reader-muted); font-size: 9px; }
+    .focus-controls { display: flex; align-items: center; gap: 6px; }
+    .focus-status { min-width: 63px; color: var(--reader-ink); font-size: 10px; font-variant-numeric: tabular-nums; }
+    .toast { position: fixed; z-index: 120; left: 50%; bottom: 25px; transform: translate(-50%, 14px); opacity: 0; pointer-events: none; max-width: min(460px, calc(100% - 30px)); padding: 12px 17px; border-radius: 11px; background: #27352d; color: #f5f7f0; box-shadow: var(--shadow-lg); font-size: 11px; line-height: 1.5; transition: .22s; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero-copy { max-width: 720px; }
+      .matcher { max-width: 740px; }
+      .book-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .nav-links { gap: 17px; }
+      .barrier-layout { grid-template-columns: 1fr 280px; }
+    }
+    @media (min-width: 701px) and (max-width: 820px) {
+      .nav { gap: 12px; }
+      .brand { min-width: 125px; }
+      .nav-links { gap: 12px; font-size: 10px; }
+      .today-pill { display: none; }
+      .nav-actions { flex: 0 0 auto; gap: 6px; }
+      .nav-actions .btn { padding: 9px 10px; font-size: 10px; white-space: nowrap; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 30px, 560px); }
+      .nav { height: auto; min-height: 64px; flex-wrap: wrap; padding: 9px 0 10px; row-gap: 10px; }
+      .nav-links { display: flex; order: 3; flex: 1 0 100%; justify-content: space-between; gap: 8px; padding: 0 2px; font-size: 10px; }
+      .nav-links a.active::after { bottom: -5px; }
+      .brand { min-width: 0; }
+      .today-pill { display: none; }
+      .nav-actions .btn { padding: 10px 11px; font-size: 10px; }
+      .view-panel { min-height: calc(100vh - 130px); }
+      .hero { padding: 46px 0 38px; }
+      h1 { font-size: clamp(39px, 11vw, 56px); }
+      .hero-grid { gap: 25px; }
+      .matcher { padding: 17px; }
+      .recommendation-strip { height: 286px; margin-inline: -12px; }
+      .recommendation-chip { width: 142px; height: 202px; padding: 15px 11px 12px 17px; }
+      .recommendation-chip.is-primary { width: 152px; height: 218px; }
+      .recommendation-chip .chip-title { font-size: 18px; }
+      .focus-choice { min-height: 84px; }
+      .section { padding: 49px 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 12px; }
+      .table-heading { align-items: start; flex-direction: column; gap: 6px; }
+      .library-tools { align-items: stretch; flex-direction: column; }
+      .library-tool-right { justify-content: space-between; }
+      .barrier-layout { grid-template-columns: 1fr; }
+      .strategy-panel { min-height: 210px; }
+      .book-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+      .library-card { padding: 12px; }
+      .library-card .book-mark { width: 58px; flex-basis: 58px; height: 86px; padding: 8px 5px 7px 9px; }
+      .library-card .book-mark .cover-title { font-size: 8px; }
+      .library-card .book-mark .cover-stamp { font-size: 4.4px; }
+      .library-card .book-mark .cover-meta { font-size: 4px; }
+      .library-summary { min-height: 65px; }
+      .principles { grid-template-columns: 1fr; }
+      .footer-row { align-items: start; flex-direction: column; }
+      .reader-header { flex-wrap: wrap; justify-content: space-between; padding: 10px 13px; gap: 7px; }
+      .reader-brand { min-width: 0; }
+      .reader-title { order: 3; width: 100%; }
+      .reader-tools { gap: 4px; }
+      .reader-tool { min-width: 29px; height: 29px; padding: 0 7px; }
+      .reading-page { width: min(100% - 34px, 620px); padding: 30px 0 54px; }
+      .reader-footer { padding: 8px 12px; min-height: 58px; }
+      .focus-controls { gap: 4px; }
+      .focus-controls .reader-tool { font-size: 8px; }
+      .reader-status-label { display: none; }
+      .dialog { padding: 21px 17px; }
+      .detail-layout { grid-template-columns: 80px 1fr; gap: 13px; }
+      .detail-layout > .book-mark { width: 80px; height: 112px; }
+      .detail-layout > .book-mark .cover-title { font-size: 14px; }
+    }
+    @media (max-width: 430px) {
+      .choice-row { gap: 5px; }
+      .choice { padding: 9px 7px; }
+      .choice b { font-size: 10px; }
+      .choice small { font-size: 8px; }
+      .match-primary { grid-template-columns: 54px 1fr; padding: 11px; gap: 10px; }
+      .match-primary .book-mark { width: 54px; height: 74px; }
+      .alternatives { gap: 6px; }
+      .barrier-grid { gap: 7px; }
+      .barrier-card { padding: 12px; min-height: 125px; }
+      .book-grid { grid-template-columns: 1fr 1fr; }
+      .library-card .book-mark { display: flex; width: 50px; flex-basis: 50px; height: 74px; padding: 6px 4px 6px 8px; }
+      .library-card .book-mark .cover-title { font-size: 7px; }
+      .library-card .book-mark .cover-stamp { font-size: 3.7px; }
+      .library-card .book-mark .cover-meta { font-size: 3.5px; }
+      .library-summary { min-height: 78px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field.full { grid-column: auto; }
+      .reader-footer { flex-wrap: wrap; justify-content: center; }
+      .reader-footer > span { display: none; }
+      .reading-page h1 { font-size: calc(var(--reader-font) * 1.65); }
+    }
+    .book-grid[hidden], .table-scroll[hidden] { display: none !important; }
+    @media (max-width: 430px) {
+      .nav-links { font-size: 9px; }
+      .nav-links a { white-space: nowrap; }
+      .library-tool-right { align-items: center; }
+      .view-toggle-btn { padding: 7px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#match" data-view-link="match" aria-label="Zarra bosh sahifa">
+        <span class="brand-mark">z</span>
+        <span><span class="brand-name">zarra</span><span class="brand-note">mikro-mutolaa</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Asosiy navigatsiya">
+        <a href="#match" data-view-link="match">Boshlash</a>
+        <a href="#barriers" data-view-link="barriers">To‘siqlar</a>
+        <a href="#library" data-view-link="library">Kutubxona</a>
+        <a href="#about" data-view-link="about">Tamoyillar</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="today-pill" id="todayPill">Bugun: <b>0 daqiqa</b></div>
+        <button class="icon-btn" type="button" id="themeToggle" aria-label="Qorong‘i mavzuni yoqish" title="Mavzuni almashtirish">◐</button>
+        <button class="btn btn-primary" type="button" id="openAdd">＋ Kitob qo‘shish</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero view-panel active" id="match">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">O‘qishni boshlash oson bo‘lsin</span>
+          <h1>Ko‘p vaqt emas.<br /><em>Bitta kichik qadam.</em></h1>
+          <p>Vaqt yetishmasligi, nimadan boshlashni bilmaslik yoki telefon chalg‘itishi — bular tanish holatlar. Zarra sizga hozirgi vaqtingiz va diqqat holatingizga mos qisqa o‘qishni topib beradi.</p>
+          <div class="hero-footnote"><span>↗</span><span>3 daqiqalik boshlanish ham — boshlanish. Bugun o‘zingizdan ko‘p narsa talab qilmang.</span></div>
+        </div>
+
+        <div class="matcher" aria-labelledby="matcherTitle">
+          <div class="matcher-top">
+            <div><h2 id="matcherTitle">Hozir sizga nima mos?</h2><p>Ikki tanlov. Sizga mos bitta qisqa o‘qish.</p></div>
+            <span class="step-label">1 / 2</span>
+          </div>
+          <label class="field-label">Qancha vaqtingiz bor?</label>
+          <div class="choice-row" id="timeChoices">
+            <button class="choice" type="button" data-time="3"><b>3 daqiqa</b><small>Juda qisqa tanaffus</small></button>
+            <button class="choice selected" type="button" data-time="7"><b>7 daqiqa</b><small>Kichik diqqat oralig‘i</small></button>
+            <button class="choice" type="button" data-time="15"><b>15 daqiqa</b><small>Shoshilmay o‘qish</small></button>
+          </div>
+          <label class="field-label">Hozirgi diqqat / quvvat holatingiz?</label>
+          <div class="choice-row focus-choices" id="focusChoices">
+            <button class="choice focus-choice" type="button" data-focus="low"><span class="choice-icon">☁</span><b>Past quvvat</b><small>Yengil, sokin</small></button>
+            <button class="choice focus-choice selected" type="button" data-focus="curious"><span class="choice-icon">◌</span><b>Qiziquvchan</b><small>Yangi fikrlar</small></button>
+            <button class="choice focus-choice" type="button" data-focus="deep"><span class="choice-icon">⌁</span><b>Diqqatim jam</b><small>Chuqurroq o‘qish</small></button>
+          </div>
+          <button type="button" class="btn btn-primary matcher-submit" id="findMatch">Menga mos o‘qishni topish <span>→</span></button>
+          <div class="match-area" id="matchArea" aria-live="polite">
+            <div class="match-placeholder">Vaqt va diqqat holatingizni tanlang. Zarra sizga bitta asosiy tavsiya va ikkita tezkor muqobilni ko‘rsatadi.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section view-panel" id="barriers">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-kicker">Nega o‘qish to‘xtab qoladi?</div><h2>To‘siqni nomlang. Yechimni kichraytiring.</h2><p>O‘qiy olmagan kuningizni muvaffaqiyatsizlik deb ko‘rmang. Nima xalaqit berganini belgilang — Zarra keyingi safar sinab ko‘rish mumkin bo‘lgan aniq bir usulni taklif qiladi.</p></div>
+        </div>
+        <div class="barrier-layout">
+          <div class="barrier-grid" id="barrierGrid" aria-label="Mutolaa to‘siqlari"></div>
+          <aside class="strategy-panel" id="strategyPanel" aria-live="polite">
+            <span class="strategy-label">Kichik amaliy yechim</span>
+            <h3>Avval to‘siqni tanlang</h3>
+            <p>Bu yerda ayblash yo‘q. Faqat keyingi safar boshlashni osonlashtiradigan kichik tajriba bor.</p>
+            <div class="strategy-step"><span>↗</span><div><b>3 daqiqalik qoida</b><small>Faqat kitobni oching va uch daqiqa o‘qing. Davom ettirish majburiy emas.</small></div></div>
+          </aside>
+        </div>
+        <div class="data-table-block">
+          <div class="table-heading"><div><span class="section-kicker">Qaydlar tahlili</span><h3>To‘siqdan kichik yechimgacha</h3></div><p>Qaydlar soni sizning qurilmangizda saqlanadi.</p></div>
+          <div class="table-scroll" role="region" aria-label="To‘siqlar va yechimlar jadvali" tabindex="0">
+            <table class="data-table barrier-table">
+              <thead><tr><th scope="col">To‘siq</th><th scope="col">Nima uchun to‘xtatadi</th><th scope="col">Kichik yechim</th><th scope="col">Sizda</th></tr></thead>
+              <tbody id="barrierTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section view-panel" id="library">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-kicker">Kichik va saralangan</div><h2>Qisqa o‘qishlar kutubxonasi</h2><p>Avval bir necha daqiqalik namuna bilan tanishing. Asar yoqsa, uning to‘liq matniga olib boradigan manbani oching.</p></div>
+          <button class="btn btn-secondary" type="button" id="libraryAdd">＋ O‘zimning matnimni qo‘shaman</button>
+        </div>
+        <div class="filter-row" id="categoryFilters" aria-label="Kategoriyalar"></div>
+        <div class="filter-row" id="tagFilters" aria-label="Teglar"></div>
+        <div class="library-tools">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Sarlavha, muallif yoki teg bo‘yicha qidiring" aria-label="Kutubxonadan qidirish" /></label>
+          <div class="library-tool-right">
+            <div class="result-count" id="resultCount" aria-live="polite">16 ta o‘qish</div>
+            <div class="view-toggle" role="group" aria-label="Kutubxona ko‘rinishi">
+              <button class="view-toggle-btn active" type="button" data-library-view="cards" aria-pressed="true">Kartochka</button>
+              <button class="view-toggle-btn" type="button" data-library-view="table" aria-pressed="false">Jadval</button>
+            </div>
+          </div>
+        </div>
+        <div class="book-grid" id="bookGrid" aria-live="polite"></div>
+        <div class="table-scroll library-table-wrap" id="bookTableWrap" role="region" aria-label="Kutubxona jadvali" tabindex="0" hidden>
+          <table class="data-table library-table">
+            <thead><tr><th scope="col">Sarlavha</th><th scope="col">Muallif</th><th scope="col">Kategoriya</th><th scope="col">Vaqt</th><th scope="col">Holat / Foiz</th><th scope="col">Amal</th></tr></thead>
+            <tbody id="bookTableBody"></tbody>
+          </table>
+        </div>
+        <p class="library-note">Izoh: ichki o‘qish oynasidagi qisqa parchalar Zarra uchun maxsus yozilgan original namunalar. Ular ko‘rsatilgan kitoblarning asl boblari yoki muallif matni emas. Tashqi havolalar manba sahifasini ochadi.</p>
+      </div>
+    </section>
+
+    <section class="section view-panel" id="about">
+      <div class="container">
+        <div class="section-heading"><div><div class="section-kicker">Yengilroq boshlash tamoyillari</div><h2>Odatni iroda bilan emas, muhit bilan qo‘llang.</h2></div></div>
+        <div class="principles">
+          <article class="principle"><span>01</span><h3>Tanlovni kamaytiring</h3><p>Yuzlab kitob orasida qolib ketmang. Hozirgi vaqtingizga mos bitta parchadan boshlang.</p></article>
+          <article class="principle"><span>02</span><h3>Telefon bilan kelishing</h3><p>Uch daqiqalik o‘qishda bildirishnomalarni vaqtincha o‘chirib, telefonni qo‘l yetmaydigan joyga qo‘ying.</p></article>
+          <article class="principle"><span>03</span><h3>Aybdorlikni kamaytiring</h3><p>Bir kun o‘qimay qolsangiz ham, odat yo‘qolmadi. Keyingi safar yana kichik qadamdan boshlang.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-row"><div><span class="footer-brand">zarra</span> — o‘qishni boshlash uchun sokin vosita.</div><div>Har kuni ozgina. Bosimsiz, o‘zingizga mos.</div></div></footer>
+
+  <!-- Kitob tafsilotlari -->
+  <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="dialog"><button class="dialog-close" type="button" data-close="detailOverlay" aria-label="Yopish">×</button><div id="detailContent"></div></div>
+  </div>
+
+  <!-- Kitob / parcha qo‘shish -->
+  <div class="overlay" id="addOverlay" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="dialog">
+      <button class="dialog-close" type="button" data-close="addOverlay" aria-label="Yopish">×</button>
+      <h2 id="addTitle">O‘zingizning matningizni qo‘shing</h2>
+      <p class="dialog-intro">Kitob, maqola yoki o‘zingiz yozgan qisqa parcha bo‘lishi mumkin. Ma’lumotlar faqat shu brauzerda saqlanadi.</p>
+      <form id="addBookForm">
+        <div class="form-grid">
+          <div class="form-field"><label for="addTitleInput">Sarlavha *</label><input id="addTitleInput" name="title" required maxlength="90" placeholder="Masalan, Sokin tong" /></div>
+          <div class="form-field"><label for="addAuthor">Muallif / manba</label><input id="addAuthor" name="author" maxlength="80" placeholder="Ism yoki o‘zim yozganman" /></div>
+          <div class="form-field"><label for="addCategory">Kategoriya</label><input id="addCategory" name="category" maxlength="35" placeholder="Hikoya, Esse, Psixologiya…" value="Mustaqil matn" /></div>
+          <div class="form-field"><label for="addMinutes">Taxminiy vaqt</label><select id="addMinutes" name="minutes"><option value="3">3 daqiqa</option><option value="7" selected>7 daqiqa</option><option value="15">15 daqiqa</option></select></div>
+          <div class="form-field full"><label for="addTags">Teglar (vergul bilan ajrating)</label><input id="addTags" name="tags" placeholder="xotirjamlik, fikrlash, qisqa" /></div>
+          <div class="form-field full"><label for="addSummary">Qisqa tavsif *</label><textarea id="addSummary" name="summary" required maxlength="380" placeholder="Bu matn nima haqida? Nima uchun o‘qishga arziydi?"></textarea></div>
+          <div class="form-field full"><label for="addQuestion">O‘qib bo‘lgach beriladigan savol</label><input id="addQuestion" name="question" maxlength="180" placeholder="Matn sizni qaysi fikrga olib keldi?" /></div>
+          <div class="form-field full"><label for="addText">Matn / boblar *</label><textarea id="addText" name="text" required style="min-height:170px" placeholder="1-bob: Sarlavha&#10;&#10;Matnni shu yerga yozing. Boblarni --- bilan ajrating."></textarea><span class="form-help">Boblar orasiga alohida qatorda --- yozing. Faqat o‘zingiz yozgan yoki foydalanishga ruxsatingiz bo‘lgan matnni qo‘shing.</span></div>
+          <div class="form-field full"><label for="addSource">To‘liq matn manbasi havolasi (ixtiyoriy)</label><input id="addSource" name="source" type="url" placeholder="https://..." /><span class="form-help">Havola kitobning ruxsatli manbasiga yoki kutubxona sahifasiga olib borishi kerak.</span></div>
+        </div>
+        <div class="form-actions"><button class="btn btn-secondary" type="button" data-close="addOverlay">Bekor qilish</button><button class="btn btn-primary" type="submit" id="saveBookButton">Saqlash va qo‘shish</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- O‘quvchi -->
+  <div class="overlay reader-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-label="Diqqat bilan o‘qish oynasi">
+    <div class="reader-shell" id="readerShell" data-theme="light">
+      <header class="reader-header">
+        <div class="reader-brand"><button class="reader-tool" type="button" id="readerBack" aria-label="O‘quvchidan chiqish">←</button><span><b>zarra</b><small>diqqatli mutolaa</small></span></div>
+        <div class="reader-title" id="readerTitle">Kitob nomi</div>
+        <div class="reader-tools">
+          <button class="reader-tool" type="button" id="fontDown" aria-label="Shriftni kichraytirish">A−</button>
+          <button class="reader-tool" type="button" id="fontUp" aria-label="Shriftni kattalashtirish">A+</button>
+          <button class="reader-tool active" type="button" data-reader-theme="light" aria-label="Och rang">O</button>
+          <button class="reader-tool" type="button" data-reader-theme="sepia" aria-label="Sepiya">S</button>
+          <button class="reader-tool" type="button" data-reader-theme="dark" aria-label="To‘q rang">T</button>
+        </div>
+      </header>
+      <div class="reader-progress-track"><span id="readerProgress"></span></div>
+      <div class="reader-scroll" id="readerScroll"><article class="reading-page" id="readingPage"></article></div>
+      <footer class="reader-footer">
+        <span id="readerProgressText">O‘qish boshlandi · 0%</span>
+        <div class="focus-controls">
+          <span class="reader-status-label">Diqqat vaqti</span>
+          <button class="reader-tool" type="button" data-focus-timer="3">3 daq</button>
+          <button class="reader-tool" type="button" data-focus-timer="7">7 daq</button>
+          <span class="focus-status" id="focusStatus">Ixtiyoriy</span>
+          <button class="reader-tool" type="button" id="focusStop">To‘xtatish</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    'use strict';
+    const KEYS = {
+      custom: 'zarra_custom_books_v1', progress: 'zarra_read_progress_v1', notes: 'zarra_reflections_v1',
+      barriers: 'zarra_barriers_v1', stats: 'zarra_daily_stats_v1', theme: 'zarra_ui_theme_v1', reader: 'zarra_reader_prefs_v1'
+    };
+    const palette = ['#566e61','#8c624d','#5c6781','#8a704c','#607c83','#7b5d68','#57725a','#80654d'];
+    const seedBooks = [
+      {
+        id:'otkan-kunlar', title:'O‘tkan kunlar', author:'Abdulla Qodiriy', category:'Klassika', minutes:15, focus:['deep','curious'], tags:['Tarix','Munosabatlar','Klassika'], color:'#6d5b4b',
+        summary:'Otabek va Kumush taqdiri orqali muhabbat, oilaviy qarorlar va jamiyatdagi o‘zgarishlar haqida o‘ylashga chorlaydigan o‘zbek romani.',
+        question:'Otabekning o‘rnida bo‘lganingizda, an’ana va shaxsiy tanlov o‘rtasida qanday yo‘l tutardingiz?',
+        sourceUrl:'https://akbt.terdpi.uz/uz/books/2457', sourceLabel:'Raqamli kutubxona sahifasini ochish', sourceType:'Kutubxona katalogi',
+        chapters:[
+          {title:'Tanlov oldidagi inson',text:'Ba’zan insonning hayotini katta voqealar emas, oddiy ko‘ringan qarorlar o‘zgartiradi. Bir oilaning kutishi, bir yoshning orzusi yoki ikki inson orasidagi aytilmagan gap vaqt o‘tishi bilan butun bir taqdirga aylanadi.\n\nTarixiy asarlarga shu sabab qaytamiz: ular faqat o‘tmish haqida emas, bugun ham uchraydigan savollar haqida gapiradi.'},
+          {title:'Davr va odam',text:'Har bir davr insondan o‘z qoidalariga moslashishni kutadi. Ammo qalbning istagi har doim ham atrofdagilarning kutganiga to‘g‘ri kelavermaydi. Qahramonlarning ichki kurashi o‘quvchini bir savolga olib keladi: to‘g‘ri deb bilgan yo‘limizni tanlashga jur’atimiz yetadimi?\n\nBir qarashda eski zamon voqeasi bo‘lib tuyulgan hikoya, aslida bugungi tanlovlarimizga ham ko‘zgu tutadi.'},
+          {title:'O‘tmishdan qolgan savol',text:'O‘tmishni o‘rganish uni ideallashtirish degani emas. Aksincha, o‘sha davrning yutuqlari va xatolarini ko‘rib, bugun qanday yashashni yaxshiroq anglashdir.\n\nYaxshi roman tugagach, qahramonlar xayoldan ketmaydi. Chunki ularning savollari o‘quvchining o‘z savollariga aylanib qoladi.'}
+        ]
+      },
+      {
+        id:'mehrobdan-chayon', title:'Mehrobdan chayon', author:'Abdulla Qodiriy', category:'Klassika', minutes:15, focus:['deep','curious'], tags:['Tarix','Adolat','Klassika'], color:'#9a624b',
+        summary:'Anvar va Ra’no taqdiri orqali adolatsizlik, mansabparastlik va insoniy jasorat mavzularini yoritadigan tarixiy roman.',
+        question:'Sizningcha, adolatni saqlashda jasorat muhimroqmi yoki bilim va sabr?',
+        sourceUrl:'https://library.turan-edu.uz/kitob/1868/oqish/', sourceLabel:'Onlayn o‘qish oynasini ochish', sourceType:'TIU elektron kutubxonasi',
+        chapters:[
+          {title:'Jasoratning sokin ko‘rinishi',text:'Jasorat har doim baland ovozda namoyon bo‘lmaydi. Ba’zan u nohaqlikni ko‘rib jim qolmaslik, ba’zan esa o‘z fikrini hurmat bilan himoya qilishdir.\n\nTarixiy hikoyalarda hokimiyat va oddiy inson o‘rtasidagi masofa ko‘p uchraydi. Lekin qahramonning qadrini uning mansabi emas, qiyin vaziyatda qanday qaror qilishi belgilaydi.'},
+          {title:'Bilim va erkin fikr',text:'Bilim insonni faqat kasbga tayyorlamaydi. U savol berishga, dalil izlashga va boshqalarning gapini tekshirishga o‘rgatadi. Shuning uchun fikrlaydigan odamni boshqarish oson emas.\n\nBiror qarashni qabul qilishdan avval uning ortidagi manfaatni ham ko‘rishga harakat qiling.'},
+          {title:'Haqiqatning narxi',text:'Haqiqatni aytish ba’zan qulaylikdan voz kechishni talab qiladi. Ammo har qanday muhitda ham o‘z prinsiplarini eslab turadigan insonlar bor. Ularning tanlovi boshqalarga ham yo‘l ko‘rsatishi mumkin.\n\nAsar haqida o‘ylarkanmiz, bugungi hayotimizda qaysi adolat mezonlarini himoya qilishimiz kerakligini ham so‘raymiz.'}
+        ]
+      },
+      {
+        id:'lison-ut-tayr', title:'Lison ut-tayr', author:'Alisher Navoiy', category:'Mumtoz adabiyot', minutes:7, focus:['deep','curious'], tags:['Falsafa','Ramziy','Mumtoz'], color:'#65745f',
+        summary:'Qushlar safarining ramziy tasviri orqali o‘zlikni anglash, maqsad sari intilish va ichki kamolot haqida fikr yuritadigan doston.',
+        question:'Siz uchun o‘zini anglash yo‘lidagi eng katta to‘siq nima?',
+        sourceUrl:'https://akbt.urdu.uz/uz/books/15260', sourceLabel:'Elektron kutubxona sahifasini ochish', sourceType:'Ochiq kirish katalogi',
+        chapters:[
+          {title:'Yo‘lga chiqish',text:'Uzoq safar ko‘pincha bir savoldan boshlanadi: men nimani izlayapman? Yo‘lga chiqqan kishi faqat manzilga emas, o‘zining sabri, qo‘rquvi va umidlariga ham duch keladi.\n\nRamziy hikoyalarda qushlar, tog‘lar va vodiylar insonning ichki dunyosini ifodalashi mumkin. Har bir to‘siq yangi bir tushuncha beradi.'},
+          {title:'Birlik va farq',text:'Har kimning yo‘li o‘ziga xos, ammo katta maqsad yo‘lida boshqalar bilan hamkorlik qilish zarur bo‘ladi. Turli fikrlar bir-birini inkor etishi shart emas; ular umumiy manzarani to‘ldirishi mumkin.\n\nBoshqaning tajribasini tinglash o‘z yo‘lingizni yo‘qotish emas. Ba’zan aynan shu sizga yangi yo‘nalish beradi.'},
+          {title:'Manzil ichkarida',text:'Ba’zi izlanishlarning javobi uzoqdan topilmaydi. Odam o‘z niyatini, odatini va tanlovlarini kuzatganda, avval sezmagan haqiqatlarini ko‘ra boshlaydi.\n\nSafar tugashi mumkin, ammo anglash davom etadi.'}
+        ]
+      },
+      {
+        id:'xizr-tayogi', title:'Xizr tayog‘i', author:'Shodmonqul Salom', category:'Hikoya', minutes:7, focus:['low','curious'], tags:['Oila','Mehr','Hikoya'], color:'#6b7c70',
+        summary:'Oddiy bir buyum, ota va farzand o‘rtasidagi mehr hamda kutish hissi orqali insoniy yaqinlik haqida o‘ylashga undaydigan hikoya.',
+        question:'Sizda yaqin insoningizni eslatib turadigan oddiy buyum bormi?',
+        sourceUrl:'https://ziyouz.uz/ozbek-nasri/shodmonqul-salom/shodmonqul-salom-xizr-tayogi-hikoya/', sourceLabel:'Ziyouz’da to‘liq hikoyani o‘qish', sourceType:'Ziyouz onlayn antologiyasi',
+        chapters:[
+          {title:'Bir buyumning xotirasi',text:'Uyimizda hammaga oddiy ko‘rinadigan, lekin biz uchun alohida ma’noga ega buyumlar bo‘ladi. Eski daftar, yog‘och qoshiq yoki bir dona kalit — ularning qiymati narxida emas, kimni va qaysi lahzani eslatishidadir.\n\nBir cholning qo‘lida ko‘p ishlatilgan tayoq bor edi. U tayoqqa qaraganida faqat yog‘ochni emas, uzoq yo‘ldagi o‘g‘lini, birga o‘tgan kunlarni va qaytish haqidagi umidni ko‘rardi.'},
+          {title:'Kutish ham mehr',text:'Kutish ba’zan kunlarni sekinlashtiradi. Har bir tanish tovush, darvoza oldidagi qadam yoki uzoqdan ko‘ringan mashina odamning yuragida umid uyg‘otadi.\n\nMehr ko‘p hollarda katta sovg‘alarda emas, bir-birimizni eslashimizda va qaytishimizni kutishimizda yashaydi.'},
+          {title:'Esdalikning kuchi',text:'Buyumlar vaqt o‘tishi bilan eskiradi, ammo ular bilan bog‘liq xotira yangilanib turadi. Bir qarash yoki teginish bizni yillar avvalgi suhbatga qaytarishi mumkin.\n\nShu bois yaqinlarimizga aytmoqchi bo‘lgan yaxshi gapni keyinga qoldirmaslik kerak.'}
+        ]
+      },
+      {
+        id:'odam-haqida', title:'Odam haqida o‘n bir hol', author:'Shodmonqul Salom', category:'Esse', minutes:3, focus:['low','curious'], tags:['Fikr','Hayotiy','Qisqa'], color:'#8a795b',
+        summary:'Inson tabiati va kundalik kuzatuvlar haqida qisqa, obrazli mulohazalar to‘plami. Bir necha daqiqada o‘qib, fikrni davom ettirish mumkin.',
+        question:'Odamni ko‘proq uning so‘zlari belgilaydimi yoki kundalik amallari?',
+        sourceUrl:'https://ziyouz.uz/ozbek-nasri/shodmonqul-salom/shodmonqul-salom-odam-haqida-on-bir-hol-esse/', sourceLabel:'Ziyouz’da esseni o‘qish', sourceType:'Ziyouz onlayn antologiyasi',
+        chapters:[
+          {title:'Odamni kuzatish',text:'Ba’zan bir inson haqida ko‘p ma’lumot olish uchun uzoq suhbat shart emas. Uning navbat kutishi, xatoga munosabati yoki birovga yordam berishi ko‘p narsani ko‘rsatadi.\n\nOdamni baholashga shoshilmang. Bitta holat butun xarakter emas, ammo takrorlanadigan tanlovlar muhim belgi bo‘lishi mumkin.'},
+          {title:'Kichik odatlar',text:'Har kuni takrorlaydigan mayda ishlarimiz asta-sekin xarakterimizning bir qismiga aylanadi. Tinglash, va’da ustidan chiqish, vaqtni qadrlash — bular katta gaplardan ko‘ra ishonchliroq.\n\nO‘zingizda qaysi bir kichik odatni mustahkamlashni xohlaysiz?'},
+          {title:'O‘ziga savol berish',text:'Odam o‘zini ham kuzatishi kerak. Bugun nimadan xursand bo‘ldim? Qaysi payt shoshildim? Kimga e’tibor berishni unutdim?\n\nShunday savollar o‘zimizni ayblash uchun emas, ertangi kunni yaxshiroq qurish uchun kerak.'}
+        ]
+      },
+      {
+        id:'uch-daqiqa', title:'Uch daqiqalik tanaffus', author:'Zarra tahririyati', category:'Odatlar', minutes:3, focus:['low'], tags:['Diqqat','Odat','Qisqa'], color:'#6b7d86',
+        summary:'Ish yoki dars orasidagi qisqa tanaffusni ekranni varaqlash o‘rniga sokin o‘qishga aylantirish haqida original mini-esse.',
+        question:'Kun davomida qaysi bo‘sh lahzani o‘qish uchun ajratishingiz mumkin?',
+        chapters:[
+          {title:'Bo‘shliqni sezish',text:'Kun davomida bizda kichik bo‘shliqlar paydo bo‘ladi: avtobus kelishini kutish, choy dam bo‘lishi yoki dars boshlanishidan oldingi bir necha daqiqa. Odatda bu vaqtni sezmaymiz, chunki qo‘l avtomatik ravishda telefonga boradi.\n\nAgar shu lahzalardan bittasini oldindan tanlasak, o‘qish uchun alohida katta vaqt izlash shart bo‘lmaydi.'},
+          {title:'Bir sahifa yetarli',text:'Kitobni ochib, bir sahifa o‘qish — kichik vazifa. Shu kichik vazifa tugagach, davom ettirish yoki to‘xtash o‘zingizga bog‘liq. Muhimi, boshlash qarorini yengillashtirish.\n\nOdatni ko‘pincha katta maqsad emas, takrorlanishi oson bo‘lgan kichik harakat ushlab turadi.'},
+          {title:'Qayta boshlash',text:'Ertasi kuni o‘qimay qolishingiz mumkin. Bu tabiiy. Odatni buzilgan zanjir deb emas, yana qaytish mumkin bo‘lgan yo‘l deb ko‘ring.\n\nUch daqiqa — o‘zingizga berilgan yengil taklif.'}
+        ]
+      },
+      {
+        id:'shahar-xaritasi', title:'Shahar xaritasi', author:'Zarra hikoyalari', category:'Fantastika', minutes:7, focus:['curious','deep'], tags:['Sarguzasht','Fantastika','Kashfiyot'], color:'#5e7285',
+        summary:'Bir o‘quvchi eski xaritada o‘z ko‘chasida yo‘q joyni topadi. Qisqa fantastik hikoya kuzatuvchanlik va qiziqish haqida.',
+        question:'Siz yashaydigan joyda hali kashf qilmagan qanday kichik sirlar bo‘lishi mumkin?',
+        chapters:[
+          {title:'Xaritadagi belgi',text:'Aziz kutubxonaning eng chekka javonidan buklangan xaritani topdi. Qog‘ozi sarg‘aygan, chetlari yumshab ketgan edi. Eng qizig‘i, xaritada uning maktabi va uyi orasida kichkina ko‘prik chizilgan, ammo bu ko‘prik shaharda yo‘q edi.\n\nU xaritani sumkasiga solib, ertasi kuni yo‘lni boshqacha kuzatishga qaror qildi.'},
+          {title:'E’tibor bilan qarash',text:'Ertalab Aziz odatdagi yo‘lidan yurdi, lekin bu safar telefoniga qaramadi. U ko‘cha nomlarini, eski devordagi belgilarni va odamlar deyarli sezmaydigan tor yo‘lakni payqadi.\n\nXaritadagi belgi aynan shu yo‘lak boshida turardi.'},
+          {title:'Yangi yo‘l',text:'Yo‘lak kichkina hovliga olib chiqdi. U yerda kitob almashtirish uchun javon, ikki o‘rindiq va daraxt soyasi bor edi. Aziz bu joyni ilgari yuz marta yonidan o‘tib ham ko‘rmagan edi.\n\nBa’zan yangi olam uzoqda emas — diqqatimizni o‘zgartirishimiz bilan ochiladi.'}
+        ]
+      },
+      {
+        id:'bir-savol', title:'Bitta yaxshi savol', author:'Zarra tahririyati', category:'Psixologiya', minutes:7, focus:['curious','deep'], tags:['Fikrlash','O‘zini anglash','Qisqa'], color:'#806579',
+        summary:'Kun oxirida o‘ziga beriladigan bir savol fikrlarni tartibga solishga va keyingi kichik qadamni ko‘rishga yordam beradi.',
+        question:'Bugun nimani odatdagidan boshqacharoq qildingiz va bu sizga nimani o‘rgatdi?',
+        chapters:[
+          {title:'Savolning vazifasi',text:'Yaxshi savol darhol javob topishni talab qilmaydi. U fikrga joy ochadi. Masalan, “Bugun nimalarga ulgurdim?” degan savol o‘rniga “Bugun qaysi ish men uchun haqiqatan muhim edi?” deb so‘rash mumkin.\n\nSavolning ohangi o‘zgarsa, e’tiborimiz ham boshqa tomonga buriladi.'},
+          {title:'Javobni shoshirmaslik',text:'Ba’zi javoblar bir necha daqiqada keladi, boshqalari esa kunlar davomida shakllanadi. O‘zingizga yozib ko‘rish uchun ozgina vaqt bering. Mukammal jumla izlamang.\n\nBitta samimiy jumla ba’zan uzun rejalardan foydaliroq bo‘ladi.'},
+          {title:'Keyingi kichik qadam',text:'Fikr qog‘ozga tushgach, undan bir amaliy harakat ajratib olish osonlashadi. Agar ko‘proq dam olish kerakligini anglasangiz, bugun uyqudan oldin telefonni chetga qo‘yishdan boshlang.\n\nKatta o‘zgarishlar ko‘pincha kichik va aniq qarorlardan yig‘iladi.'}
+        ]
+      },
+      {
+        id:'sukutdagi-shahar', title:'Sukutdagi shahar', author:'Zarra hikoyalari', category:'Fantastika', minutes:7, focus:['curious','deep'], tags:['Fantastika','Sir','Kashfiyot'], color:'#486778', coverStyle:'fantasy',
+        summary:'Bir tongda shahar tovushsiz qoladi. Yosh xaritachi bu sukunat ortida yashiringan sababni topish uchun ko‘chalarni kuzata boshlaydi.',
+        question:'Sizningcha, shaharni shahar qiladigan narsa binolarmi yoki undagi insonlarning ovozimi?',
+        chapters:[
+          {title:'Tovushsiz tong',text:'Malika uyg‘onganida deraza ortidagi ko‘cha odatdagidek ko‘rinardi: avtobus bekatda, novvoyxona eshigi ochiq, daraxtlar esa yengil shamolda tebranardi. Faqat bitta narsa yo‘q edi — hech qanday tovush eshitilmasdi. Hatto soatning chiqillashi ham to‘xtagan.\n\nU stol ustidagi eski xaritani ochdi. Xaritaning chetida kecha bo‘lmagan mayda belgi paydo bo‘lgan edi.'},
+          {title:'Belgilar yo‘li',text:'Malika belgi tushirilgan joyga bordi. U yerda uchta ko‘cha kesishardi. Har bir ko‘chada odamlar bir-biriga nimadir demoqchi bo‘lib turar, lekin ovoz chiqara olmasdi. Shunda u xaritada chizilgan kichik doiralarni payqadi: ular odamlar bir-birini tinglagan joylarni ko‘rsatardi.\n\nSukunat jazoga o‘xshamasdi. Balki shahar nimanidir eslatmoqchi edi.'},
+          {title:'Birinchi ovoz',text:'Malika maydondagi cholning yoniga o‘tirdi va uning qo‘lini ushladi. Chol jilmayib, daftariga bitta jumla yozdi: “Avval tinglashni o‘rgan.” Shu zahoti favvora shildiradi, keyin uzoqdan tramvay ovozi eshitildi.\n\nShahar yana gapira boshladi. Ammo Malika endi tovushlar orasidagi sukutni ham payqashni o‘rgangan edi.'}
+        ]
+      },
+      {
+        id:'diqqat-narxi', title:'Diqqatning narxi', author:'Zarra tahririyati', category:'Psixologiya', minutes:7, focus:['curious','deep'], tags:['Diqqat','Telefon','Psixologiya'], color:'#6a5b78', coverStyle:'orbit',
+        summary:'Bir vaqtning o‘zida ko‘p ish qilish nega charchatishi va e’tiborni bitta vazifaga qaytarish qanday yengillik berishi haqida qisqa o‘qish.',
+        question:'Bugun diqqatingizni qaytarib olmoqchi bo‘lgan bitta vazifa qaysi?',
+        chapters:[
+          {title:'Ko‘p oynali kun',text:'Dars tayyorlayotgan paytingizda xabar keladi. Xabarni ochasiz, keyin video tavsiyasi chiqadi, so‘ng yana bir bildirishnoma. Bir necha daqiqa o‘tadi, ammo dastlabki vazifaga qaytish qiyinlashadi.\n\nBu dangasalik belgisi emas. E’tibor tez-tez almashganda, miya har safar yangi vazifaga moslashishi kerak bo‘ladi.'},
+          {title:'Bitta oynani tanlash',text:'Diqqatni jamlash uchun butun kunni o‘zgartirish shart emas. Faqat keyingi uch daqiqaga bitta vazifani tanlang. Telefonni teskari qo‘ying, keraksiz oynalarni yoping va nimani tugatmoqchi ekaningizni aniq ayting.\n\nKichik chegaralar katta irodadan ko‘ra osonroq ishlashi mumkin.'},
+          {title:'Qaytish mahorati',text:'Chalg‘ish baribir sodir bo‘ladi. Muhimi, o‘zingizni koyish emas, e’tiborni muloyimlik bilan qaytarish. Har safar qaytganingizda, diqqatni boshqarish ko‘nikmasini mashq qilasiz.\n\nBugun faqat bitta sahifani telefonga qaramasdan o‘qish ham yaxshi boshlanish.'}
+        ]
+      },
+      {
+        id:'bir-odat-bir-qadam', title:'Bir odat, bir qadam', author:'Zarra tahririyati', category:'Odatlar', minutes:3, focus:['low','curious'], tags:['Odat','Boshlash','Qisqa'], color:'#647761', coverStyle:'habits',
+        summary:'Yangi odatni katta va’da bilan emas, allaqachon mavjud kundalik harakatga bog‘lab boshlash usuli.',
+        question:'Qaysi kundalik odatingizdan keyin uch daqiqa o‘qishni qo‘shishingiz mumkin?',
+        chapters:[
+          {title:'Katta va’da shart emas',text:'Dushanbadan boshlab har kuni bir soat o‘qiyman, deymiz. Reja chiroyli eshitiladi, ammo band kun kelganda uni bajarish qiyinlashadi.\n\nKichik odat esa kamroq qarshilik uyg‘otadi: ertalab choydan keyin bir sahifa, avtobus kutayotganda bir parcha yoki uyqudan oldin uch daqiqa.'},
+          {title:'Mavjud odatga ulash',text:'Yangi harakatni allaqachon bajaradigan ishga ulang. Masalan: “Tishimni yuvganimdan keyin kitobni ochaman.” Shunda o‘qishni boshlash uchun alohida eslatma izlash shart bo‘lmaydi.\n\nKitobni ko‘rinadigan joyga qo‘yish ham boshlashni yengillashtiradi.'},
+          {title:'Davomiylik emas, qaytish',text:'Bir kuni o‘qimay qoldingizmi? Ertasi kuni yana uch daqiqadan boshlang. Odatni mukammal bajarish emas, unga qayta-qayta qaytish mustahkamlaydi.\n\nBugungi kichik qadam ertangi kun uchun yo‘l ochadi.'}
+        ]
+      },
+      {
+        id:'deraza-yonidagi-daftar', title:'Deraza yonidagi daftar', author:'Zarra hikoyalari', category:'Hikoya', minutes:3, focus:['low','curious'], tags:['Hikoya','Xotira','Mehr'], color:'#8a6556', coverStyle:'story',
+        summary:'Eski daftar ichidan topilgan bitta yozuv ikki qo‘shnining yillar davomida aytilmay qolgan minnatdorchiligini ochadi.',
+        question:'Kimga rahmat aytishni kechiktirib yuribsiz?',
+        chapters:[
+          {title:'Topilgan yozuv',text:'Kamola buvisining javonini tartiblayotib, deraza tokchasiga qisilgan kichik daftarni topdi. Muqovasi rangsizlangan, bir burchagi bukilgan edi. Ichida esa bitta sana va qisqa jumla yozilgandi: “Bugun u yana chiroqni yoqib qo‘ydi.”\n\nKamola bu gap kim haqida ekanini tushunmadi.'},
+          {title:'Qo‘shni chirog‘i',text:'Buvisi daftarni ko‘rib jilmaydi. Yillar avval qarshi uyda yashagan ayol kechki payt uyga qaytadigan bolalar yo‘lni ko‘rsin deb ayvon chirog‘ini yoqib qo‘yar ekan. Hech kim undan buni so‘ramagan, u esa buni odat qilgan.\n\nKichik yaxshiliklar ko‘pincha o‘zini e’lon qilmaydi.'},
+          {title:'Rahmatning vaqti',text:'Kamola daftarni yopib, buvisidan qo‘shni ayolning hozir qayerda yashashini so‘radi. Unga bir kun rahmat aytish uchun yozmoqchi edi.\n\nBa’zan bir jumla yillar oldingi mehrni bugungi kunga olib keladi.'}
+        ]
+      },
+      {
+        id:'vaqtning-uch-lahzasi', title:'Vaqtning uch lahzasi', author:'Zarra tahririyati', category:'Esse', minutes:3, focus:['low','deep'], tags:['Esse','Vaqt','Fikr'], color:'#8a795b', coverStyle:'essay',
+        summary:'Kutish, eslash va rejalash orasida yashayotganimizni eslatadigan qisqa mulohaza. Uch daqiqalik sokin o‘qish uchun.',
+        question:'Bugun qaysi lahzani shoshmasdan his qilishni xohlaysiz?',
+        chapters:[
+          {title:'Kutish',text:'Navbatda turgan paytimizda vaqt sekinlashgandek tuyuladi. Qo‘l telefonga boradi, ko‘z esa ekrandagi yangiliklarni varaqlaydi. Ammo kutish ham hayotning bir qismi: atrofni kuzatish, nafasni rostlash va fikrni tartibga solish uchun imkon.\n\nHar bir bo‘sh daqiqani to‘ldirish shart emas.'},
+          {title:'Eslash',text:'Xotira bizga kechagi kunni qaytaradi, lekin uni aynan o‘sha holida emas. Bir hid, qo‘shiq yoki kitobdagi jumla uzoq vaqt oldingi voqeani uyg‘otishi mumkin.\n\nEslash — o‘tgan zamonda qolish emas, bugungi o‘zimizni tushunish usullaridan biri.'},
+          {title:'Rejalash',text:'Kelajak haqida o‘ylash foydali, ammo u bugungi kichik ishni siqib chiqarmasligi kerak. Reja faqat keyingi aniq qadamni ko‘rsatganda yordam beradi.\n\nHozirgi lahzaga qaytish uchun bitta jumla o‘qing, keyin davom etish yoki dam olishni tanlang.'}
+        ]
+      },
+      {
+        id:'bir-piyola-yomgir', title:'Bir piyola yomg‘ir', author:'Zarra hikoyalari', category:'Hikoya', minutes:7, focus:['low','curious'], tags:['Hikoya','Kuzatuv','Mehr'], color:'#718078', coverStyle:'story',
+        summary:'Yomg‘irli bekatda uchrashgan ikki notanish insonning qisqa suhbati orqali e’tibor va mehrning oddiy ko‘rinishlari ochiladi.',
+        question:'Notanish insonning kichik e’tibori sizning kuningizni o‘zgartirganmi?',
+        chapters:[
+          {title:'Bekatdagi sukut',text:'Bekatda yomg‘ir tomchilari tunuka tomga bir maromda urilardi. Dilshod avtobusni kutib, qo‘lidagi sovuq qahvaga qarab turardi. Uning yonida turgan ayol esa soyabonini ikki kishiga yetadigan qilib tutdi. Hech kim hech narsa demadi, ammo kutish birdan yengillashdi.\n\nBa’zan suhbat birinchi so‘zdan emas, joy bo‘lishishdan boshlanadi.'},
+          {title:'Qisqa suhbat',text:'Avtobus kechikdi. Ayol yo‘l chetidagi daraxtlar bu yil erta sarg‘ayganini aytdi. Dilshod avval shoshilib javob bermoqchi bo‘ldi, keyin atrofga qaradi: barglar haqiqatan ham oltin rangda edi. Ular bir necha daqiqa ob-havo, kitob va uyga qaytish haqida gaplashishdi.\n\nShoshilinch kun ichida kichik suhbat ham nafas rostlashga o‘xshaydi.'},
+          {title:'Yo‘lning davomi',text:'Avtobus kelgach, ayol soyabonini yig‘di va xayrlashdi. Dilshod qahvasining sovib qolganini endi payqadi. Lekin kayfiyati o‘zgargan edi: u deraza yonidan joy olib, yo‘l bo‘yidagi daraxtlarni kuzata boshladi.\n\nYomg‘ir to‘xtamadi. Faqat u yomg‘irni endi boshqacha ko‘rayotgan edi.'}
+        ]
+      },
+      {
+        id:'savol-berish-sanati', title:'Savol berish san’ati', author:'Zarra tahririyati', category:'Psixologiya', minutes:15, focus:['curious','deep'], tags:['Muloqot','Fikrlash','Psixologiya'], color:'#77728a', coverStyle:'orbit',
+        summary:'Yaxshi savol suhbatni chuqurlashtirishi, tushunmovchilikni kamaytirishi va yangi g‘oya topishga yordam berishi haqida uch qisqa bo‘lim.',
+        question:'Qaysi savolni berishga shoshilmayapsiz, lekin u muhim bo‘lishi mumkin?',
+        chapters:[
+          {title:'Javobdan oldin savol',text:'Suhbatda ko‘pincha tez javob berishga intilamiz. Kimdir fikr bildirishi bilan uning gapini tugatmasdan xulosa chiqaramiz. Biroq bir oz kutib, aniqlashtiruvchi savol berish ko‘p bahslarning oldini olishi mumkin.\n\n“Buni qanday tushundingiz?” yoki “Siz uchun qaysi qismi muhim?” kabi savollar suhbatdoshning fikrini yaxshiroq anglashga yordam beradi.'},
+          {title:'Qiziqish bilan tinglash',text:'Savol berish faqat navbatdagi gapni tayyorlash emas. Haqiqiy qiziqish bilan tinglaganda, javob biz kutganimizdan farq qilishi mumkin. Shunda suhbat yangi yo‘nalish oladi.\n\nOchiq savollar — “nima”, “qanday”, “nega” bilan boshlanadigan savollar — odamga tajribasini o‘z so‘zlari bilan tushuntirish imkonini beradi.'},
+          {title:'Savolning mas’uliyati',text:'Har qanday savol ham foydali bo‘lavermaydi. Ohang, vaqt va vaziyat muhim. Savol odamni sinash yoki uyaltirish uchun emas, bir-birimizni tushunish uchun berilganda, muloqot xavfsizroq bo‘ladi.\n\nKeyingi suhbatda bitta maslahat berish o‘rniga, avval bitta samimiy savol berib ko‘ring.'}
+        ]
+      },
+      {
+        id:'tarixga-bir-nigoh', title:'Tarixga bir nigoh', author:'Zarra tahririyati', category:'Fikr / Tarix', minutes:15, focus:['deep','curious'], tags:['Tarix','Manba','Tanqidiy fikr'], color:'#776b4e', coverStyle:'archive',
+        summary:'Tarixiy voqealarni birgina nuqtayi nazardan emas, turli manbalar va oddiy odamlar tajribasi orqali o‘qish haqida mini-esse.',
+        question:'Tarixiy voqeani tushunishda qaysi ovozlar ko‘pincha eshitilmay qoladi?',
+        chapters:[
+          {title:'Kimning hikoyasi?',text:'Tarix kitobini ochganimizda sanalar, hukmdorlar va janglar ko‘zga tashlanadi. Ammo har bir davrda bozorda savdo qilgan odam, maktabga borgan bola, safarga chiqqan hunarmand va uyini sog‘ingan inson ham yashagan.\n\nBir davrni to‘liqroq tushunish uchun katta qarorlar bilan birga kundalik hayotga ham qarash kerak.'},
+          {title:'Manbani tekshirish',text:'Bir voqea haqida ikki manba turlicha yozishi mumkin. Bu holatda darhol bittasini tanlash o‘rniga, muallif kimligini, qachon yozganini va nimani ko‘zlaganini so‘rash foydali.\n\nManba bilan ishlash shubha qilish uchungina emas, aniqroq tasavvur hosil qilish uchundir.'},
+          {title:'O‘tmish va bugun',text:'Tarixdan saboq olish tayyor javoblarni ko‘chirib olish degani emas. O‘tmishdagi sharoit bugungidan farq qiladi, lekin insoniy ehtiyojlar, adolat va mas’uliyat haqidagi savollar takrorlanishi mumkin.\n\nTarixni o‘qish bizga hukm chiqarishdan oldin ko‘proq savol berishni o‘rgatadi.'}
+        ]
+      }
+    ];
+
+    const barriers = [
+      {id:'time', icon:'◷', title:'Vaqt rejam yo‘q edi', subtitle:'Kun ichida mutolaa uchun aniq payt topilmadi.', heading:'O‘qishni mavjud odatga ulang', why:'Yangi vaqt yaratishga urinmang. Allaqachon takrorlanadigan bir lahzaga o‘qishni qo‘shing.', step:'Choy dam bo‘layotganda yoki nonushtadan keyin 3 daqiqa o‘qing. Kitobni ko‘rinadigan joyda qoldiring.'},
+      {id:'volume', icon:'▤', title:'Katta hajmdan cho‘chidim', subtitle:'Ko‘p sahifa ko‘rib, boshlashni keyinga surdim.', heading:'Hajmni emas, bir parchani tanlang', why:'Butun kitobni tugatish vazifasi bosim beradi. Sizdan hozir faqat bir kichik bo‘lim talab qilinadi.', step:'3–7 daqiqalik hikoya yoki bitta bobni tanlang. Tugatish shartini oldindan belgilang: faqat shu parcha.'},
+      {id:'phone', icon:'⌁', title:'Telefon chalg‘itdi', subtitle:'Bildirishnomalar yoki qisqa videolar diqqatni oldi.', heading:'Telefon bilan kichik kelishuv qiling', why:'Chalg‘ituvchi ilovalar bilan kurashish o‘rniga, bir qisqa o‘qish davomida ularga yetib borishni qiyinlashtiring.', step:'3 daqiqaga “Bezovta qilmasin” rejimini yoqing va telefonni qo‘l yetmaydigan joyga qo‘ying.'},
+      {id:'boredom', icon:'◌', title:'Boshlanishi zerikarli tuyuldi', subtitle:'Birinchi sahifalar qiziqish uyg‘otmadi.', heading:'O‘zingizga mos eshikdan kiring', why:'Har bir kitob har bir kayfiyatga mos kelmaydi. Bu sizning o‘qishni yoqtirmasligingizni anglatmaydi.', step:'Janrni yoki formatni almashtiring: hikoya, esse, dialog yoki qiziqtirgan mavzudagi qisqa maqola.'}
+    ];
+
+    let books = loadBooks();
+    let chosenTime = '7';
+    let chosenFocus = 'curious';
+    let activeCategory = 'Barchasi';
+    let activeTag = '';
+    let libraryView = 'cards';
+    let activeBarrier = null;
+    let activeBook = null;
+    let activeChapter = 0;
+    let readerFont = 19;
+    let readerTheme = 'light';
+    let focusInterval = null;
+    let focusSeconds = 0;
+    let focusDuration = 0;
+    let focusElapsedSeconds = 0;
+    let focusAwardedMinutes = 0;
+    let toastTimer = null;
+    let submitLocked = false;
+
+    function clone(value) { try { return JSON.parse(JSON.stringify(value)); } catch (_) { return value; } }
+    function safeRead(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return clone(fallback);
+        const parsed = JSON.parse(raw);
+        return parsed === null || parsed === undefined ? clone(fallback) : parsed;
+      } catch (error) {
+        try { localStorage.removeItem(key); } catch (_) {}
+        return clone(fallback);
+      }
+    }
+    function safeWrite(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+      catch (error) { toast('Brauzer xotirasiga yozib bo‘lmadi. Joy bo‘shatib qayta urinib ko‘ring.'); return false; }
+    }
+    function esc(value='') {
+      return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function safeUrl(value) {
+      try { const u = new URL(String(value || '').trim()); return ['https:','http:'].includes(u.protocol) ? u.href : ''; }
+      catch (_) { return ''; }
+    }
+    function normalizeBook(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const title = String(raw.title || '').trim();
+      const chapters = Array.isArray(raw.chapters) ? raw.chapters.filter(ch => ch && typeof ch === 'object' && String(ch.text || '').trim()).map((ch,i) => ({title:String(ch.title || `${i+1}-parcha`), text:String(ch.text || '')})) : [];
+      if (!title || !chapters.length) return null;
+      return {
+        id:String(raw.id || `custom-${Date.now()}-${Math.random().toString(36).slice(2,8)}`), title,
+        author:String(raw.author || 'Noma’lum muallif'), category:String(raw.category || 'Mustaqil matn'),
+        minutes:Math.max(1, Math.min(60, Number(raw.minutes) || 7)), tags:Array.isArray(raw.tags) ? raw.tags.map(t=>String(t).trim()).filter(Boolean).slice(0,12) : [],
+        focus:Array.isArray(raw.focus) ? raw.focus.filter(x=>['low','curious','deep'].includes(x)) : ['curious'],
+        color:/^#[0-9a-f]{6}$/i.test(String(raw.color || '')) ? raw.color : palette[0],
+        summary:String(raw.summary || ''), question:String(raw.question || 'O‘qiganingiz sizga qanday fikr berdi?'),
+        sourceUrl:safeUrl(raw.sourceUrl), sourceLabel:String(raw.sourceLabel || 'Tashqi manbani ochish'), sourceType:String(raw.sourceType || 'Tashqi manba'), chapters
+      };
+    }
+    function loadBooks() {
+      const saved = safeRead(KEYS.custom, []);
+      const custom = Array.isArray(saved) ? saved.map(normalizeBook).filter(Boolean) : [];
+      const seedIds = new Set(seedBooks.map(b=>b.id));
+      return [...seedBooks.map(clone), ...custom.filter(b=>!seedIds.has(b.id))];
+    }
+    function findBook(id) { return books.find(book => book.id === id) || null; }
+    function bookMark(book, compact=false, label='ZARRA · MUTOLAA') {
+      const color = /^#[0-9a-f]{6}$/i.test(book.color || '') ? book.color : palette[0];
+      const motifs = {'Mumtoz adabiyot':'mumtoz','Hikoya':'story','Esse':'essay','Psixologiya':'orbit','Fantastika':'fantasy','Odatlar':'habits','Fikr / Tarix':'archive','Klassika':'classic'};
+      const motif = book.coverStyle || motifs[book.category] || 'classic';
+      return `<div class="book-mark ${compact?'is-compact':''}" data-motif="${esc(motif)}" style="--book-color:${color}" aria-hidden="true"><span class="cover-stamp">${esc(label || book.category)}</span><span class="cover-copy"><b class="cover-title">${esc(book.title)}</b></span><span class="cover-meta">${esc(book.author)} · ${book.minutes} daq.</span></div>`;
+    }
+    function showOverlay(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('open'); document.body.classList.add('no-scroll');
+      const focusTarget = el.querySelector('button, input, textarea, select');
+      if (focusTarget) setTimeout(()=>focusTarget.focus(), 30);
+    }
+    function hideOverlay(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('open');
+      if (!document.querySelector('.overlay.open')) document.body.classList.remove('no-scroll');
+    }
+    function toast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'), 2800);
+    }
+    function todayKey() {
+      const d = new Date();
+      const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+      return `${y}-${m}-${day}`;
+    }
+    function renderToday() {
+      const raw = safeRead(KEYS.stats, {});
+      const stats = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+      const stored = Number(stats[todayKey()] || 0);
+      const minutes = Number.isFinite(stored) ? Math.max(0, Math.floor(stored)) : 0;
+      document.getElementById('todayPill').innerHTML = `Bugun: <b>${minutes} daqiqa</b>`;
+    }
+    function addReadMinute(amount=1) {
+      const raw = safeRead(KEYS.stats, {});
+      const stats = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+      const key = todayKey();
+      const oldValue = Number(stats[key] || 0);
+      const previous = Number.isFinite(oldValue) ? Math.max(0, Math.floor(oldValue)) : 0;
+      const increment = Number(amount);
+      stats[key] = previous + (Number.isFinite(increment) ? Math.max(0, Math.floor(increment)) : 0);
+      safeWrite(KEYS.stats, stats); renderToday();
+    }
+
+    // Session & focus matcher
+    function updateChoiceStates() {
+      document.querySelectorAll('[data-time]').forEach(btn=>btn.classList.toggle('selected', btn.dataset.time === chosenTime));
+      document.querySelectorAll('[data-focus]').forEach(btn=>btn.classList.toggle('selected', btn.dataset.focus === chosenFocus));
+    }
+    const focusReason = {
+      low:'Matn yengil kirish beradi va kam quvvat bilan ham boshlash mumkin.',
+      curious:'Unda yangi savol yoki kashfiyot bor — qiziqishingizni ushlab turishga mos.',
+      deep:'Mavzu fikr yuritish uchun joy beradi; diqqat jamlangan paytingizdan foydalaning.'
+    };
+    function findMatches() {
+      const limit = Number(chosenTime);
+      const ranked = books.map(book=>{
+        let score = book.minutes <= limit ? 5 + (limit - book.minutes) * .15 : Math.max(-4, 2 - (book.minutes-limit) * .42);
+        score += (book.focus || []).includes(chosenFocus) ? 5 : -1.5;
+        if (chosenFocus === 'low' && book.minutes <= 7) score += 1;
+        if (chosenTime === '3' && book.minutes > 7) score -= 2;
+        return {book, score};
+      }).sort((a,b)=>b.score-a.score || a.book.minutes-b.book.minutes);
+      return ranked.slice(0,3).map(x=>x.book);
+    }
+    function renderMatches() {
+      const matches = findMatches();
+      const main = matches[0];
+      const timeText = `${chosenTime} daqiqalik reja`;
+      const alt = matches.slice(1);
+      const chipSet = (duplicate=false) => matches.map((book,index)=>`<button class="recommendation-chip ${index===0?'is-primary':''}" type="button" style="--book-color:${/^#[0-9a-f]{6}$/i.test(book.color || '') ? book.color : palette[0]}" data-detail="${esc(book.id)}" ${duplicate?'tabindex="-1" aria-hidden="true"':''} aria-label="${index===0?'Asosiy tanlov':'Muqobil kitob'}: ${esc(book.title)}. Tafsilotlarni ochish."><span class="chip-rank">${index===0?'01 · Asosiy tanlov':'Muqobil'}</span><b class="chip-title">${esc(book.title)}</b><small class="chip-meta">${esc(book.author)} · ${book.minutes} daq.</small></button>`).join('');
+      document.getElementById('matchArea').innerHTML = `
+        <div class="match-heading"><strong>Siz uchun eng mos boshlanish</strong><span>${timeText} · ${chosenFocus === 'low' ? 'past quvvat' : chosenFocus === 'curious' ? 'qiziquvchan' : 'chuqur diqqat'}</span></div>
+        <div class="match-primary">${bookMark(main,false,main.category)}<div class="match-copy"><span class="match-kicker">01 · Birinchi tavsiya</span><h3>${esc(main.title)}</h3><div class="match-author">${esc(main.author)} · ${main.minutes} daqiqalik namuna</div><p class="match-reason">${esc(focusReason[chosenFocus])} ${main.minutes > Number(chosenTime) ? 'To‘liq parcha biroz uzunroq — xohlasangiz, uni kichik bo‘lakda boshlang.' : 'Tanlagan vaqtingizga sig‘adi.'}</p><div class="match-actions"><button class="btn btn-primary" type="button" data-start="${esc(main.id)}">Hozir boshlash →</button><button class="btn btn-secondary" type="button" data-detail="${esc(main.id)}">Batafsil</button></div></div></div>
+        <div class="recommendation-strip" aria-label="Sizga mos boshqa o‘qishlar">
+          <div class="recommendation-track"><div class="recommendation-set" aria-hidden="true">${chipSet(true)}</div><div class="recommendation-set">${chipSet(false)}</div></div>
+        </div>`;
+    }
+
+    // Categories, tags and compact library
+    function uniqueCategories() { return [...new Set(books.map(b=>b.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'uz')); }
+    function uniqueTags() { return [...new Set(books.flatMap(b=>b.tags || []))].sort((a,b)=>a.localeCompare(b,'uz')); }
+    function renderFilters() {
+      const categories = ['Barchasi', ...uniqueCategories()];
+      document.getElementById('categoryFilters').innerHTML = categories.map(cat=>`<button type="button" class="filter-chip ${activeCategory===cat?'active':''}" data-category="${esc(cat)}">${esc(cat)}</button>`).join('');
+      document.getElementById('tagFilters').innerHTML = uniqueTags().map(tag=>`<button type="button" class="tag-chip ${activeTag===tag?'active':''}" data-tag="${esc(tag)}">#${esc(tag)}</button>`).join('');
+    }
+    function renderLibrary() {
+      const query = document.getElementById('searchInput').value.trim().toLocaleLowerCase('uz');
+      const result = books.filter(book=>{
+        const cat = activeCategory === 'Barchasi' || book.category === activeCategory;
+        const tag = !activeTag || (book.tags || []).includes(activeTag);
+        const all = `${book.title} ${book.author} ${book.category} ${book.tags.join(' ')} ${book.summary}`.toLocaleLowerCase('uz');
+        return cat && tag && all.includes(query);
+      });
+      document.getElementById('resultCount').textContent = `${result.length} ta o‘qish`;
+      const grid = document.getElementById('bookGrid');
+      const tableWrap = document.getElementById('bookTableWrap');
+      const tableBody = document.getElementById('bookTableBody');
+      grid.hidden = libraryView !== 'cards';
+      tableWrap.hidden = libraryView !== 'table';
+      document.querySelectorAll('[data-library-view]').forEach(button=>{
+        const active = button.dataset.libraryView === libraryView;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      grid.innerHTML = result.length ? result.map(book=>`
+        <article class="library-card">
+          <div class="library-card-top">${bookMark(book,true,book.category)}<div class="library-main"><div class="library-category">${esc(book.category)}</div><h3>${esc(book.title)}</h3><p class="library-author">${esc(book.author)}</p></div></div>
+          <p class="library-summary">${esc(book.summary)}</p>
+          <div class="tag-list">${(book.tags || []).slice(0,3).map(tag=>`<span class="mini-tag">#${esc(tag)}</span>`).join('')}</div>
+          <div class="library-card-footer"><span class="library-time">◷ ${book.minutes} daqiqa</span><button class="text-button" type="button" data-detail="${esc(book.id)}">Ko‘rish va o‘qish →</button></div>
+        </article>`).join('') : '<div class="empty-state">Bunday o‘qish topilmadi. Qidiruv so‘zini yoki filtrni o‘zgartirib ko‘ring.</div>';
+      tableBody.innerHTML = result.length ? result.map(book=>{
+        const progress = progressFor(book.id);
+        const percent = Math.min(100, Math.max(0, Math.round(Number(progress.percent) || 0)));
+        const started = percent > 0 || Number(progress.chapter) > 0 || Number(progress.scrollTop) > 0;
+        const state = percent >= 100 ? 'done' : started ? 'started' : '';
+        const label = percent >= 100 ? 'Tugallangan' : started ? 'Boshlangan' : 'Boshlanmagan';
+        return `<tr>
+          <td><span class="library-book-title">${esc(book.title)}</span><span class="library-book-sub">${book.chapters.length} bo‘lim</span></td>
+          <td>${esc(book.author)}</td><td>${esc(book.category)}</td><td>${book.minutes} daq.</td>
+          <td><span class="progress-state ${state}">${label} · ${percent}%</span></td>
+          <td><button class="table-action" type="button" data-start="${esc(book.id)}">${started ? 'Davom etish' : 'O‘qish'} →</button></td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="6"><div class="empty-state">Mos o‘qish topilmadi. Filtr yoki qidiruvni o‘zgartiring.</div></td></tr>';
+    }
+    function setLibraryView(view) {
+      libraryView = view === 'table' ? 'table' : 'cards';
+      renderLibrary();
+    }
+    function renderAll() { renderFilters(); renderLibrary(); renderToday(); }
+
+    // Book detail
+    function openDetail(id) {
+      const book = findBook(id); if (!book) return;
+      const tags = (book.tags || []).map(tag=>`<span class="meta-pill">#${esc(tag)}</span>`).join('');
+      const source = safeUrl(book.sourceUrl);
+      document.getElementById('detailContent').innerHTML = `
+        <div class="detail-layout">${bookMark(book,false,book.category)}<div class="detail-content"><div class="section-kicker">${esc(book.category)} · ${book.minutes} daqiqa</div><h2 id="detailTitle">${esc(book.title)}</h2><div class="detail-author">${esc(book.author)}</div><div class="detail-meta"><span class="meta-pill">${book.chapters.length} qisqa bo‘lim</span><span class="meta-pill">${book.minutes} daqiqalik namuna</span>${tags}</div></div></div>
+        <p class="detail-summary">${esc(book.summary)}</p>
+        <div class="detail-actions"><button class="btn btn-primary" type="button" data-start="${esc(book.id)}">Qisqa parchani o‘qish →</button>${source ? `<a class="btn btn-secondary" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(book.sourceLabel || 'Tashqi manbani ochish')} ↗</a>` : ''}</div>
+        ${source ? `<small class="source-caption">Manba turi: ${esc(book.sourceType || 'Tashqi manba')}. Havola boshqa sahifada ochiladi; kirish shartlari manba saytiga bog‘liq.</small>` : '<small class="source-caption">Bu namuna uchun hozircha tekshirilgan tashqi to‘liq matn havolasi biriktirilmagan.</small>'}
+        <small class="source-caption">Ichki parcha Zarra uchun yozilgan original namuna bo‘lib, asl kitob matni emas.</small>`;
+      showOverlay('detailOverlay');
+    }
+
+    // Reader, progress and reflections
+    function getProgressMap() { const v = safeRead(KEYS.progress, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+    function progressFor(id) { const map = getProgressMap(); return map[id] && typeof map[id] === 'object' ? map[id] : {chapter:0, scrollTop:0, percent:0}; }
+    function getNotes() { const v = safeRead(KEYS.notes, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+    function noteKey(bookId, chapter) { return `${bookId}::${chapter}`; }
+    function renderReflection(book, chapterIndex) {
+      const notes = getNotes();
+      const existing = notes[noteKey(book.id, chapterIndex)] || '';
+      const thoughts = [
+        'Men uchun eng muhim joy — qahramonning tanlov qilishga majbur bo‘lgan lahzasi.',
+        'Bu parcha kundalik hayotimda ham shoshilmayroq qaror qilishim kerakligini eslatdi.'
+      ];
+      return `<section class="reflection"><span class="reflection-kicker">Bir fikrni olib qoling</span><h2>O‘qiganingizdan nima qoldingiz?</h2><p class="reflection-question">${esc(book.question || 'Bu parcha sizda qanday savol uyg‘otdi?')}</p><form id="reflectionForm" data-book="${esc(book.id)}" data-chapter="${chapterIndex}"><textarea id="reflectionNote" maxlength="260" rows="3" placeholder="Bir jumla kifoya — o‘z fikringizni yozing…">${esc(existing)}</textarea><div class="reflection-bottom"><span>Faqat shu qurilmada saqlanadi</span><button class="btn btn-secondary" type="submit">Fikrimni saqlash</button></div></form><div class="peer-thoughts"><b>Namuna fikrlar</b>${thoughts.map(t=>`<p>“${esc(t)}”</p>`).join('')}</div></section>`;
+    }
+    function setReaderPrefs() {
+      const shell = document.getElementById('readerShell');
+      shell.dataset.theme = readerTheme;
+      shell.style.setProperty('--reader-font', `${readerFont}px`);
+      document.querySelectorAll('[data-reader-theme]').forEach(btn=>btn.classList.toggle('active', btn.dataset.readerTheme === readerTheme));
+      safeWrite(KEYS.reader, {theme:readerTheme, font:readerFont});
+    }
+    function updateReaderProgress(save=true) {
+      if (!activeBook) return;
+      const scroll = document.getElementById('readerScroll');
+      const maxScroll = scroll.scrollHeight - scroll.clientHeight;
+      // Short text that fully fits the viewport is considered visible/read.
+      const local = maxScroll <= 2 ? 1 : Math.min(1, Math.max(0, scroll.scrollTop / maxScroll));
+      const percentage = Math.round(((activeChapter + local) / activeBook.chapters.length) * 100);
+      document.getElementById('readerProgress').style.width = `${Math.max(0,Math.min(100,percentage))}%`;
+      document.getElementById('readerProgressText').textContent = `${activeChapter+1}/${activeBook.chapters.length}-bo‘lim · ${Math.max(0,Math.min(100,percentage))}%`;
+      if (save) {
+        const map = getProgressMap();
+        map[activeBook.id] = {chapter:activeChapter, scrollTop:scroll.scrollTop || 0, percent:percentage, updatedAt:Date.now()};
+        safeWrite(KEYS.progress, map);
+      }
+    }
+    function renderReaderChapter(restoreTop=0) {
+      if (!activeBook) return;
+      const chapter = activeBook.chapters[activeChapter];
+      const paragraphs = String(chapter.text || '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+      const chapterBlocks = paragraphs.map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
+      const isLast = activeChapter === activeBook.chapters.length - 1;
+      document.getElementById('readerTitle').textContent = `${activeBook.title} · ${chapter.title}`;
+      document.getElementById('readingPage').innerHTML = `
+        <div class="reader-overline">${esc(activeBook.category)} · ${activeChapter+1}-bo‘lim</div>
+        <h1>${esc(activeBook.title)}</h1><p class="reader-byline">${esc(activeBook.author)} · Zarra uchun qisqa namuna</p>
+        <div class="reader-demo-note">Eslatma: quyidagi matn Zarra uchun yozilgan original namuna. U ko‘rsatilgan asarning asl matni yoki muallifdan olingan parcha emas.</div>
+        <h2 class="chapter-heading">${esc(chapter.title)}</h2>${chapterBlocks}
+        <div class="reader-end"><div class="chapter-actions"><button class="btn btn-secondary" type="button" id="prevChapter" ${activeChapter===0?'disabled':''}>← Oldingi bo‘lim</button><button class="btn btn-primary" type="button" id="nextChapter">${isLast?'O‘qishni yakunlash':'Keyingi bo‘lim →'}</button></div>
+        ${renderReflection(activeBook, activeChapter)}</div>`;
+      const scroll = document.getElementById('readerScroll');
+      scroll.scrollTop = Math.max(0, Number(restoreTop) || 0);
+      setTimeout(()=>updateReaderProgress(true), 50);
+    }
+    function openReader(id) {
+      const book = findBook(id); if (!book || !book.chapters.length) return;
+      closeFocusTimer(false);
+      activeBook = book;
+      const saved = progressFor(id);
+      activeChapter = Math.min(Math.max(0, Number(saved.chapter) || 0), book.chapters.length-1);
+      const prefs = safeRead(KEYS.reader, {});
+      readerTheme = ['light','sepia','dark'].includes(prefs.theme) ? prefs.theme : 'light';
+      readerFont = Math.min(25, Math.max(16, Number(prefs.font) || 19));
+      setReaderPrefs(); renderReaderChapter(saved.scrollTop || 0);
+      showOverlay('readerOverlay');
+    }
+    function closeReader() {
+      updateReaderProgress(true); closeFocusTimer(false); hideOverlay('readerOverlay'); activeBook = null;
+      renderLibrary(); // Jadvaldagi o‘qish foizi darhol yangilansin.
+    }
+    function changeChapter(delta) {
+      if (!activeBook) return;
+      const next = activeChapter + delta;
+      if (next < 0) return;
+      if (next >= activeBook.chapters.length) {
+        updateReaderProgress(true); toast('Parcha yakunlandi. Bir fikrni yozib qoldirishni unutmang.'); return;
+      }
+      updateReaderProgress(true); activeChapter = next; renderReaderChapter(0);
+    }
+    function saveReflection(form) {
+      const bookId = form.dataset.book;
+      const chapter = Number(form.dataset.chapter);
+      const text = String(form.querySelector('textarea')?.value || '').trim();
+      const notes = getNotes(); notes[noteKey(bookId,chapter)] = text;
+      safeWrite(KEYS.notes, notes); toast(text ? 'Fikringiz shu qurilmada saqlandi.' : 'Bo‘sh qayd saqlandi. Istalgan payt yangilashingiz mumkin.');
+    }
+    function changeFont(delta) { readerFont = Math.min(25, Math.max(16, readerFont + delta)); setReaderPrefs(); }
+
+    // Optional focus timer, independent from reading progress.
+    function creditFocusMinutes() {
+      const completed = Math.floor(focusElapsedSeconds / 60);
+      const earned = completed - focusAwardedMinutes;
+      if (earned > 0) {
+        addReadMinute(earned);
+        focusAwardedMinutes = completed;
+      }
+    }
+    function closeFocusTimer(showMessage=true) {
+      creditFocusMinutes();
+      if (focusInterval) clearInterval(focusInterval);
+      focusInterval = null; focusSeconds = 0; focusDuration = 0;
+      focusElapsedSeconds = 0; focusAwardedMinutes = 0;
+      const status = document.getElementById('focusStatus');
+      if (status) status.textContent = 'Ixtiyoriy';
+      if (showMessage) toast('Taymer to‘xtatildi. O‘qishni o‘z ritmingizda davom ettiring.');
+    }
+    function startFocusTimer(minutes) {
+      closeFocusTimer(false);
+      focusDuration = Math.max(1, Math.min(30, Number(minutes) || 3)) * 60;
+      focusSeconds = focusDuration;
+      updateFocusStatus();
+      focusInterval = setInterval(()=>{
+        focusSeconds = Math.max(0, focusSeconds - 1);
+        focusElapsedSeconds += 1;
+        creditFocusMinutes();
+        updateFocusStatus();
+        if (focusSeconds <= 0) {
+          clearInterval(focusInterval); focusInterval = null;
+          document.getElementById('focusStatus').textContent = 'Tugadi';
+          toast('Tanlagan vaqtingiz tugadi. Kichik qadam tashladingiz — shu yetarli.');
+        }
+      },1000);
+    }
+    function updateFocusStatus() {
+      const m = Math.floor(focusSeconds/60), s = focusSeconds%60;
+      document.getElementById('focusStatus').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    // Barrier tracker and tailored strategy
+    function getBarrierData() {
+      const value = safeRead(KEYS.barriers, {counts:{}, logs:[], tried:[]});
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return {counts:{},logs:[],tried:[]};
+      return {counts:value.counts && typeof value.counts === 'object' ? value.counts : {}, logs:Array.isArray(value.logs)?value.logs:[], tried:Array.isArray(value.tried)?value.tried:[]};
+    }
+    function renderBarriers() {
+      const data = getBarrierData();
+      const tableBody = document.getElementById('barrierTableBody');
+      if (tableBody) tableBody.innerHTML = barriers.map(item=>`<tr><td>${esc(item.title)}</td><td>${esc(item.subtitle)}</td><td>${esc(item.step)}</td><td><span class="table-count">${Math.max(0, Number(data.counts[item.id]) || 0)}</span></td></tr>`).join('');
+      document.getElementById('barrierGrid').innerHTML = barriers.map(item=>`<button class="barrier-card ${activeBarrier===item.id?'active':''}" type="button" data-barrier="${item.id}"><span class="barrier-count">${Number(data.counts[item.id]||0)} marta</span><span class="barrier-icon">${item.icon}</span><b>${esc(item.title)}</b><small>${esc(item.subtitle)}</small></button>`).join('');
+      const chosen = barriers.find(item=>item.id===activeBarrier);
+      const panel = document.getElementById('strategyPanel');
+      if (!chosen) {
+        panel.innerHTML = `<span class="strategy-label">Kichik amaliy yechim</span><h3>Avval to‘siqni tanlang</h3><p>Bu yerda ayblash yo‘q. Faqat keyingi safar boshlashni osonlashtiradigan kichik tajriba bor.</p><div class="strategy-step"><span>↗</span><div><b>3 daqiqalik qoida</b><small>Faqat kitobni oching va uch daqiqa o‘qing. Davom ettirish majburiy emas.</small></div></div>`;
+        return;
+      }
+      const tried = data.tried.includes(chosen.id);
+      panel.innerHTML = `<span class="strategy-label">Siz qayd etgan to‘siq</span><h3>${esc(chosen.heading)}</h3><p>${esc(chosen.why)}</p><div class="strategy-step"><span>↗</span><div><b>Keyingi safar sinab ko‘ring</b><small>${esc(chosen.step)}</small></div></div><button class="btn ${tried?'btn-secondary':'btn-primary'}" type="button" id="tryStrategy">${tried?'✓ Sinab ko‘rish rejalashtirilgan':'Bugun sinab ko‘raman'}</button>`;
+    }
+    function logBarrier(id) {
+      const item = barriers.find(x=>x.id===id); if (!item) return;
+      const data = getBarrierData(); data.counts[id] = Number(data.counts[id] || 0) + 1;
+      data.logs.unshift({id, date:todayKey()}); data.logs = data.logs.slice(0,40);
+      safeWrite(KEYS.barriers,data); activeBarrier=id; renderBarriers();
+      toast('Qayd etildi. Endi shu vaziyat uchun kichik usulni ko‘ring.');
+    }
+    function markStrategyTried() {
+      if (!activeBarrier) return;
+      const data=getBarrierData(); if (!data.tried.includes(activeBarrier)) data.tried.push(activeBarrier);
+      safeWrite(KEYS.barriers,data); renderBarriers(); toast('Yaxshi. Bu kichik tajribani keyingi safar sinab ko‘ring.');
+    }
+
+    // Adding own text: split chapters on a standalone --- line.
+    function parseChapters(raw) {
+      const blocks = String(raw || '').split(/^\s*---\s*$/m).map(x=>x.trim()).filter(Boolean);
+      return blocks.map((block,index)=>{
+        const lines = block.split(/\r?\n/);
+        let title = `${index+1}-parcha`;
+        if (lines.length > 1 && (/^#{1,2}\s/.test(lines[0]) || /^\d+[-.)]\s*/.test(lines[0]) || /:$/.test(lines[0]))) {
+          title = lines.shift().replace(/^#{1,2}\s*/, '').replace(/^\d+\s*[-.)]\s*(?:bob|bo‘lim|qism)?\s*:?\s*/i, '').replace(/:$/,'').trim() || title;
+        }
+        return {title, text:lines.join('\n').trim() || block};
+      }).filter(ch=>ch.text);
+    }
+    function openAddDialog() {
+      const form=document.getElementById('addBookForm'); form.reset();
+      document.getElementById('addCategory').value='Mustaqil matn';
+      showOverlay('addOverlay');
+    }
+    function saveNewBook(event) {
+      event.preventDefault();
+      if (submitLocked) return;
+      const form=event.currentTarget;
+      if (!form.reportValidity()) return;
+      const submit=document.getElementById('saveBookButton');
+      submitLocked=true; submit.disabled=true;
+      try {
+        const data=new FormData(form);
+        const sourceRaw=String(data.get('source')||'').trim();
+        const source=safeUrl(sourceRaw);
+        if (sourceRaw && !source) { toast('Havola http:// yoki https:// bilan boshlanishi kerak.'); return; }
+        const chapters=parseChapters(data.get('text'));
+        if (!chapters.length) { toast('Kamida bitta matn bo‘limini kiriting.'); return; }
+        const rawBook={
+          id:`custom-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,
+          title:String(data.get('title')||'').trim(), author:String(data.get('author')||'').trim() || 'Mustaqil muallif',
+          category:String(data.get('category')||'').trim() || 'Mustaqil matn', minutes:Number(data.get('minutes')||7),
+          tags:String(data.get('tags')||'').split(',').map(t=>t.trim()).filter(Boolean),
+          focus:['low','curious','deep'], color:palette[books.length % palette.length],
+          summary:String(data.get('summary')||'').trim(), question:String(data.get('question')||'').trim() || 'Bu matndan qanday bitta fikrni olib qolasiz?',
+          sourceUrl:source, sourceLabel:'Siz qo‘shgan manbani ochish', sourceType:'Foydalanuvchi qo‘shgan havola', chapters
+        };
+        const book=normalizeBook(rawBook);
+        if (!book) { toast('Kitob ma’lumotlarini tekshirib qayta urinib ko‘ring.'); return; }
+        const custom=safeRead(KEYS.custom,[]); const list=Array.isArray(custom)?custom:[];
+        list.push(book);
+        if (!safeWrite(KEYS.custom,list)) return;
+        books=loadBooks(); activeCategory='Barchasi'; activeTag='';
+        document.getElementById('searchInput').value=''; renderAll(); hideOverlay('addOverlay');
+        toast('Matningiz kutubxonaga qo‘shildi. Endi 3 daqiqadan boshlashingiz mumkin.');
+      } catch (error) {
+        toast('Matnni saqlashda xatolik yuz berdi. Maydonlarni qayta tekshiring.');
+      } finally {
+        submitLocked=false; submit.disabled=false;
+      }
+    }
+
+    // Theme preferences
+    function applyTheme(theme) {
+      const dark=theme==='dark'; document.body.classList.toggle('dark',dark);
+      document.getElementById('themeToggle').textContent=dark?'☼':'◐';
+      document.getElementById('themeToggle').setAttribute('aria-label',dark?'Yorug‘ mavzuni yoqish':'Qorong‘i mavzuni yoqish');
+      safeWrite(KEYS.theme,dark?'dark':'light');
+    }
+
+    // Hash-based multi-view navigation: only one workspace is visible at a time.
+    const VALID_VIEWS = ['match','barriers','library','about'];
+    function currentViewFromHash() {
+      const raw = String(window.location.hash || '').slice(1);
+      const alias = raw === 'home' ? 'match' : (raw === 'about-zarra' ? 'about' : raw);
+      return VALID_VIEWS.includes(alias) ? alias : 'match';
+    }
+    function activateView(view, updateHistory=true) {
+      const active = VALID_VIEWS.includes(view) ? view : 'match';
+      document.querySelectorAll('.view-panel').forEach(panel=>panel.classList.toggle('active', panel.id === active));
+      document.querySelectorAll('[data-view-link]').forEach(link=>{
+        const selected = link.dataset.viewLink === active;
+        link.classList.toggle('active', selected);
+        if (selected) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
+      });
+      if (updateHistory && window.location.hash !== `#${active}`) history.pushState({view:active},'',`#${active}`);
+      window.scrollTo({top:0, behavior:'auto'});
+    }
+    document.querySelectorAll('[data-view-link]').forEach(link=>link.addEventListener('click', event=>{
+      event.preventDefault(); activateView(link.dataset.viewLink, true);
+    }));
+    window.addEventListener('popstate', ()=>activateView(currentViewFromHash(), false));
+    window.addEventListener('hashchange', ()=>activateView(currentViewFromHash(), false));
+
+    // Event delegation keeps newly rendered controls functional.
+    document.addEventListener('click', event=>{
+      const target=event.target.closest('button, [data-close]');
+      if (!target) return;
+      if (target.dataset.close) { hideOverlay(target.dataset.close); return; }
+      if (target.dataset.time) { chosenTime=target.dataset.time; updateChoiceStates(); return; }
+      if (target.dataset.focus) { chosenFocus=target.dataset.focus; updateChoiceStates(); return; }
+      if (target.id==='findMatch') { renderMatches(); return; }
+      if (target.dataset.start) { const id=target.dataset.start; hideOverlay('detailOverlay'); openReader(id); return; }
+      if (target.dataset.detail) { openDetail(target.dataset.detail); return; }
+      if (target.dataset.category) { activeCategory=target.dataset.category; activeTag=''; renderFilters(); renderLibrary(); return; }
+      if (target.dataset.tag) { activeTag=activeTag===target.dataset.tag?'':target.dataset.tag; renderFilters(); renderLibrary(); return; }
+      if (target.dataset.libraryView) { setLibraryView(target.dataset.libraryView); return; }
+      if (target.dataset.barrier) { logBarrier(target.dataset.barrier); return; }
+      if (target.id==='tryStrategy') { markStrategyTried(); return; }
+      if (target.id==='openAdd' || target.id==='libraryAdd') { openAddDialog(); return; }
+      if (target.id==='themeToggle') { applyTheme(document.body.classList.contains('dark')?'light':'dark'); return; }
+      if (target.id==='readerBack' || target.id==='readerCloseBottom') { closeReader(); return; }
+      if (target.id==='fontDown') { changeFont(-1); return; }
+      if (target.id==='fontUp') { changeFont(1); return; }
+      if (target.dataset.readerTheme) { readerTheme=target.dataset.readerTheme; setReaderPrefs(); return; }
+      if (target.dataset.focusTimer) { startFocusTimer(Number(target.dataset.focusTimer)); return; }
+      if (target.id==='focusStop') { closeFocusTimer(true); return; }
+      if (target.id==='prevChapter') { changeChapter(-1); return; }
+      if (target.id==='nextChapter') { changeChapter(1); return; }
+    });
+    document.getElementById('addBookForm').addEventListener('submit', saveNewBook);
+    document.getElementById('searchInput').addEventListener('input', renderLibrary);
+    document.getElementById('readerScroll').addEventListener('scroll', ()=>updateReaderProgress(true), {passive:true});
+    document.addEventListener('submit', event=>{
+      if (event.target && event.target.id==='reflectionForm') { event.preventDefault(); saveReflection(event.target); }
+    });
+    document.querySelectorAll('.overlay').forEach(overlay=>overlay.addEventListener('click', event=>{
+      if (event.target===overlay && overlay.id!=='readerOverlay') hideOverlay(overlay.id);
+    }));
+    document.addEventListener('keydown', event=>{
+      if (event.key==='Escape') {
+        const open=document.querySelector('.overlay.open');
+        if (open && open.id==='readerOverlay') closeReader();
+        else if (open) hideOverlay(open.id);
+      }
+    });
+
+    // Initialize safely from local preferences.
+    const savedTheme=safeRead(KEYS.theme,'light'); applyTheme(savedTheme==='dark'?'dark':'light');
+    const savedReader=safeRead(KEYS.reader,{});
+    readerTheme=['light','sepia','dark'].includes(savedReader.theme)?savedReader.theme:'light';
+    readerFont=Math.min(25,Math.max(16,Number(savedReader.font)||19));
+    updateChoiceStates(); renderAll(); renderBarriers(); renderMatches();
+    const initialView = currentViewFromHash();
+    if (window.location.hash !== `#${initialView}`) history.replaceState({view:initialView},'', `#${initialView}`);
+    activateView(initialView, false);
+  </script>
+</body>
+</html>
