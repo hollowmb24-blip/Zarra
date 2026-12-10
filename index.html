@@ -333,6 +333,87 @@
     .toast { position: fixed; z-index: 120; left: 50%; bottom: 25px; transform: translate(-50%, 14px); opacity: 0; pointer-events: none; max-width: min(460px, calc(100% - 30px)); padding: 12px 17px; border-radius: 11px; background: #27352d; color: #f5f7f0; box-shadow: var(--shadow-lg); font-size: 11px; line-height: 1.5; transition: .22s; }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
+    .matcher-top-actions { display:flex; align-items:center; gap:9px; flex-wrap:wrap; justify-content:flex-end; }
+    .mood-open-btn { min-height:42px; padding:9px 13px; border:1px solid var(--line); border-radius:10px; background:var(--surface-2); color:var(--accent-strong); font-size:12px; font-weight:800; }
+    .mood-open-btn:hover { border-color:var(--accent); }
+    .match-heading { flex-wrap:wrap; }
+    .match-heading .match-mood-note { display:block; width:100%; margin-top:4px; color:var(--muted); font-size:12px; line-height:1.5; }
+    .match-primary { grid-template-columns:86px minmax(0,1fr); gap:19px; padding:22px; }
+    .match-primary > .book-mark { width:86px; height:119px; }
+    .match-kicker { font-size:11px; }
+    .match-copy h3 { font-size:25px; }
+    .match-author { font-size:13px; }
+    .match-reason { margin:11px 0 13px; font-size:14px; line-height:1.65; }
+    .match-actions .btn { min-height:46px; padding:12px 17px; font-size:13px; }
+    .match-actions .save-btn { min-height:46px; }
+    .recommendation-toolbar { display:flex; align-items:center; justify-content:space-between; gap:15px; margin:19px 0 0; }
+    .recommendation-toolbar b { font-size:14px; }
+    .recommendation-toolbar span { color:var(--muted); font-size:12px; }
+    .recommendation-item { flex:0 0 166px; width:166px; display:grid; gap:8px; }
+    .recommendation-chip { width:166px; }
+    .recommendation-item-actions { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .recommendation-item-actions .save-btn,.recommendation-read { min-width:0; min-height:39px; padding:8px 7px; border-radius:9px; font-size:11px; font-weight:800; text-align:center; }
+    .recommendation-read { border:1px solid var(--accent); background:var(--accent); color:#fffaf5; }
+    .recommendation-read:hover { background:var(--accent-strong); }
+    .recommendation-strip { height:390px; }
+    .recommendation-track { padding:40px 0 32px; }
+    .recommendation-set { gap:19px; }
+    .recommendation-set[aria-hidden="true"] { pointer-events:none; }
+    .recommendation-strip .recommendation-chip { height:222px; }
+    .recommendation-strip .recommendation-chip .chip-rank { font-size:9px; }
+    .recommendation-strip .recommendation-chip .chip-title { font-size:20px; }
+    .mood-overlay { z-index:100; padding:0; background:transparent; backdrop-filter:none; }
+    .mood-overlay.open { display:block; animation:fade-in .2s ease both; }
+    .mood-stage { --mood-a:#e8e0cc; --mood-b:#dce4df; position:relative; min-height:100vh; width:100%; overflow:auto; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(25px,5vw,68px); color:#26312c; background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.75),transparent 54%),linear-gradient(130deg,var(--mood-a),var(--mood-b)); transition:background .45s ease; }
+    .mood-stage[data-mood="tushkun"] { --mood-a:#d5d3df; --mood-b:#e2dfe7; }
+    .mood-stage[data-mood="sokin"] { --mood-a:#d4e2d8; --mood-b:#eee8dd; }
+    .mood-stage[data-mood="motadil"] { --mood-a:#e8dfca; --mood-b:#dce7e2; }
+    .mood-stage[data-mood="ilhomlangan"] { --mood-a:#f1d8bd; --mood-b:#e4e4cc; }
+    .mood-stage[data-mood="joshqin"] { --mood-a:#efc9ad; --mood-b:#d4dce5; }
+    .mood-close { position:absolute; top:23px; right:25px; z-index:2; width:48px; height:48px; border:1px solid rgba(38,49,44,.2); border-radius:50%; background:rgba(255,255,255,.38); color:#26312c; font-size:26px; }
+    .mood-stage-brand { display:flex; align-items:center; gap:13px; font-size:19px; font-weight:800; letter-spacing:-.04em; }
+    .mood-stage-brand .brand-mark { width:43px; height:43px; border-color:#657469; color:#405449; }
+    .mood-stage-brand small { display:block; margin-top:2px; color:rgba(38,49,44,.65); font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+    .mood-stage-center { width:min(850px,100%); margin:auto; padding:42px 0; text-align:center; }
+    .mood-kicker { color:#53685b; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .mood-stage-center h2 { max-width:780px; margin:20px auto 24px; font-size:clamp(34px,5vw,60px); line-height:1.13; letter-spacing:-.05em; }
+    .mood-active-emoji { margin-top:20px; font-size:38px; }
+    .mood-active-label { margin-top:9px; font-family:'Literata',Georgia,serif; font-size:clamp(40px,6vw,72px); line-height:1.1; }
+    .mood-active-description { max-width:560px; min-height:54px; margin:12px auto 28px; color:rgba(38,49,44,.72); font-size:17px; line-height:1.65; }
+    .mood-slider-wrap { max-width:730px; margin:0 auto; padding:15px 8px 0; }
+    .mood-slider-wrap input { width:100%; height:12px; margin:0; appearance:none; border-radius:99px; background:linear-gradient(90deg,#8b8aa6,#72917f,#b5a17d,#c78a62,#a96448); cursor:pointer; }
+    .mood-slider-wrap input::-webkit-slider-thumb { width:31px; height:31px; appearance:none; border:5px solid #fff; border-radius:50%; background:#405449; box-shadow:0 4px 16px rgba(29,43,35,.25); }
+    .mood-slider-wrap input::-moz-range-thumb { width:21px; height:21px; border:5px solid #fff; border-radius:50%; background:#405449; box-shadow:0 4px 16px rgba(29,43,35,.25); }
+    .mood-slider-labels { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin-top:17px; color:rgba(38,49,44,.67); font-size:12px; font-weight:700; }
+    .mood-slider-labels span:first-child { text-align:left; }
+    .mood-slider-labels span:nth-child(2),.mood-slider-labels span:nth-child(3),.mood-slider-labels span:nth-child(4) { text-align:center; }
+    .mood-slider-labels span:last-child { text-align:right; }
+    .mood-reassurance { margin:28px 0 0; color:rgba(38,49,44,.64); font-size:13px; }
+    .mood-stage-bottom { width:min(730px,100%); margin:0 auto; display:grid; justify-items:center; gap:10px; }
+    .mood-continue { width:100%; min-height:62px; border-radius:16px; font-size:17px; }
+    .mood-stage-bottom > span { color:rgba(38,49,44,.62); font-size:12px; }
+    @media(max-width:700px) {
+      .matcher-top { align-items:flex-start; }
+      .matcher-top-actions { flex-direction:column; align-items:flex-end; }
+      .mood-open-btn { min-height:40px; font-size:11px; }
+      .match-primary { grid-template-columns:68px minmax(0,1fr); gap:12px; padding:15px; }
+      .match-primary > .book-mark { width:68px; height:96px; }
+      .match-copy h3 { font-size:20px; }
+      .match-reason { font-size:12px; }
+      .recommendation-strip { height:370px; }
+      .recommendation-item { flex-basis:150px; width:150px; }
+      .recommendation-chip { width:150px; }
+      .recommendation-toolbar { align-items:flex-start; flex-direction:column; }
+      .mood-stage { padding:24px 20px 27px; }
+      .mood-stage-center { padding:25px 0; }
+      .mood-stage-center h2 { font-size:37px; }
+      .mood-active-label { font-size:49px; }
+      .mood-active-description { min-height:75px; font-size:15px; }
+      .mood-slider-labels { font-size:9px; }
+      .mood-close { top:16px; right:16px; width:43px; height:43px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .recommendation-track { animation:none; } }
+
     @media (max-width: 980px) {
       .hero-grid { grid-template-columns: 1fr; gap: 30px; }
       .hero-copy { max-width: 720px; }
@@ -679,7 +760,7 @@
         <div class="matcher" aria-labelledby="matcherTitle">
           <div class="matcher-top">
             <div><h2 id="matcherTitle">Hozir sizga nima mos?</h2><p>Ikki tanlov. Sizga mos bitta qisqa o‘qish.</p></div>
-            <span class="step-label">1 / 2</span>
+            <div class="matcher-top-actions"><span class="step-label">1 / 2</span><button class="mood-open-btn" type="button" id="openMood">☼ Kayfiyatni tanlash</button></div>
           </div>
           <label class="field-label">Qancha vaqtingiz bor?</label>
           <div class="choice-row" id="timeChoices">
@@ -695,7 +776,7 @@
           </div>
           <button type="button" class="btn btn-primary matcher-submit" id="findMatch">Menga mos o‘qishni topish <span>→</span></button>
           <div class="match-area" id="matchArea" aria-live="polite">
-            <div class="match-placeholder">Vaqt va diqqat holatingizni tanlang. Zarra sizga bitta asosiy tavsiya va yana oltitagacha mos o‘qishni ko‘rsatadi.</div>
+            <div class="match-placeholder">Vaqt, diqqat va kayfiyatni tanlang. Zarra bitta asosiy tavsiya hamda sakkizta qo‘shimcha o‘qishni saralaydi.</div>
           </div>
         </div>
       </div>
@@ -742,7 +823,7 @@
         <div class="library-tools">
           <div class="library-search-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Sarlavha, muallif yoki teg bo‘yicha qidiring" aria-label="Kutubxonadan qidirish" /></label><label class="duration-filter-label">Vaqt <select id="durationFilter" aria-label="O‘qish vaqti bo‘yicha filtrlash"><option value="all">Barchasi</option><option value="3">3 daqiqagacha</option><option value="7">7 daqiqagacha</option><option value="15">8–15 daqiqa</option></select></label></div>
           <div class="library-tool-right">
-            <div class="result-count" id="resultCount" aria-live="polite">16 ta o‘qish</div>
+            <div class="result-count" id="resultCount" aria-live="polite">30 ta o‘qish</div>
             <div class="view-toggle" role="group" aria-label="Kutubxona ko‘rinishi">
               <button class="view-toggle-btn active" type="button" data-library-view="cards" aria-pressed="true">Kartochka</button>
               <button class="view-toggle-btn" type="button" data-library-view="table" aria-pressed="false">Jadval</button>
@@ -805,6 +886,26 @@
   </div>
 
   <!-- Shaxsiy profil -->
+  <div class="overlay mood-overlay" id="moodOverlay" role="dialog" aria-modal="true" aria-labelledby="moodTitle">
+    <section class="mood-stage" id="moodStage" data-mood="motadil">
+      <button class="mood-close" type="button" data-close="moodOverlay" aria-label="Yopish">×</button>
+      <div class="mood-stage-brand"><span class="brand-mark">z</span><span>zarra <small>kayfiyatni tinglash</small></span></div>
+      <div class="mood-stage-center">
+        <span class="mood-kicker">Kichik tanaffus · o‘zingizga quloq tuting</span>
+        <h2 id="moodTitle">Hozir o‘zingizni qanday his qilyapsiz?</h2>
+        <div class="mood-active-emoji" id="moodEmoji">◌</div>
+        <div class="mood-active-label" id="moodLabel">Mo‘tadil</div>
+        <p class="mood-active-description" id="moodDescription">Yangi fikrga ochiq, shoshilmasdan tanlash mumkin bo‘lgan holat.</p>
+        <div class="mood-slider-wrap">
+          <input id="moodSlider" type="range" min="0" max="4" step="1" value="2" aria-label="Kayfiyat holatini tanlang" aria-valuetext="Mo‘tadil" />
+          <div class="mood-slider-labels"><span>Tushkun</span><span>Sokin</span><span>Mo‘tadil</span><span>Ilhomlangan</span><span>Jo‘shqin</span></div>
+        </div>
+        <p class="mood-reassurance">Bu test emas. To‘g‘ri yoki noto‘g‘ri kayfiyat yo‘q — hozirgi holatingizni tanlang.</p>
+      </div>
+      <div class="mood-stage-bottom"><button class="btn btn-primary mood-continue" type="button" id="continueMood">Davom etish →</button><span>Tanlovingiz tavsiyalarni o‘zgartiradi.</span></div>
+    </section>
+  </div>
+
   <div class="overlay" id="profileOverlay" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
     <div class="dialog"><button class="dialog-close" type="button" data-close="profileOverlay" aria-label="Yopish">×</button>
       <h2 id="profileTitle">Sizning profilingiz</h2><p class="dialog-intro">Maqsadingizni belgilang. Ma’lumotlar faqat shu brauzerda saqlanadi.</p>
@@ -877,12 +978,12 @@
     'use strict';
     const KEYS = {
       custom: 'zarra_custom_books_v1', progress: 'zarra_read_progress_v1', notes: 'zarra_reflections_v1',
-      barriers: 'zarra_barriers_v1', stats: 'zarra_daily_stats_v1', theme: 'zarra_ui_theme_v1', reader: 'zarra_reader_prefs_v1', saved: 'zarra_saved_books_v1', profile: 'zarra_profile_v1', game: 'zarra_focus_game_v1', habit: 'zarra_daily_habit_v1', quotes: 'zarra_quotes_v1', polls: 'zarra_thought_polls_v1'
+      barriers: 'zarra_barriers_v1', stats: 'zarra_daily_stats_v1', theme: 'zarra_ui_theme_v1', reader: 'zarra_reader_prefs_v1', saved: 'zarra_saved_books_v1', profile: 'zarra_profile_v1', game: 'zarra_focus_game_v1', habit: 'zarra_daily_habit_v1', quotes: 'zarra_quotes_v1', polls: 'zarra_thought_polls_v1', mood: 'zarra_mood_v1'
     };
     const palette = ['#566e61','#8c624d','#5c6781','#8a704c','#607c83','#7b5d68','#57725a','#80654d'];
     const seedBooks = [
       {
-        id:'otkan-kunlar', title:'O‘tkan kunlar', author:'Abdulla Qodiriy', category:'Klassika', minutes:15, focus:['deep','curious'], tags:['Tarix','Munosabatlar','Klassika'], color:'#6d5b4b',
+        id:'otkan-kunlar', title:'O‘tkan kunlar', author:'Abdulla Qodiriy', category:'Klassika', minutes:15, focus:['deep','curious'], moods:['motadil', 'ilhomlangan', 'joshqin'], tags:['Tarix','Munosabatlar','Klassika'], color:'#6d5b4b',
         summary:'Otabek va Kumush taqdiri orqali muhabbat, oilaviy qarorlar va jamiyatdagi o‘zgarishlar haqida o‘ylashga chorlaydigan o‘zbek romani.',
         question:'Otabekning o‘rnida bo‘lganingizda, an’ana va shaxsiy tanlov o‘rtasida qanday yo‘l tutardingiz?',
         sourceUrl:'https://akbt.terdpi.uz/uz/books/2457', sourceLabel:'Raqamli kutubxona sahifasini ochish', sourceType:'Kutubxona katalogi',
@@ -893,7 +994,7 @@
         ]
       },
       {
-        id:'mehrobdan-chayon', title:'Mehrobdan chayon', author:'Abdulla Qodiriy', category:'Klassika', minutes:15, focus:['deep','curious'], tags:['Tarix','Adolat','Klassika'], color:'#9a624b',
+        id:'mehrobdan-chayon', title:'Mehrobdan chayon', author:'Abdulla Qodiriy', category:'Klassika', minutes:15, focus:['deep','curious'], moods:['motadil', 'ilhomlangan', 'joshqin'], tags:['Tarix','Adolat','Klassika'], color:'#9a624b',
         summary:'Anvar va Ra’no taqdiri orqali adolatsizlik, mansabparastlik va insoniy jasorat mavzularini yoritadigan tarixiy roman.',
         question:'Sizningcha, adolatni saqlashda jasorat muhimroqmi yoki bilim va sabr?',
         sourceUrl:'https://library.turan-edu.uz/kitob/1868/oqish/', sourceLabel:'Onlayn o‘qish oynasini ochish', sourceType:'TIU elektron kutubxonasi',
@@ -904,7 +1005,7 @@
         ]
       },
       {
-        id:'lison-ut-tayr', title:'Lison ut-tayr', author:'Alisher Navoiy', category:'Mumtoz adabiyot', minutes:7, focus:['deep','curious'], tags:['Falsafa','Ramziy','Mumtoz'], color:'#65745f',
+        id:'lison-ut-tayr', title:'Lison ut-tayr', author:'Alisher Navoiy', category:'Mumtoz adabiyot', minutes:7, focus:['deep','curious'], moods:['motadil', 'ilhomlangan'], tags:['Falsafa','Ramziy','Mumtoz'], color:'#65745f',
         summary:'Qushlar safarining ramziy tasviri orqali o‘zlikni anglash, maqsad sari intilish va ichki kamolot haqida fikr yuritadigan doston.',
         question:'Siz uchun o‘zini anglash yo‘lidagi eng katta to‘siq nima?',
         sourceUrl:'https://akbt.urdu.uz/uz/books/15260', sourceLabel:'Elektron kutubxona sahifasini ochish', sourceType:'Ochiq kirish katalogi',
@@ -915,7 +1016,7 @@
         ]
       },
       {
-        id:'xizr-tayogi', title:'Xizr tayog‘i', author:'Shodmonqul Salom', category:'Hikoya', minutes:7, focus:['low','curious'], tags:['Oila','Mehr','Hikoya'], color:'#6b7c70',
+        id:'xizr-tayogi', title:'Xizr tayog‘i', author:'Shodmonqul Salom', category:'Hikoya', minutes:7, focus:['low','curious'], moods:['tushkun', 'sokin', 'motadil'], tags:['Oila','Mehr','Hikoya'], color:'#6b7c70',
         summary:'Oddiy bir buyum, ota va farzand o‘rtasidagi mehr hamda kutish hissi orqali insoniy yaqinlik haqida o‘ylashga undaydigan hikoya.',
         question:'Sizda yaqin insoningizni eslatib turadigan oddiy buyum bormi?',
         sourceUrl:'https://ziyouz.uz/ozbek-nasri/shodmonqul-salom/shodmonqul-salom-xizr-tayogi-hikoya/', sourceLabel:'Ziyouz’da to‘liq hikoyani o‘qish', sourceType:'Ziyouz onlayn antologiyasi',
@@ -926,7 +1027,7 @@
         ]
       },
       {
-        id:'odam-haqida', title:'Odam haqida o‘n bir hol', author:'Shodmonqul Salom', category:'Esse', minutes:3, focus:['low','curious'], tags:['Fikr','Hayotiy','Qisqa'], color:'#8a795b',
+        id:'odam-haqida', title:'Odam haqida o‘n bir hol', author:'Shodmonqul Salom', category:'Esse', minutes:3, focus:['low','curious'], moods:['sokin', 'motadil'], tags:['Fikr','Hayotiy','Qisqa'], color:'#8a795b',
         summary:'Inson tabiati va kundalik kuzatuvlar haqida qisqa, obrazli mulohazalar to‘plami. Bir necha daqiqada o‘qib, fikrni davom ettirish mumkin.',
         question:'Odamni ko‘proq uning so‘zlari belgilaydimi yoki kundalik amallari?',
         sourceUrl:'https://ziyouz.uz/ozbek-nasri/shodmonqul-salom/shodmonqul-salom-odam-haqida-on-bir-hol-esse/', sourceLabel:'Ziyouz’da esseni o‘qish', sourceType:'Ziyouz onlayn antologiyasi',
@@ -937,7 +1038,7 @@
         ]
       },
       {
-        id:'uch-daqiqa', title:'Uch daqiqalik tanaffus', author:'Zarra tahririyati', category:'Odatlar', minutes:3, focus:['low'], tags:['Diqqat','Odat','Qisqa'], color:'#6b7d86',
+        id:'uch-daqiqa', title:'Uch daqiqalik tanaffus', author:'Zarra tahririyati', category:'Odatlar', minutes:3, focus:['low'], moods:['tushkun', 'sokin', 'motadil'], tags:['Diqqat','Odat','Qisqa'], color:'#6b7d86',
         summary:'Ish yoki dars orasidagi qisqa tanaffusni ekranni varaqlash o‘rniga sokin o‘qishga aylantirish haqida original mini-esse.',
         question:'Kun davomida qaysi bo‘sh lahzani o‘qish uchun ajratishingiz mumkin?',
         chapters:[
@@ -947,7 +1048,7 @@
         ]
       },
       {
-        id:'shahar-xaritasi', title:'Shahar xaritasi', author:'Zarra hikoyalari', category:'Fantastika', minutes:7, focus:['curious','deep'], tags:['Sarguzasht','Fantastika','Kashfiyot'], color:'#5e7285',
+        id:'shahar-xaritasi', title:'Shahar xaritasi', author:'Zarra hikoyalari', category:'Fantastika', minutes:7, focus:['curious','deep'], moods:['motadil', 'ilhomlangan', 'joshqin'], tags:['Sarguzasht','Fantastika','Kashfiyot'], color:'#5e7285',
         summary:'Bir o‘quvchi eski xaritada o‘z ko‘chasida yo‘q joyni topadi. Qisqa fantastik hikoya kuzatuvchanlik va qiziqish haqida.',
         question:'Siz yashaydigan joyda hali kashf qilmagan qanday kichik sirlar bo‘lishi mumkin?',
         chapters:[
@@ -957,7 +1058,7 @@
         ]
       },
       {
-        id:'bir-savol', title:'Bitta yaxshi savol', author:'Zarra tahririyati', category:'Psixologiya', minutes:7, focus:['curious','deep'], tags:['Fikrlash','O‘zini anglash','Qisqa'], color:'#806579',
+        id:'bir-savol', title:'Bitta yaxshi savol', author:'Zarra tahririyati', category:'Psixologiya', minutes:7, focus:['curious','deep'], moods:['sokin', 'motadil', 'ilhomlangan'], tags:['Fikrlash','O‘zini anglash','Qisqa'], color:'#806579',
         summary:'Kun oxirida o‘ziga beriladigan bir savol fikrlarni tartibga solishga va keyingi kichik qadamni ko‘rishga yordam beradi.',
         question:'Bugun nimani odatdagidan boshqacharoq qildingiz va bu sizga nimani o‘rgatdi?',
         chapters:[
@@ -967,7 +1068,7 @@
         ]
       },
       {
-        id:'sukutdagi-shahar', title:'Sukutdagi shahar', author:'Zarra hikoyalari', category:'Fantastika', minutes:7, focus:['curious','deep'], tags:['Fantastika','Sir','Kashfiyot'], color:'#486778', coverStyle:'fantasy',
+        id:'sukutdagi-shahar', title:'Sukutdagi shahar', author:'Zarra hikoyalari', category:'Fantastika', minutes:7, focus:['curious','deep'], moods:['sokin', 'motadil'], tags:['Fantastika','Sir','Kashfiyot'], color:'#486778', coverStyle:'fantasy',
         summary:'Bir tongda shahar tovushsiz qoladi. Yosh xaritachi bu sukunat ortida yashiringan sababni topish uchun ko‘chalarni kuzata boshlaydi.',
         question:'Sizningcha, shaharni shahar qiladigan narsa binolarmi yoki undagi insonlarning ovozimi?',
         chapters:[
@@ -977,7 +1078,7 @@
         ]
       },
       {
-        id:'diqqat-narxi', title:'Diqqatning narxi', author:'Zarra tahririyati', category:'Psixologiya', minutes:7, focus:['curious','deep'], tags:['Diqqat','Telefon','Psixologiya'], color:'#6a5b78', coverStyle:'orbit',
+        id:'diqqat-narxi', title:'Diqqatning narxi', author:'Zarra tahririyati', category:'Psixologiya', minutes:7, focus:['curious','deep'], moods:['sokin', 'motadil'], tags:['Diqqat','Telefon','Psixologiya'], color:'#6a5b78', coverStyle:'orbit',
         summary:'Bir vaqtning o‘zida ko‘p ish qilish nega charchatishi va e’tiborni bitta vazifaga qaytarish qanday yengillik berishi haqida qisqa o‘qish.',
         question:'Bugun diqqatingizni qaytarib olmoqchi bo‘lgan bitta vazifa qaysi?',
         chapters:[
@@ -987,7 +1088,7 @@
         ]
       },
       {
-        id:'bir-odat-bir-qadam', title:'Bir odat, bir qadam', author:'Zarra tahririyati', category:'Odatlar', minutes:3, focus:['low','curious'], tags:['Odat','Boshlash','Qisqa'], color:'#647761', coverStyle:'habits',
+        id:'bir-odat-bir-qadam', title:'Bir odat, bir qadam', author:'Zarra tahririyati', category:'Odatlar', minutes:3, focus:['low','curious'], moods:['tushkun', 'sokin', 'motadil'], tags:['Odat','Boshlash','Qisqa'], color:'#647761', coverStyle:'habits',
         summary:'Yangi odatni katta va’da bilan emas, allaqachon mavjud kundalik harakatga bog‘lab boshlash usuli.',
         question:'Qaysi kundalik odatingizdan keyin uch daqiqa o‘qishni qo‘shishingiz mumkin?',
         chapters:[
@@ -997,7 +1098,7 @@
         ]
       },
       {
-        id:'deraza-yonidagi-daftar', title:'Deraza yonidagi daftar', author:'Zarra hikoyalari', category:'Hikoya', minutes:3, focus:['low','curious'], tags:['Hikoya','Xotira','Mehr'], color:'#8a6556', coverStyle:'story',
+        id:'deraza-yonidagi-daftar', title:'Deraza yonidagi daftar', author:'Zarra hikoyalari', category:'Hikoya', minutes:3, focus:['low','curious'], moods:['tushkun', 'sokin', 'motadil'], tags:['Hikoya','Xotira','Mehr'], color:'#8a6556', coverStyle:'story',
         summary:'Eski daftar ichidan topilgan bitta yozuv ikki qo‘shnining yillar davomida aytilmay qolgan minnatdorchiligini ochadi.',
         question:'Kimga rahmat aytishni kechiktirib yuribsiz?',
         chapters:[
@@ -1007,7 +1108,7 @@
         ]
       },
       {
-        id:'vaqtning-uch-lahzasi', title:'Vaqtning uch lahzasi', author:'Zarra tahririyati', category:'Esse', minutes:3, focus:['low','deep'], tags:['Esse','Vaqt','Fikr'], color:'#8a795b', coverStyle:'essay',
+        id:'vaqtning-uch-lahzasi', title:'Vaqtning uch lahzasi', author:'Zarra tahririyati', category:'Esse', minutes:3, focus:['low','deep'], moods:['sokin', 'motadil'], tags:['Esse','Vaqt','Fikr'], color:'#8a795b', coverStyle:'essay',
         summary:'Kutish, eslash va rejalash orasida yashayotganimizni eslatadigan qisqa mulohaza. Uch daqiqalik sokin o‘qish uchun.',
         question:'Bugun qaysi lahzani shoshmasdan his qilishni xohlaysiz?',
         chapters:[
@@ -1017,7 +1118,7 @@
         ]
       },
       {
-        id:'bir-piyola-yomgir', title:'Bir piyola yomg‘ir', author:'Zarra hikoyalari', category:'Hikoya', minutes:7, focus:['low','curious'], tags:['Hikoya','Kuzatuv','Mehr'], color:'#718078', coverStyle:'story',
+        id:'bir-piyola-yomgir', title:'Bir piyola yomg‘ir', author:'Zarra hikoyalari', category:'Hikoya', minutes:7, focus:['low','curious'], moods:['tushkun', 'sokin', 'motadil'], tags:['Hikoya','Kuzatuv','Mehr'], color:'#718078', coverStyle:'story',
         summary:'Yomg‘irli bekatda uchrashgan ikki notanish insonning qisqa suhbati orqali e’tibor va mehrning oddiy ko‘rinishlari ochiladi.',
         question:'Notanish insonning kichik e’tibori sizning kuningizni o‘zgartirganmi?',
         chapters:[
@@ -1027,7 +1128,7 @@
         ]
       },
       {
-        id:'savol-berish-sanati', title:'Savol berish san’ati', author:'Zarra tahririyati', category:'Psixologiya', minutes:15, focus:['curious','deep'], tags:['Muloqot','Fikrlash','Psixologiya'], color:'#77728a', coverStyle:'orbit',
+        id:'savol-berish-sanati', title:'Savol berish san’ati', author:'Zarra tahririyati', category:'Psixologiya', minutes:15, focus:['curious','deep'], moods:['motadil', 'ilhomlangan', 'joshqin'], tags:['Muloqot','Fikrlash','Psixologiya'], color:'#77728a', coverStyle:'orbit',
         summary:'Yaxshi savol suhbatni chuqurlashtirishi, tushunmovchilikni kamaytirishi va yangi g‘oya topishga yordam berishi haqida uch qisqa bo‘lim.',
         question:'Qaysi savolni berishga shoshilmayapsiz, lekin u muhim bo‘lishi mumkin?',
         chapters:[
@@ -1037,7 +1138,7 @@
         ]
       },
       {
-        id:'tarixga-bir-nigoh', title:'Tarixga bir nigoh', author:'Zarra tahririyati', category:'Fikr / Tarix', minutes:15, focus:['deep','curious'], tags:['Tarix','Manba','Tanqidiy fikr'], color:'#776b4e', coverStyle:'archive',
+        id:'tarixga-bir-nigoh', title:'Tarixga bir nigoh', author:'Zarra tahririyati', category:'Fikr / Tarix', minutes:15, focus:['deep','curious'], moods:['motadil', 'ilhomlangan', 'joshqin'], tags:['Tarix','Manba','Tanqidiy fikr'], color:'#776b4e', coverStyle:'archive',
         summary:'Tarixiy voqealarni birgina nuqtayi nazardan emas, turli manbalar va oddiy odamlar tajribasi orqali o‘qish haqida mini-esse.',
         question:'Tarixiy voqeani tushunishda qaysi ovozlar ko‘pincha eshitilmay qoladi?',
         chapters:[
@@ -1045,7 +1146,148 @@
           {title:'Manbani tekshirish',text:'Bir voqea haqida ikki manba turlicha yozishi mumkin. Bu holatda darhol bittasini tanlash o‘rniga, muallif kimligini, qachon yozganini va nimani ko‘zlaganini so‘rash foydali.\n\nManba bilan ishlash shubha qilish uchungina emas, aniqroq tasavvur hosil qilish uchundir.'},
           {title:'O‘tmish va bugun',text:'Tarixdan saboq olish tayyor javoblarni ko‘chirib olish degani emas. O‘tmishdagi sharoit bugungidan farq qiladi, lekin insoniy ehtiyojlar, adolat va mas’uliyat haqidagi savollar takrorlanishi mumkin.\n\nTarixni o‘qish bizga hukm chiqarishdan oldin ko‘proq savol berishni o‘rgatadi.'}
         ]
+      },
+      {
+        id:'kecha-va-kunduz', title:'Kecha va kunduz', author:'Cho‘lpon', category:'Klassika', minutes:15, focus:['deep','curious'], moods:['motadil','ilhomlangan'], tags:['Jamiyat','Tanlov','Klassika'], color:'#80645f', coverStyle:'classic',
+        summary:'Davr, inson erki va jamiyatdagi qarashlar haqida mulohaza qilishga chorlaydigan roman bilan tanishuv uchun Zarra yozgan mustaqil hamroh mutolaa.',
+        question:'Inson o‘z hayotidagi qarorlarni erkin qabul qilishi uchun jamiyatda nimalar muhim?',
+        chapters:[
+          {title:'Davrning nafasi',text:'Har bir zamon o‘ziga xos tovushga ega: ko‘chalardagi gaplar, uy ichidagi qoidalar, odamlarning kelajak haqidagi orzulari. Tarixiy roman o‘qiganimizda, voqealar ortida ana shu kundalik tovushlarni ham eshitishga harakat qilamiz. Chunki davr faqat hukmdorlar yoki katta qarorlar bilan emas, oddiy insonlarning hayoti bilan ham quriladi.\n\nBir davrni tushunish uchun o‘sha paytdagi odamlar nimadan umid qilgani va nimadan xavotir olganini so‘rash kerak.'},
+          {title:'Erk va mas’uliyat',text:'Erkinlik faqat xohlagan ishni qilish emas. U tanlov qilish, oqibatini tushunish va boshqalarning huquqini ham hisobga olishdir. Ba’zan insonning shaxsiy istagi bilan atrofidagi muhitning talabi to‘qnashadi. Shunday vaziyatda savol tug‘iladi: odam o‘z fikrini qanday saqlab qolishi mumkin?\n\nBadiiy asar bizga tayyor hukm bermaydi; u turli qarashlarni ko‘rsatib, o‘z xulosamizni qurishga yordam beradi.'},
+          {title:'Bugunga qaragan ko‘zgu',text:'O‘tmish haqida o‘qish bugungi hayotni ham aniqroq ko‘rishga yordam beradi. Qaysi qarashlar o‘zgardi, qaysi muammolar boshqa shaklda davom etmoqda? Bu savollar tarixiy romanni hozirgi kun bilan bog‘laydi.\n\nO‘qishni tugatgach, bir fikrni yozib qo‘ying: siz uchun adolatli jamiyatning eng muhim belgisi nima?'}
+        ]
+      },
+      {
+        id:'shum-bola', title:'Shum bola', author:'G‘afur G‘ulom', category:'Hikoya', minutes:7, focus:['curious','low'], moods:['motadil','ilhomlangan','joshqin'], tags:['Hazil','Bolalik','Sarguzasht'], color:'#9b7951', coverStyle:'story',
+        summary:'Bolalikdagi topqirlik, hazil va hayot sinovlariga moslashish mavzularini eslatuvchi asar bilan tanishish uchun original hamroh o‘qish.',
+        question:'Qiyin vaziyatda hazil va topqirlik qanday yordam berishi mumkin?',
+        chapters:[
+          {title:'Topqirlikning boshlanishi',text:'Ba’zi bolalar dunyoni kattalardan boshqacha ko‘radi. Ular oddiy narsadan o‘yin topadi, kutilmagan savol beradi va qiyinchilikka duch kelganda yangi yo‘l izlaydi. Topqirlik har doim ham hamma narsani bilish emas; ko‘pincha mavjud imkoniyatni boshqacha ishlata olishdir.\n\nKulgi ham shu jarayonning bir qismi. U og‘ir vaziyatni yo‘qotmaydi, lekin unga boshqa tomondan qarashga yordam beradi.'},
+          {title:'Xatodan saboq',text:'Sarguzashtda reja doim ham kutilgandek ketmaydi. Bir eshik yopilsa, boshqa yo‘lni izlashga to‘g‘ri keladi. Shunda inson xatoni yashirish o‘rniga, undan nimani o‘rganganini ko‘rsa, tajriba orttiradi.\n\nBolalik xotiralari shu sabab qadrli: ular bizga jasorat, do‘stlik va o‘zimizni ortiqcha jiddiy qabul qilmaslikni eslatadi.'},
+          {title:'Quvnoqlik va mehr',text:'Hazilning eng yaxshi tomoni — u odamlarni bir-biriga yaqinlashtirishi. Ammo kulgi birovni kamsitmasligi kerak. Yaxshi hazil hammaga joy qoldiradi va vaziyatni yengillashtiradi.\n\nBugun o‘zingizni kuldirgan bir lahzani eslang. U nimasi bilan yoqimli bo‘lganini bir jumlada yozib ko‘ring.'}
+        ]
+      },
+      {
+        id:'yulduzli-tunlar', title:'Yulduzli tunlar', author:'Pirimqul Qodirov', category:'Fikr / Tarix', minutes:15, focus:['deep','curious'], moods:['motadil','ilhomlangan','joshqin'], tags:['Tarix','Bobur','Yetakchilik'], color:'#4f627f', coverStyle:'archive',
+        summary:'Bobur davri, ijod, mas’uliyat va tarixiy xotira mavzulariga kirish uchun yozilgan mustaqil uch bo‘limli mulohaza.',
+        question:'Katta mas’uliyat va shaxsiy orzular to‘qnashganda qanday muvozanat kerak?',
+        chapters:[
+          {title:'Tarixiy shaxs — tirik inson',text:'Tarixda nomi qolgan insonlarni faqat sanalar va yutuqlar orqali tasavvur qilish oson. Ammo har bir tarixiy shaxs ham ikkilanadi, sog‘inadi, xato qiladi va yangi qarorlar qabul qiladi. Badiiy tarixiy romanlar bizni ana shu insoniy qatlam haqida o‘ylashga undaydi.\n\nQahramonning kuchi faqat erishgan natijasida emas, murakkab vaziyatda qanday yo‘l tanlaganida ham ko‘rinadi.'},
+          {title:'Qalam va mas’uliyat',text:'Ba’zi insonlar qilgan ishlari bilan birga yozganlari orqali ham esda qoladi. Kundalik, xotira yoki she’r insonning ichki dunyosini, atrofini qanday kuzatganini saqlab qoladi. Yozish — voqeani qayd etish bilangina cheklanmaydi; u fikrni tartibga soladi.\n\nKatta vazifalar orasida ham inson o‘zini kuzatish va o‘rganishga vaqt topishi mumkin.'},
+          {title:'Xotiradan kelajak sari',text:'Tarixni o‘rganish o‘tmishdagi odamlarni bugungi mezon bilan shoshilib baholash emas. Avval ularning davri, imkoniyati va tanlovi qanday bo‘lganini tushunishga urinish kerak. Shundan keyin yutuq va xatolar haqida xolis fikr yuritish osonlashadi.\n\nSiz uchun tarixiy shaxsni o‘rganishda qaysi manba qiziqroq: kundalik, maktub yoki keyinchalik yozilgan roman?'}
+        ]
+      },
+      {
+        id:'dunyoning-ishlari', title:'Dunyoning ishlari', author:'O‘tkir Hoshimov', category:'Hikoya', minutes:7, focus:['low','curious'], moods:['tushkun','sokin','motadil'], tags:['Ona','Xotira','Mehr'], color:'#8b6c60', coverStyle:'story',
+        summary:'Oila, xotira va kundalik mehrning qadri haqida mulohaza yuritishga yordam beradigan asar uchun original hamroh mutolaa.',
+        question:'Yaqinlaringizga minnatdorligingizni ko‘rsatishning eng sodda yo‘li qanday?',
+        chapters:[
+          {title:'Oddiy kunning qadri',text:'Ba’zan eng muhim xotiralar katta bayramlardan emas, oddiy kunlardan qoladi: kimdir tayyorlab qo‘ygan nonushta, eshik oldida aytilgan ehtiyot bo‘l degan gap yoki charchaganingizda berilgan bir piyola choy. O‘sha paytda bu lahzalar odatiy tuyuladi. Keyin esa ularning qadrini chuqurroq anglaymiz.\n\nMehr ko‘pincha baland so‘zlardan ko‘ra, muntazam e’tiborda yashaydi.'},
+          {title:'Eslash va qadrlash',text:'Xotira insonni o‘tmishga qaytaradi, lekin u faqat sog‘inch emas. U bizga kimlar yordam berganini, qanday saboq olganimizni va qanday inson bo‘lishni istashimizni eslatadi. Biror kishining kichik yaxshiligini eslash ham minnatdorlikni kuchaytiradi.\n\nYaqin insoningizga bugun oddiygina rahmat aytish uchun alohida sabab kutishingiz shart emas.'},
+          {title:'Mehrni davom ettirish',text:'Biz olgan mehrni boshqalarga uzatishimiz mumkin: diqqat bilan tinglash, va’daga amal qilish, uy ishida ko‘maklashish yoki hol so‘rash. Bunday amallar katta ko‘rinmasligi mumkin, ammo munosabatlarni mustahkamlaydi.\n\nO‘zingizdan so‘rang: sizga ko‘rsatilgan qaysi yaxshilikni boshqalarga ham ulashishingiz mumkin?'}
+        ]
+      },
+      {
+        id:'kichkina-shahzoda', title:'Kichkina shahzoda', author:'Antuan de Sent-Ekzyuperi', category:'Fantastika', minutes:7, focus:['low','curious'], moods:['sokin','motadil','ilhomlangan'], tags:['Tasavvur','Do‘stlik','Ramz'], color:'#71879b', coverStyle:'fantasy',
+        summary:'Do‘stlik, mas’uliyat va dunyoga bolalarcha qiziqish bilan qarash mavzulari bo‘yicha original mulohazalar.',
+        question:'Sizningcha, biror insonni chinakam tushunish uchun nimalarga e’tibor berish kerak?',
+        chapters:[
+          {title:'Kichik sayyoralardan saboq',text:'Tasavvur qiling, sayohatchi turli joylarga boradi va har birida boshqacha odatga ega inson bilan uchrashadi. Bir joyda hamma vaqtni sanaydi, boshqasida esa faqat o‘z ishini muhim deb biladi. Sayohatchi asta-sekin shuni anglaydi: dunyo bir xil emas, va birgina qarash bilan uni tushunib bo‘lmaydi.\n\nQiziqish — yangi narsani ko‘rishdan tashqari, uni hukm qilmay tinglash hamdir.'},
+          {title:'E’tiborning mas’uliyati',text:'Biror narsa biz uchun qadrli bo‘lib qolsa, unga vaqt va e’tibor ajratamiz. Do‘stlik ham shunday: u faqat uchrashuvlar soni emas, balki bir-birimizni eslab turish, gapni tinglash va kelishuvlarga rioya qilishdir.\n\nMas’uliyat og‘ir yuk bo‘lishi shart emas. Ba’zan u oddiy bir va’dani bajarishdan boshlanadi.'},
+          {title:'Ko‘ngil ko‘zi',text:'Ko‘z bilan ko‘rish mumkin bo‘lgan narsalar ko‘p, lekin ularning ma’nosi har doim ham yuzada turmaydi. Bir insonning sukuti, kichik yordam yoki kutilmagan savoli ortida katta his bo‘lishi mumkin.\n\nBugun kimnidir yaxshiroq tushunish uchun unga qanday savol berishingiz mumkin?'}
+        ]
+      },
+      {
+        id:'alkimyogar', title:'Alkimyogar', author:'Paulo Coelho', category:'Fantastika', minutes:15, focus:['curious','deep'], moods:['ilhomlangan','joshqin','motadil'], tags:['Orzu','Safar','Maqsad'], color:'#9a8756', coverStyle:'essay',
+        summary:'Orzu, yo‘l va o‘z imkoniyatini izlash haqidagi roman bilan tanishuv uchun Zarra yozgan mustaqil mulohaza.',
+        question:'Siz uchun muhim bo‘lgan maqsad sari bugun qanday kichik qadam qo‘yish mumkin?',
+        chapters:[
+          {title:'Orzuni nomlash',text:'Maqsad noaniq bo‘lsa, unga yaqinlashish ham qiyin. “Yaxshi bo‘lish” o‘rniga “haftada uch marta mashq qilish” yoki “har kuni besh sahifa o‘qish” deyish aniqroq. Orzuni nomlash uning barcha qiyinchiliklarini yo‘qotmaydi, lekin yo‘nalishni belgilaydi.\n\nBa’zan inson nimani xohlashini biladi, ammo birinchi qadamni juda katta tasavvur qiladi. Uni kichraytirish mumkin.'},
+          {title:'Yo‘lning o‘zi',text:'Maqsad sari ketayotganda reja o‘zgarishi tabiiy. Yangi ma’lumot, kutilmagan to‘siq yoki boshqa imkoniyat yo‘nalishni yangilashi mumkin. Bu har doim ham muvaffaqiyatsizlik emas; ba’zan bu yaxshiroq yo‘l topilganini bildiradi.\n\nYo‘l davomida o‘rganilgan ko‘nikmalar ham natijaning bir qismi. Faqat manzilga emas, o‘sishga ham e’tibor bering.'},
+          {title:'Jasorat va sabr',text:'Ilhom boshlashga yordam beradi, ammo davom etish uchun sabr va oddiy tartib kerak. Har kuni ozgina harakat qilish ba’zan katta, lekin kamdan-kam urinishdan samaraliroq.\n\nO‘zingizga savol bering: sizni maqsadingizga yaqinlashtiradigan, bugun bajarish mumkin bo‘lgan eng kichik ish qaysi?'}
+        ]
+      },
+      {
+        id:'1984', title:'1984', author:'Jorj Oruell', category:'Fantastika', minutes:15, focus:['deep','curious'], moods:['motadil','ilhomlangan','joshqin'], tags:['Erkin fikr','Til','Jamiyat'], color:'#6f5651', coverStyle:'archive',
+        summary:'Kuzatuv, til va haqiqatni anglash mavzularini muhokama qilish uchun yozilgan original tanqidiy fikrlash mashqi.',
+        question:'Axborot ko‘p bo‘lgan davrda haqiqatni tekshirish uchun qanday odat zarur?',
+        chapters:[
+          {title:'Axborot va ishonch',text:'Biz har kuni ko‘plab xabarlarni ko‘ramiz. Bir xil voqea turli joyda turlicha tasvirlanishi mumkin. Shuning uchun xabarni ko‘rgan zahoti ulashish o‘rniga, manbani tekshirish va boshqa ishonchli ma’lumot bilan solishtirish foydali.\n\nTanqidiy fikrlash hamma narsaga ishonmaslik emas. U dalilga qarab ishonch darajasini belgilashdir.'},
+          {title:'So‘zlarning vazni',text:'Til fikrni ifodalash vositasi. So‘zlar aniq bo‘lsa, murakkab masalani muhokama qilish osonlashadi. Aksincha, atamalar ataylab noaniq ishlatilsa, odamlar bir-birini noto‘g‘ri tushunishi mumkin.\n\nBiror bahsni o‘qiyotganda, asosiy tushunchalar qanday ta’riflanganiga qarang. Ba’zan kelishmovchilik aynan so‘zlarning turlicha ma’nosidan boshlanadi.'},
+          {title:'Mustaqil xulosa',text:'Mustaqil fikr tayyor xulosani takrorlashdan ko‘ra ko‘proq mehnat talab qiladi. Savol berish, faktni fikrdan ajratish va xatoni tan olish shu jarayonning bir qismidir.\n\nBugun ko‘rgan bitta xabaringizni tanlang: unda qaysi qismi tekshiriladigan fakt, qaysi qismi muallifning talqini?'}
+        ]
+      },
+      {
+        id:'atomic-habits', title:'Atomic Habits', author:'James Clear', category:'Odatlar', minutes:3, focus:['low','curious'], moods:['tushkun','sokin','motadil'], tags:['Odat','Kichik qadam','Tartib'], color:'#6f806b', coverStyle:'habits',
+        summary:'Kichik va takrorlanuvchi harakatlar haqida kitobni eslatuvchi, ammo mustaqil yozilgan uch daqiqalik odat mashqi.',
+        question:'Qaysi foydali odatni bugun ikki daqiqalik shaklga keltira olasiz?',
+        chapters:[
+          {title:'Odatni kichraytiring',text:'Yangi odatni boshlash qiyin tuyulsa, uning eng kichik ko‘rinishini tanlang. Bir soat o‘qish o‘rniga bitta sahifa, katta tartib o‘rniga stol ustini yig‘ishtirish. Kichik vazifa bajarilganini ko‘rish keyingi urinishni osonlashtiradi.\n\nMaqsad juda katta bo‘lishi shart emas; u takrorlanishi mumkin bo‘lishi muhim.'},
+          {title:'Muhitni tayyorlang',text:'Odat faqat iroda bilan belgilanmaydi. Kitob ko‘z oldida tursa, uni ochish osonroq. Telefon boshqa xonada bo‘lsa, chalg‘ish ehtimoli kamayadi. Muhitni kerakli harakatga qulay qiling.\n\nBugun bitta foydali ish uchun joy tayyorlab qo‘ying.'},
+          {title:'Qaytish qoidasi',text:'Bir kun o‘tkazib yuborish odat butunlay yo‘qoldi degani emas. Eng foydali qoida — imkon bo‘lishi bilan yana qaytish. O‘zingizni ayblash o‘rniga, keyingi kichik qadamni tanlang.\n\nDoimiylik mukammallik emas, qayta boshlay olishdir.'}
+        ]
+      },
+      {
+        id:'molxona', title:'Molxona', author:'Jorj Oruell', category:'Fantastika', minutes:7, focus:['curious','deep'], moods:['motadil','ilhomlangan','joshqin'], tags:['Ramz','Mas’uliyat','Jamiyat'], color:'#777b5b', coverStyle:'archive',
+        summary:'Hokimiyat, tenglik va jamoa mas’uliyati haqidagi ramziy adabiyotga kirish uchun yozilgan mustaqil fikr mashqi.',
+        question:'Jamoada qoidalar hamma uchun bir xil ishlashi uchun nima zarur?',
+        chapters:[
+          {title:'Qoidalar kim uchun?',text:'Har qanday jamoa kelishuvlar bilan yashaydi. Qoidalar hammaga bir xil qo‘llansa, ishonch paydo bo‘ladi. Agar ayrimlar uchun istisno ko‘payib, boshqalardan esa qat’iy itoat talab qilinsa, jamoa ichidagi ishonch susayadi.\n\nShu sabab qoidaning matnigina emas, amalda qanday ishlashini ham kuzatish kerak.'},
+          {title:'Til va ramz',text:'Ramziy asarlar murakkab fikrni hayvonlar, buyumlar yoki xayoliy joylar orqali ko‘rsatishi mumkin. O‘quvchi voqeani kuzatar ekan, undagi obrazlar qaysi ijtimoiy hodisani eslatishini o‘zi izlaydi.\n\nBir ramzning bir nechta ma’nosi bo‘lishi mumkin. Muhimi, xulosani matndagi dalil bilan bog‘lash.'},
+          {title:'Jamoa javobgarligi',text:'Mas’uliyat faqat rahbarning vazifasi emas. Jamoa a’zolari savol berishi, ma’lumotni tekshirishi va boshqalarning huquqini hurmat qilishi mumkin. Faol ishtirok muammolarni erta ko‘rishga yordam beradi.\n\nSiz qatnashadigan jamoada ishonchni oshirish uchun qaysi oddiy qoida foydali bo‘lardi?'}
+        ]
+      },
+      {
+        id:'songgi-yaproq', title:'So‘nggi yaproq', author:'O. Henry', category:'Hikoya', minutes:3, focus:['low','curious'], moods:['tushkun','sokin','motadil'], tags:['Umid','Mehr','Hikoya'], color:'#8b6956', coverStyle:'story',
+        summary:'Umid va insoniy g‘amxo‘rlik mavzulari haqida uch daqiqalik original hamroh mutolaa; asl hikoyadan ko‘chirma emas.',
+        question:'Boshqa odamga dalda berishning samimiy va ehtiyotkor yo‘li qanday?',
+        chapters:[
+          {title:'Kichik belgi',text:'Ba’zan inson qiyin kunlarda katta va’dadan ko‘ra kichik belgiga muhtoj bo‘ladi: deraza yonidagi yorug‘lik, tanish ovoz yoki kimdir uni eslayotganini bildiruvchi xabar. Bunday belgilar muammoni birdan hal qilmaydi, ammo yolg‘iz emasligini eslatadi.\n\nUmid ko‘pincha kelajak haqida kichik tasavvur qilish imkonidan boshlanadi.'},
+          {title:'G‘amxo‘rlikning tili',text:'Yordam berishda eng avval tinglash muhim. Har bir inson bir xil maslahatni xohlamaydi. Kimdir amaliy ko‘makka, boshqasi esa shunchaki yonida odam borligini his qilishga muhtoj bo‘lishi mumkin.\n\nSamimiy g‘amxo‘rlik — boshqaning ehtiyojini so‘rab bilish va javobini hurmat qilish.'},
+          {title:'Umidni ulashish',text:'Yaxshilik ba’zan juda kichik bo‘ladi: daftarni olib berish, hol so‘rash yoki birga sayr qilish. Uning ahamiyati ko‘rinishida emas, qaysi paytda va qanday niyat bilan qilinganida.\n\nBugun kimga iliq xabar yuborishingiz yoki qanday kichik yordam taklif qilishingiz mumkin?'}
+        ]
+      },
+      {
+        id:'yashil-chiroq', title:'Yashil chiroq', author:'Zarra hikoyalari', category:'Hikoya', minutes:7, focus:['curious','low'], moods:['sokin','motadil','ilhomlangan'], tags:['Shahar','Mehr','Kuzatuv'], color:'#64826b', coverStyle:'story',
+        summary:'Shahar ko‘chasidagi oddiy svetofor atrofida kechadigan original hikoya: sabr, e’tibor va kichik yaxshilik haqida.',
+        question:'Shoshilinch paytda atrofdagilarga e’tibor berishni qanday eslab qolasiz?',
+        chapters:[
+          {title:'Kutish chizig‘i',text:'Yomg‘ir endi to‘xtagan edi. Chorrahada odamlar yashil chiroq yonishini kutardi. Har kimning qo‘lida o‘z tashvishi: kimdir darsga, kimdir ishga, yana kimdir uyiga shoshardi. Yo‘l chetida turgan bola esa qo‘lida og‘ir sumka ko‘targan keksaga joy bo‘shatdi.\n\nBu kichik harakatni ko‘pchilik payqamadi, ammo navbatdagi odam ham biroz surilib, yo‘l ochdi.'},
+          {title:'Bir soniyalik tanlov',text:'Chiroq o‘zgarganda hamma yurishga shaylandi. Bola keksaning sumkasini ko‘tarishga yordam berishni taklif qildi. Ular yo‘lning narigi tomoniga birga o‘tishdi. Hech qanday katta suhbat bo‘lmadi, faqat rahmat va tabassum.\n\nBa’zan kunimizni o‘zgartiradigan narsa uzoq vaqt emas, bir soniyada qilingan to‘g‘ri tanlov bo‘ladi.'},
+          {title:'Shaharni ko‘rish',text:'Bola yo‘lida davom etdi. Endi u ko‘chaga avvalgidan sekinroq qarardi: kimdir eshikni ushlab turar, yana birov yo‘lovchiga yo‘l ko‘rsatardi. Shahar o‘sha shahar edi, faqat uning e’tibori o‘zgargan edi.\n\nBugun siz ham atrofingizdagi bitta kichik yaxshilikni payqab ko‘ring.'}
+        ]
+      },
+      {
+        id:'boburnoma-parchalar', title:'Boburnoma (parchalar)', author:'Zahiriddin Muhammad Bobur', category:'Mumtoz adabiyot', minutes:15, focus:['deep','curious'], moods:['motadil','ilhomlangan','joshqin'], tags:['Xotira','Tabiat','Tarix'], color:'#7a765e', coverStyle:'mumtoz',
+        summary:'Sayohat qaydlari, tabiat kuzatuvi va shaxsiy xotira yozish an’analari haqida original hamroh o‘qish.',
+        question:'Siz kundalik hayotingizdan qaysi uch detalni kelajak uchun yozib qoldirgan bo‘lardingiz?',
+        chapters:[
+          {title:'Ko‘rganini yozib qolish',text:'Xotira kundaligi katta voqealarnigina saqlashi shart emas. Yo‘l bo‘yidagi daraxt, bozordagi hid, ob-havoning birdan o‘zgarishi yoki yangi shahar taassuroti ham vaqt o‘tib qadrli bo‘lib qoladi. Kuzatish qobiliyati yozuvchini atrofdagi mayda belgilarni ko‘rishga o‘rgatadi.\n\nAniq detal voqeani jonlantiradi va o‘quvchiga joyni tasavvur qilish imkonini beradi.'},
+          {title:'Safar va tafakkur',text:'Safar insonni tanish muhitdan chiqaradi. Boshqa joyning tabiati, tili va odatlarini ko‘rgan odam o‘z uyiga ham yangicha qaray boshlashi mumkin. Safar faqat manzil almashtirish emas; u taqqoslash va o‘rganish imkonidir.\n\nYangi joyga borganingizda, nimani suratga olishingizdan tashqari, nimalarni yozib qolishni xohlaysiz?'},
+          {title:'Kundalikning qiymati',text:'Bugun oddiy ko‘ringan qayd kelajakda bir davrning guvohligiga aylanishi mumkin. Shuning uchun yozuvda samimiylik, kuzatuv va aniqlik muhim. O‘z fikringizni ham, bilganingiz bilan taxmin qilayotganingizni ham ajratib qo‘ying.\n\nBir necha jumla bilan bugungi kuningizdan esda qolishini istagan lahzani yozib ko‘ring.'}
+        ]
+      },
+      {
+        id:'ikki-eshik-orasi', title:'Ikki eshik orasi', author:'O‘tkir Hoshimov', category:'Klassika', minutes:15, focus:['deep','curious'], moods:['sokin','motadil','ilhomlangan'], tags:['Inson taqdiri','Xotira','Mas’uliyat'], color:'#806e68', coverStyle:'classic',
+        summary:'Inson taqdiri, vaqt va tarixiy sinovlar haqida roman bilan suhbatlashish uchun yozilgan mustaqil hamroh mutolaa.',
+        question:'Qiyin davrlarni yengib o‘tishda odamlar bir-biriga qanday tayanch bo‘la oladi?',
+        chapters:[
+          {title:'Hayot yo‘llari kesishganda',text:'Bir mahallada yashagan odamlarning yo‘llari ko‘pincha kutilmaganda kesishadi. Kimdir boshqasiga yordam beradi, kimdir bir og‘iz gap bilan ko‘nglini ko‘taradi, yana kimdir o‘z xatosini tan olib munosabatni tiklaydi. Romanlar ana shu uchrashuvlar orqali inson taqdirining qanchalik murakkabligini ko‘rsatishi mumkin.\n\nHar bir qahramonning o‘z xotirasi va o‘zicha haqiqatga o‘xshagan qarashi bor. Bir voqeani turli odamlarning nigohidan ko‘rish esa fikrimizni kengaytiradi.'},
+          {title:'Vaqtning izi',text:'Vaqt faqat kalendardagi raqamlar emas. U odamlarning qarashlarini, oilalardagi munosabatlarni va bir mahallaning qiyofasini o‘zgartiradi. Ba’zi qarorlar yillar o‘tgachgina qanday natija bergani bilan namoyon bo‘ladi.\n\nShuning uchun tarixiy va ijtimoiy romanlarni o‘qiganda, voqealar ketma-ketligini kuzatish bilan birga, qahramonlarning qanday o‘zgarganiga ham e’tibor bering.'},
+          {title:'Bir-biriga tayanch',text:'Murakkab davrda ham insonlar bir-biriga yordam berish yo‘lini topadi. Ba’zan bu katta jasorat, ba’zan esa kundalik mehr: birga ishlash, rost gapirish yoki birovning dardini tinglash. Jamoaning kuchi faqat umumiy maqsadda emas, o‘zaro ishonchda ham ko‘rinadi.\n\nO‘zingiz yashayotgan muhitda ishonchni kuchaytiradigan bitta amaliy ishni o‘ylab ko‘ring.'}
+        ]
+      },
+      {
+        id:'sariq-devni-minib', title:'Sariq devni minib', author:'Xudoyberdi To‘xtaboyev', category:'Fantastika', minutes:7, focus:['curious','deep'], moods:['motadil','ilhomlangan','joshqin'], tags:['Sarguzasht','Tasavvur','Jasorat'], color:'#a28a51', coverStyle:'fantasy',
+        summary:'Bolalar adabiyotidagi sarguzasht va tasavvur olamiga kirish uchun yaratilgan original, mustaqil uch bo‘limli o‘qish.',
+        question:'Tasavvur va jasorat kundalik muammoni hal qilishga qanday yordam beradi?',
+        chapters:[
+          {title:'Tasavvur eshigi',text:'Tasavvur kundalik hayotda ko‘rinmaydigan imkoniyatlarni payqashga yordam beradi. Oddiy xona kashfiyot markaziga, eski buyum esa yangi loyiha uchun kerakli vositaga aylanishi mumkin. Buning uchun avval “buni boshqacha ishlatsam-chi?” deb so‘rash kifoya.\n\nSarguzasht ruhidagi asarlar o‘quvchiga qiziquvchanlikni yo‘qotmaslikni eslatadi.'},
+          {title:'Jasorat va oqibat',text:'Yangi ishni sinab ko‘rish jasorat talab qiladi, lekin jasorat shoshqaloqlik bilan bir xil emas. Qaror oldidan oqibatni o‘ylash, kerak bo‘lsa maslahat so‘rash va xato qilganda uni tuzatish ham mardlikning bir ko‘rinishidir.\n\nHaqiqiy sarguzasht qahramoni faqat dadil bo‘lishi bilan emas, boshqalarga munosabati bilan ham esda qoladi.'},
+          {title:'Kulgi bilan o‘rganish',text:'Hazil va kutilmagan hodisalar o‘qishni yengillashtiradi. Ammo quvnoq voqea ichida ham saboq bo‘lishi mumkin: do‘stni tinglash, va’daga amal qilish yoki o‘z xatosidan qochmaslik.\n\nSiz tasavvur qilgan eng qiziqarli, lekin xavfsiz sarguzasht qanday boshlanardi?'}
+        ]
       }
+
     ];
 
     const barriers = [
@@ -1058,6 +1300,8 @@
     let books = loadBooks();
     let chosenTime = '7';
     let chosenFocus = 'curious';
+    let activeMood = ['tushkun','sokin','motadil','ilhomlangan','joshqin'].includes(safeRead(KEYS.mood,'motadil')) ? safeRead(KEYS.mood,'motadil') : 'motadil';
+    let matchShuffleSeed = 0;
     let activeCategory = 'Barchasi';
     let activeTag = '';
     let libraryView = 'cards';
@@ -1114,6 +1358,7 @@
         author:String(raw.author || 'Noma’lum muallif'), category:String(raw.category || 'Mustaqil matn'),
         minutes:Math.max(1, Math.min(60, Number(raw.minutes) || 7)), tags:Array.isArray(raw.tags) ? raw.tags.map(t=>String(t).trim()).filter(Boolean).slice(0,12) : [],
         focus:Array.isArray(raw.focus) ? raw.focus.filter(x=>['low','curious','deep'].includes(x)) : ['curious'],
+        moods:Array.isArray(raw.moods) ? raw.moods.filter(x=>['tushkun','sokin','motadil','ilhomlangan','joshqin'].includes(x)) : ['motadil'],
         color:/^#[0-9a-f]{6}$/i.test(String(raw.color || '')) ? raw.color : palette[0],
         summary:String(raw.summary || ''), question:String(raw.question || 'O‘qiganingiz sizga qanday fikr berdi?'),
         sourceUrl:safeUrl(raw.sourceUrl), sourceLabel:String(raw.sourceLabel || 'Tashqi manbani ochish'), sourceType:String(raw.sourceType || 'Tashqi manba'), chapters
@@ -1213,26 +1458,76 @@
       curious:'Unda yangi savol yoki kashfiyot bor — qiziqishingizni ushlab turishga mos.',
       deep:'Mavzu fikr yuritish uchun joy beradi; diqqat jamlangan paytingizdan foydalaning.'
     };
+    const moodDetails = {
+      tushkun:{label:'Tushkun',emoji:'☁',description:'O‘zingizga yumshoqroq munosabatda bo‘ling. Kichik, yengil va ko‘p kuch talab qilmaydigan o‘qish mos keladi.',reason:'Yengilroq matn va qisqa bo‘lim sizdan ko‘p quvvat talab qilmaydi. Hozir shoshilmasdan, kichik bir fikr bilan kifoyalanish mumkin.'},
+      sokin:{label:'Sokin',emoji:'☾',description:'Sokin sur’atda o‘qish, iliq hikoya yoki mulohazali esse uchun qulay holat.',reason:'Siz tanlagan sokin holatga mos ravon hikoya yoki mulohazali matn tanlandi. Uni tanaffusni buzmasdan o‘qish mumkin.'},
+      motadil:{label:'Mo‘tadil',emoji:'◌',description:'Yangi fikrga ochiq, shoshilmasdan tanlash mumkin bo‘lgan holat.',reason:'Bu matn qiziqish va mulohaza o‘rtasida muvozanat beradi. U tanlagan vaqtingizga yaqin va fikrni davom ettirishga undaydi.'},
+      ilhomlangan:{label:'Ilhomlangan',emoji:'✧',description:'Yangi g‘oya, sarguzasht yoki chuqurroq mavzu uchun ayni payt.',reason:'Ilhomlangan holatingizga mos ravishda yangi g‘oya va kengroq mavzuni taklif qildim. Bu tanlov qiziqishingizni chuqurroq olib borishi mumkin.'},
+      joshqin:{label:'Jo‘shqin',emoji:'✦',description:'Faol fikr, sarguzasht va mazmunliroq o‘qish uchun kuchingiz yetarli.',reason:'Jo‘shqin kayfiyatingizga mos jonliroq mavzu tanlandi. Unda izlanish, qaror va yangi savollar bor.'}
+    };
+    const moodOrder = ['tushkun','sokin','motadil','ilhomlangan','joshqin'];
+    function moodIndex(mood) { return Math.max(0,moodOrder.indexOf(mood)); }
     function findMatches() {
-      const limit = Number(chosenTime);
+      const limit = Number(chosenTime), currentMood = moodDetails[activeMood] ? activeMood : 'motadil';
       const ranked = books.map(book=>{
-        let score = book.minutes <= limit ? 5 + (limit - book.minutes) * .15 : Math.max(-4, 2 - (book.minutes-limit) * .42);
-        score += (book.focus || []).includes(chosenFocus) ? 5 : -1.5;
-        if (chosenFocus === 'low' && book.minutes <= 7) score += 1;
-        if (chosenTime === '3' && book.minutes > 7) score -= 2;
-        return {book, score};
+        const moods = Array.isArray(book.moods)&&book.moods.length ? book.moods : ['motadil'];
+        let score = book.minutes <= limit ? 5 + (limit - book.minutes) * .12 : Math.max(-5, 2 - (book.minutes-limit) * .48);
+        score += (book.focus || []).includes(chosenFocus) ? 4.5 : -1.25;
+        score += moods.includes(currentMood) ? 7 : (moods.some(m=>Math.abs(moodIndex(m)-moodIndex(currentMood))===1) ? 1.2 : -2.5);
+        if (['tushkun','sokin'].includes(currentMood)) score += book.minutes<=7 ? 2 : -3.5;
+        if (['ilhomlangan','joshqin'].includes(currentMood)) score += book.minutes>=7 ? 1.7 : -1.2;
+        if (currentMood==='motadil' && book.minutes===7) score += 1.2;
+        if (chosenFocus==='low' && book.minutes<=7) score += 1;
+        if (chosenTime==='3' && book.minutes>7) score -= 2.2;
+        return {book,score};
       }).sort((a,b)=>b.score-a.score || a.book.minutes-b.book.minutes);
-      return ranked.slice(0,7).map(x=>x.book);
+      if (!ranked.length) return [];
+      const primary=ranked[0].book;
+      const pool=ranked.slice(1,Math.min(ranked.length,18)).map(x=>x.book);
+      let seed=(matchShuffleSeed+1)*9301+49297;
+      const random=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+      for(let i=pool.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+      return [primary,...pool.slice(0,8)];
     }
+    function shuffleMatches() { matchShuffleSeed++; renderMatches(); }
     function renderMatches() {
       const matches = findMatches();
       const main = matches[0];
-      const timeText = `${chosenTime} daqiqalik reja`;
-      const chipSet = (duplicate=false) => matches.map((book,index)=>`<div class="recommendation-item"><button class="recommendation-chip ${index===0?'is-primary':''}" type="button" style="--book-color:${/^#[0-9a-f]{6}$/i.test(book.color || '') ? book.color : palette[0]}" data-detail="${esc(book.id)}" ${duplicate?'tabindex="-1" aria-hidden="true"':''} aria-label="${index===0?'Asosiy tanlov':'Mos keladi'}: ${esc(book.title)}"><span class="chip-rank">${index===0?'01 · ASOSIY TANLOV':index<4?'MOS KELADI':'MUQOBIL'}</span><b class="chip-title">${esc(book.title)}</b><small class="chip-meta">${esc(book.author)} · ${book.minutes} daq.</small></button><button class="save-btn strip-save" type="button" data-save="${esc(book.id)}" ${duplicate?'tabindex="-1" aria-hidden="true"':''}>${isSaved(book.id)?'✓ Saqlangan':'＋ Saqlash'}</button></div>`).join('');
+      if (!main) return;
+      const alternatives = matches.slice(1,9);
+      const mood = moodDetails[activeMood] || moodDetails.motadil;
+      const focusLine = focusReason[chosenFocus] || focusReason.curious;
+      const timeReason = main.minutes <= Number(chosenTime) ? `Bu namuna tanlagan ${chosenTime} daqiqangizga sig‘adi.` : `Bu o‘qish ${main.minutes} daqiqa. Hozir ${chosenTime} daqiqa bo‘lsa, birinchi bo‘limdan boshlashingiz mumkin.`;
+      const chipSet = (duplicate=false) => alternatives.map((book,index)=>`<div class="recommendation-item"><button class="recommendation-chip" type="button" style="--book-color:${/^#[0-9a-f]{6}$/i.test(book.color || '') ? book.color : palette[0]}" data-detail="${esc(book.id)}" ${duplicate?'tabindex="-1" aria-hidden="true"':''} aria-label="${index+2}-tavsiya: ${esc(book.title)}"><span class="chip-rank">${index+2} · ${index<4?'MOS KELADI':'MUQOBIL'}</span><b class="chip-title">${esc(book.title)}</b><small class="chip-meta">${esc(book.author)} · ${book.minutes} daq.</small></button><div class="recommendation-item-actions"><button class="save-btn" type="button" data-save="${esc(book.id)}" aria-pressed="${isSaved(book.id)}" ${duplicate?'tabindex="-1" aria-hidden="true"':''}>${isSaved(book.id)?'✓ Saqlangan':'＋ Saqlash'}</button><button class="recommendation-read" type="button" data-start="${esc(book.id)}" ${duplicate?'tabindex="-1" aria-hidden="true"':''}>O‘qish →</button></div></div>`).join('');
       document.getElementById('matchArea').innerHTML = `
-        <div class="match-heading"><strong>Siz uchun eng mos boshlanish</strong><span>${timeText} · ${chosenFocus === 'low' ? 'past quvvat' : chosenFocus === 'curious' ? 'qiziquvchan' : 'chuqur diqqat'}</span></div>
-        <div class="match-primary">${bookMark(main,false,main.category)}<div class="match-copy"><span class="match-kicker">01 · ASOSIY TANLOV</span><h3>${esc(main.title)}</h3><div class="match-author">${esc(main.author)} · ${main.minutes} daqiqalik namuna</div><p class="match-reason">${esc(focusReason[chosenFocus])} ${main.minutes > Number(chosenTime) ? 'To‘liq parcha biroz uzunroq — xohlasangiz, uni kichik bo‘lakda boshlang.' : 'Tanlagan vaqtingizga sig‘adi.'}</p><div class="match-actions"><button class="btn btn-primary" type="button" data-start="${esc(main.id)}">Hozir boshlash →</button><button class="btn btn-secondary" type="button" data-detail="${esc(main.id)}">Batafsil</button><button class="save-btn" type="button" data-save="${esc(main.id)}" aria-pressed="${isSaved(main.id)}">${isSaved(main.id)?'✓ Saqlangan':'＋ Saqlash'}</button></div></div></div>
-        <div class="recommendation-strip" aria-label="Sizga mos boshqa o‘qishlar"><div class="recommendation-track"><div class="recommendation-set" aria-hidden="true">${chipSet(true)}</div><div class="recommendation-set">${chipSet(false)}</div></div></div>`;
+        <div class="match-heading"><strong>Siz uchun eng mos boshlanish</strong><span>${chosenTime} daqiqa · ${mood.label} · ${chosenFocus==='low'?'yengil diqqat':chosenFocus==='curious'?'qiziquvchanlik':'chuqur diqqat'}</span><div class="match-mood-note">${esc(mood.description)}</div></div>
+        <div class="match-primary">${bookMark(main,false,main.category)}<div class="match-copy"><span class="match-kicker">#1 · ASOSIY TANLOV</span><h3>${esc(main.title)}</h3><div class="match-author">${esc(main.author)} · ${main.minutes} daqiqalik namuna · ${esc(main.category)}</div><p class="match-reason">${esc(mood.reason)} ${esc(focusLine)} ${esc(timeReason)}</p><div class="match-actions"><button class="btn btn-primary" type="button" data-start="${esc(main.id)}">Hozir o‘qish →</button><button class="btn btn-secondary" type="button" data-detail="${esc(main.id)}">Batafsil</button><button class="save-btn" type="button" data-save="${esc(main.id)}" aria-pressed="${isSaved(main.id)}">${isSaved(main.id)?'✓ Saqlangan':'＋ Saqlash'}</button></div></div></div>
+        <div class="recommendation-toolbar"><div><b>Yana 8 ta mos o‘qish</b><span> · Kitoblar sizning kayfiyatingiz va vaqtingizga qarab saralandi.</span></div><button class="btn btn-secondary" type="button" id="shuffleMatches">Yana tavsiyalar ↻</button></div>
+        <div class="recommendation-strip" aria-label="Sizga mos sakkizta qo‘shimcha o‘qish"><div class="recommendation-track"><div class="recommendation-set" aria-hidden="true">${chipSet(true)}</div><div class="recommendation-set">${chipSet(false)}</div></div></div>`;
+    }
+
+    function updateMoodPreview(value) {
+      const index=Math.max(0,Math.min(4,Number(value)||0)), key=moodOrder[index], detail=moodDetails[key];
+      const stage=document.getElementById('moodStage'), label=document.getElementById('moodLabel'), emoji=document.getElementById('moodEmoji'), description=document.getElementById('moodDescription'), slider=document.getElementById('moodSlider');
+      if(stage) stage.dataset.mood=key;
+      if(label) label.textContent=detail.label;
+      if(emoji) emoji.textContent=detail.emoji;
+      if(description) description.textContent=detail.description;
+      if(slider) slider.setAttribute('aria-valuetext',detail.label);
+    }
+    function openMoodCheckIn() {
+      const index=Math.max(0,moodIndex(activeMood));
+      document.getElementById('moodSlider').value=String(index);
+      updateMoodPreview(index);
+      showOverlay('moodOverlay');
+    }
+    function applyMoodCheckIn() {
+      const slider=document.getElementById('moodSlider');
+      activeMood=moodOrder[Math.max(0,Math.min(4,Number(slider.value)||0))];
+      safeWrite(KEYS.mood,activeMood);
+      chosenFocus=['tushkun','sokin'].includes(activeMood)?'low':activeMood==='joshqin'?'deep':'curious';
+      updateChoiceStates(); hideOverlay('moodOverlay'); renderMatches();
+      toast(`${moodDetails[activeMood].label} holatingiz bo‘yicha tavsiyalar yangilandi.`);
     }
 
     function getSavedIds() { const v=safeRead(KEYS.saved,[]); return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]; }
@@ -1720,6 +2015,9 @@
       if (target.dataset.time) { chosenTime=target.dataset.time; updateChoiceStates(); return; }
       if (target.dataset.focus) { chosenFocus=target.dataset.focus; updateChoiceStates(); return; }
       if (target.id==='findMatch') { renderMatches(); return; }
+      if (target.id==='openMood') { openMoodCheckIn(); return; }
+      if (target.id==='continueMood') { applyMoodCheckIn(); return; }
+      if (target.id==='shuffleMatches') { shuffleMatches(); return; }
       if (target.dataset.save) { toggleSaved(target.dataset.save); renderProfileShelf(activeProfileShelf); return; }
       if (target.id==='dailyChallengeStart') { const pick=books.find(b=>b.minutes<=3)||books.find(b=>b.minutes<=7)||books[0]; if(pick) openReader(pick.id); return; }
       if (target.dataset.profileShelf) { renderProfileShelf(target.dataset.profileShelf); return; }
@@ -1755,6 +2053,7 @@
     document.getElementById('addBookForm').addEventListener('submit', saveNewBook);
     document.getElementById('profileForm').addEventListener('submit', event=>{ event.preventDefault(); const data=new FormData(event.currentTarget); safeWrite(KEYS.profile,{name:String(data.get('name')||'').trim().slice(0,50),role:String(data.get('role')||'').trim().slice(0,40),goal:Number(data.get('goal')||15)}); hideOverlay('profileOverlay'); refreshDailyChallenge(); toast('Profilingiz saqlandi.'); });
     document.getElementById('searchInput').addEventListener('input', renderLibrary);
+    document.getElementById('moodSlider').addEventListener('input', event=>updateMoodPreview(event.target.value));
     document.getElementById('durationFilter').addEventListener('change', renderLibrary);
     document.getElementById('readerScroll').addEventListener('scroll', ()=>updateReaderProgress(true), {passive:true});
     document.addEventListener('submit', event=>{
@@ -1776,7 +2075,7 @@
     const savedReader=safeRead(KEYS.reader,{});
     readerTheme=['light','sepia','dark'].includes(savedReader.theme)?savedReader.theme:'light';
     readerFont=Math.min(25,Math.max(16,Number(savedReader.font)||22));
-    updateChoiceStates(); renderAll(); renderBarriers(); renderMatches(); renderGameStats(); refreshDailyChallenge();
+    updateChoiceStates(); updateMoodPreview(moodIndex(activeMood)); renderAll(); renderBarriers(); renderMatches(); renderGameStats(); refreshDailyChallenge();
     const initialView = currentViewFromHash();
     if (window.location.hash !== `#${initialView}`) history.replaceState({view:initialView},'', `#${initialView}`);
     activateView(initialView, false);
