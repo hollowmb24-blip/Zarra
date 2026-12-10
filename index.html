@@ -540,6 +540,10 @@
     .game-result-mark { display:grid; place-items:center; width:58px; height:58px; border-radius:50%; background:var(--surface); color:var(--accent); font-size:28px; font-weight:800; }
     .game-result.is-correct .game-result-mark { color:var(--green); }
     .game-result h3 { max-width:700px; margin:2px 0; font-size:25px; }
+    .game-correct-answer { display:grid; gap:5px; max-width:720px; margin:7px 0; padding:13px 18px; border:1px solid var(--line); border-radius:12px; background:var(--surface); text-align:left; }
+    .game-correct-answer span { color:var(--muted); font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+    .game-correct-answer b { font-size:14px; line-height:1.55; font-weight:600; }
+    .game-correct-answer:empty { display:none; }
     .game-result p { max-width:660px; margin:0; color:var(--muted); font-size:14px; line-height:1.65; }
     .game-reward { display:grid; gap:3px; margin:8px 0; padding:13px 22px; border-radius:12px; background:var(--surface); }
     .game-reward b { color:var(--accent-strong); font-size:16px; }
@@ -1646,10 +1650,10 @@
     }
     function renderGameResult(correct, timedOut=false) {
       const area=document.getElementById('miniGameArea'); if(!area||!gameRound) return;
-      const book=findBook(gameRound.bookId), stats=safeRead(KEYS.game,{})||{};
+      const book=findBook(gameRound.bookId), stats=safeRead(KEYS.game,{})||{}, correctAnswer=gameRound.options[gameRound.correctIndex]||'';
       const msg=timedOut?'Vaqt tugadi. Bu faqat kichik mashq — keyingi raundda yana urinib ko‘ring.':correct?'To‘g‘ri! Siz parchadagi fikrni yaxshi ilg‘adingiz.':'Bu safar boshqa javob mos edi. Xato — o‘rganishning bir qismi.';
       const reason=gameRound.mode==='idea'?`“${book?.title||'Ushbu kitob'}” tavsifi va parchaning mazmuni bir-birini to‘ldiradi. Tanlangan xulosa shu mavzuni aniqroq ifodalaydi.`:`To‘g‘ri jumla parchada aynan shu mazmunda keltirilgan. Bunday kichik detallar matnni diqqat bilan o‘qiganingizni tekshiradi.`;
-      area.innerHTML=`<div class="game-result ${correct?'is-correct':''}"><span class="game-result-mark">${timedOut?'◷':correct?'✓':'↗'}</span><span class="game-eyebrow">${correct?'Ajoyib diqqat':timedOut?'Raund yakunlandi':'Mashq davom etadi'}</span><h3>${msg}</h3><p>${reason}</p><div class="game-reward"><b>+${correct?gameRound.awardedPoints:timedOut?0:2} Focus Points</b><span>Joriy streak: ${Number(stats.streak)||0} · Streak XP: ${Number(stats.streakXP)||0}</span></div><div class="game-result-actions"><button class="btn btn-primary" type="button" id="playAgain">Yana bir raund →</button><button class="btn btn-secondary" type="button" data-play-full-book="${esc(gameRound.bookId)}">Shu kitobni to‘liq o‘qish</button></div></div>`;
+      area.innerHTML=`<div class="game-result ${correct?'is-correct':''}"><span class="game-result-mark">${timedOut?'◷':correct?'✓':'↗'}</span><span class="game-eyebrow">${correct?'Ajoyib diqqat':timedOut?'Raund yakunlandi':'Mashq davom etadi'}</span><h3>${msg}</h3><div class="game-correct-answer"><span>To‘g‘ri javob</span><b>${esc(correctAnswer)}</b></div><p>${reason}</p><div class="game-reward"><b>+${correct?gameRound.awardedPoints:timedOut?0:2} Focus Points</b><span>Joriy streak: ${Number(stats.streak)||0} · Streak XP: ${Number(stats.streakXP)||0}</span></div><div class="game-result-actions"><button class="btn btn-primary" type="button" id="playAgain">Yana bir raund →</button><button class="btn btn-secondary" type="button" data-play-full-book="${esc(gameRound.bookId)}">Shu kitobni to‘liq o‘qish</button></div></div>`;
     }
     function stopGameClock() { if(gameInterval) clearInterval(gameInterval); gameInterval=null; }
     function revealGameQuestion() { if(!gameRound||gamePhase!=='preview') return; gamePhase='question'; renderGamePrompt(); }
@@ -1717,7 +1721,7 @@
       if (target.dataset.focus) { chosenFocus=target.dataset.focus; updateChoiceStates(); return; }
       if (target.id==='findMatch') { renderMatches(); return; }
       if (target.dataset.save) { toggleSaved(target.dataset.save); renderProfileShelf(activeProfileShelf); return; }
-      if (target.id==='dailyChallengeStart') { const pick=books.find(b=>b.minutes<=7)||books[0]; if(pick) openReader(pick.id); return; }
+      if (target.id==='dailyChallengeStart') { const pick=books.find(b=>b.minutes<=3)||books.find(b=>b.minutes<=7)||books[0]; if(pick) openReader(pick.id); return; }
       if (target.dataset.profileShelf) { renderProfileShelf(target.dataset.profileShelf); return; }
       if (target.dataset.quoteParagraph) { saveQuote(target.dataset.quoteParagraph,activeBook?.id); return; }
       if (target.id==='saveSelectedQuote') { saveSelectedQuote(); return; }
