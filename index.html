@@ -427,6 +427,212 @@
       .library-tool-right { align-items: center; }
       .view-toggle-btn { padding: 7px 8px; }
     }
+    /* Zarra 150% visual scale: larger type, generous rhythm, tactile controls. */
+    :root { --reader-font: 22px; }
+    body { font-size: 17px; }
+    .container { width: min(1360px, calc(100% - 64px)); }
+    .nav { min-height: 84px; height: auto; gap: 20px; }
+    .brand-name { font-size: 21px; }
+    .brand-note { font-size: 11px; }
+    .nav-links { gap: 22px; font-size: 14px; }
+    .nav-actions { gap: 11px; }
+    .today-pill { padding: 10px 15px; font-size: 12px; }
+    .btn { min-height: 50px; padding: 16px 26px; font-size: 15px; }
+    .icon-btn { width: 48px; height: 48px; min-width: 48px; min-height: 48px; font-size: 18px; }
+    .hero { padding: 78px 0 60px; }
+    .hero-copy > p { font-size: 18px; line-height: 1.8; }
+    .eyebrow { font-size: 12px; }
+    .hero-footnote { font-size: 13px; }
+    .matcher { padding: 30px; }
+    .matcher-top h2 { font-size: 27px; }
+    .matcher-top p, .field-label { font-size: 15px; }
+    .choice { min-height: 72px; padding: 14px 13px; }
+    .choice b { font-size: 15px; }
+    .choice small { font-size: 12px; }
+    .focus-choice { min-height: 90px; }
+    .section { padding: 76px 0; }
+    .section-heading h2 { font-size: clamp(30px, 3.3vw, 42px); }
+    .section-heading p { font-size: 16px; line-height: 1.75; }
+    .library-card { padding: 21px; }
+    .library-card h3 { font-size: 18px; }
+    .library-author, .library-summary, .library-time { font-size: 13px; }
+    .library-summary { line-height: 1.65; }
+    .library-category { font-size: 11px; }
+    .mini-tag { font-size: 11px; padding: 6px 9px; }
+    .text-button { font-size: 13px; }
+    .save-btn { min-height: 48px; padding: 12px 17px; font-size: 14px; }
+    .profile-stat { padding: 17px; }
+    .profile-stat span { font-size: 12px; }
+    .profile-stat b { font-size: 26px; }
+    .dialog { padding: 34px; }
+    .dialog h2 { font-size: 32px; }
+    .dialog-intro { font-size: 14px; }
+    .form-field label { font-size: 13px; }
+    .form-field input, .form-field textarea, .form-field select { padding: 14px 15px; font-size: 14px; }
+    .reader-tool { min-width: 44px; min-height: 44px; height: 44px; padding: 0 12px; font-size: 13px; }
+    .reader-header { min-height: 76px; }
+    .reader-brand b { font-size: 16px; }
+    .reader-title { font-size: 13px; }
+    .reader-byline { font-size: 13px; }
+    .reader-demo-note { font-size: 12px; }
+    .reflection { padding: 22px; }
+    .reflection h2 { font-size: 25px; }
+    .reflection-question, .reflection textarea { font-size: 14px !important; }
+    .reflection-kicker, .peer-thoughts b, .peer-thoughts p { font-size: 12px; }
+    .reflection-bottom { font-size: 11px; }
+    .reader-footer { font-size: 12px; }
+    .daily-challenge { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr); gap:30px; align-items:center; margin-top:34px; padding:26px 30px; border:1px solid var(--line); border-radius:22px; background:var(--surface); box-shadow:var(--shadow); }
+    .daily-challenge h2 { margin:5px 0; font-size:27px; }
+    .daily-challenge p { margin:0; max-width:680px; color:var(--muted); font-size:15px; line-height:1.6; }
+    .challenge-checks { display:flex; flex-wrap:wrap; gap:17px; margin-top:15px; color:var(--green); font-size:13px; font-weight:700; }
+    .challenge-streak { margin-top:9px; color:var(--accent-strong); font-size:14px; font-weight:800; }
+    .daily-progress-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:9px; color:var(--muted); font-size:13px; }
+    .daily-progress-top b { color:var(--ink); }
+    .daily-progress-track { height:11px; overflow:hidden; border-radius:999px; background:var(--surface-2); }
+    .daily-progress-track span { display:block; width:0; height:100%; border-radius:inherit; background:var(--green); transition:width .25s ease; }
+    .daily-challenge-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:18px; }
+    .daily-challenge-actions > span { color:var(--muted); font-size:12px; }
+    .library-search-tools { display:flex; flex:1; min-width:0; align-items:center; gap:12px; }
+    .duration-filter-label { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:13px; white-space:nowrap; }
+    .duration-filter-label select { min-height:48px; max-width:180px; padding:10px 12px; border:1px solid var(--line); border-radius:11px; background:var(--surface); color:var(--ink); font:inherit; }
+    .game-overview { display:flex; align-items:center; justify-content:space-between; gap:25px; padding:26px 30px; border:1px solid var(--line); border-radius:20px; background:var(--surface); }
+    .game-overview-copy { max-width:560px; }
+    .game-eyebrow { display:block; color:var(--green); font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .game-overview h3 { margin:7px 0; font-size:26px; }
+    .game-overview p { margin:0; color:var(--muted); font-size:14px; line-height:1.65; }
+    .game-stat-column { min-width:min(390px,100%); }
+    .game-stat-row { display:flex; gap:12px; }
+    .game-goal-progress { margin-top:13px; padding:0 3px; }
+    .game-stat { min-width:110px; padding:15px; border-radius:14px; background:var(--surface-2); text-align:center; }
+    .game-stat b { display:block; font-family:'Literata',Georgia,serif; font-size:27px; }
+    .game-stat span { color:var(--muted); font-size:11px; }
+    .game-launch-panel { margin-top:22px; padding:28px; border:1px solid var(--line); border-radius:22px; background:var(--surface); box-shadow:var(--shadow); }
+    .game-mode-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .game-mode-card { min-height:128px; padding:18px 20px; border:1px solid var(--line); border-radius:15px; background:var(--bg); color:var(--ink); text-align:left; transition:.2s; }
+    .game-mode-card.active { border-color:var(--accent); background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent); }
+    .game-mode-number { display:block; margin-bottom:9px; color:var(--accent-strong); font-size:12px; font-weight:800; }
+    .game-mode-card b { display:block; font-family:'Literata',Georgia,serif; font-size:21px; font-weight:500; }
+    .game-mode-card small { display:block; margin-top:6px; color:var(--muted); font-size:13px; line-height:1.5; }
+    .game-start-row { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-top:20px; }
+    .game-start-row label { display:grid; gap:6px; color:var(--muted); font-size:12px; font-weight:700; }
+    .game-start-row select { min-width:160px; min-height:48px; padding:10px 13px; border:1px solid var(--line); border-radius:11px; background:var(--surface); color:var(--ink); font:inherit; }
+    .mini-game-area { margin-top:22px; padding:25px; border-radius:17px; background:var(--surface-2); }
+    .game-empty { display:grid; justify-items:center; gap:7px; min-height:150px; text-align:center; align-content:center; }
+    .game-empty > span { color:var(--accent); font-size:29px; }
+    .game-empty b { font-family:'Literata',Georgia,serif; font-size:22px; font-weight:500; }
+    .game-empty p { max-width:520px; margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+    .game-round-top { display:flex; align-items:center; justify-content:space-between; gap:15px; }
+    .game-round-top h3 { margin:5px 0 0; font-size:24px; }
+    .game-clock { min-width:102px; padding:10px 13px; border:1px solid var(--line); border-radius:11px; background:var(--surface); color:var(--accent-strong); font-size:17px; font-weight:800; text-align:center; font-variant-numeric:tabular-nums; }
+    .game-snippet { margin:19px 0; padding:19px 22px; border-left:4px solid var(--accent); border-radius:0 13px 13px 0; background:var(--surface); }
+    .game-snippet > span { color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.12em; }
+    .game-snippet p { margin:10px 0 0; color:var(--ink); font-family:'Literata',Georgia,serif; font-size:19px; line-height:1.7; white-space:pre-line; }
+    .game-snippet-compact { max-height:145px; overflow:auto; }
+    .game-preview-note { margin:0 0 15px; color:var(--muted); font-size:13px; }
+    .game-recall-strip { margin:19px 0; padding:15px 18px; border:1px dashed var(--line); border-radius:12px; color:var(--muted); background:var(--surface); font-size:13px; font-weight:700; }
+    .game-question { margin:22px 0 12px; font-family:'Literata',Georgia,serif; font-size:21px; font-weight:500; }
+    .game-answer-list { display:grid; gap:10px; }
+    .game-answer { display:grid; grid-template-columns:40px 1fr; gap:13px; align-items:center; width:100%; min-height:65px; padding:12px 15px; border:1px solid var(--line); border-radius:13px; background:var(--surface); color:var(--ink); text-align:left; }
+    .game-answer:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .game-answer span { display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:var(--surface-2); color:var(--accent-strong); font-weight:800; }
+    .game-answer b { font-size:14px; font-weight:600; line-height:1.5; }
+    .game-result { display:grid; justify-items:center; gap:9px; padding:14px 8px; text-align:center; }
+    .game-result-mark { display:grid; place-items:center; width:58px; height:58px; border-radius:50%; background:var(--surface); color:var(--accent); font-size:28px; font-weight:800; }
+    .game-result.is-correct .game-result-mark { color:var(--green); }
+    .game-result h3 { max-width:700px; margin:2px 0; font-size:25px; }
+    .game-result p { max-width:660px; margin:0; color:var(--muted); font-size:14px; line-height:1.65; }
+    .game-reward { display:grid; gap:3px; margin:8px 0; padding:13px 22px; border-radius:12px; background:var(--surface); }
+    .game-reward b { color:var(--accent-strong); font-size:16px; }
+    .game-reward span { color:var(--muted); font-size:11px; }
+    .game-result-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:9px; }
+    .profile-goal-progress { margin:16px 0 20px; padding:16px; border:1px solid var(--line); border-radius:13px; background:var(--surface-2); }
+    .profile-shelf-section,.profile-quotes-section { margin-top:23px; padding-top:20px; border-top:1px solid var(--line); }
+    .profile-subheading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .profile-subheading h3 { margin:0; font-family:'Literata',Georgia,serif; font-size:23px; font-weight:500; }
+    .profile-subheading span { color:var(--muted); font-size:11px; }
+    .profile-shelf-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .profile-shelf-tab { min-height:42px; padding:9px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted); font-size:12px; font-weight:700; }
+    .profile-shelf-tab.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-strong); }
+    .profile-shelf-list { display:grid; gap:8px; }
+    .profile-shelf-book { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+    .profile-shelf-book > div { min-width:0; }
+    .profile-shelf-book b,.profile-shelf-book span { display:block; }
+    .profile-shelf-book b { overflow-wrap:anywhere; font-size:13px; }
+    .profile-shelf-book span { margin-top:3px; color:var(--muted); font-size:11px; }
+    .profile-shelf-book .btn { min-height:42px; padding:9px 13px; font-size:12px; white-space:nowrap; }
+    .profile-empty { padding:16px; border:1px dashed var(--line); border-radius:12px; color:var(--muted); font-size:12px; line-height:1.6; }
+    .profile-quote-list { display:grid; gap:10px; }
+    .profile-quote { padding:15px; border:1px solid var(--line); border-radius:13px; background:var(--surface); }
+    .profile-quote blockquote { margin:0 0 10px; font-family:'Literata',Georgia,serif; font-size:16px; line-height:1.55; }
+    .profile-quote > div { display:flex; justify-content:space-between; align-items:center; gap:10px; color:var(--muted); font-size:11px; }
+    .quote-card-actions { display:flex; gap:14px; }
+    .quote-delete { color:var(--accent-strong); }
+    .reader-paragraph-wrap { position:relative; }
+    .quote-inline-button { display:block; margin:-8px 0 22px auto; min-height:36px; padding:6px 11px; border:1px solid var(--reader-line); border-radius:9px; background:transparent; color:var(--reader-muted); font:600 11px 'DM Sans',sans-serif; }
+    .quote-inline-button:hover { border-color:var(--accent); color:var(--accent-strong); }
+    .thought-poll { margin:15px 0; padding:15px; border:1px solid var(--reader-line); border-radius:12px; background:color-mix(in srgb, var(--reader-ink) 3%, var(--reader-bg)); }
+    .thought-poll > b { font-size:12px; }
+    .thought-poll > p { margin:5px 0 10px; color:var(--reader-muted)!important; font:12px/1.55 'DM Sans',sans-serif!important; }
+    .thought-poll-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .thought-poll-option { min-height:48px; padding:10px; border:1px solid var(--reader-line); border-radius:10px; background:var(--reader-bg); color:var(--reader-ink); font:600 11px/1.45 'DM Sans',sans-serif; text-align:left; }
+    .thought-poll-option.selected { border-color:var(--accent); background:var(--accent-soft); }
+    .thought-poll-feedback { margin-top:9px; color:var(--reader-muted); font:11px/1.55 'DM Sans',sans-serif; }
+    .quote-toolbar-button { white-space:nowrap; }
+    @media (max-width: 1100px) {
+      .container { width:min(100% - 42px,1360px); }
+      .nav { flex-wrap:wrap; justify-content:center; padding:12px 0; }
+      .nav-links { order:3; flex:1 0 100%; justify-content:center; flex-wrap:wrap; }
+      .daily-challenge { grid-template-columns:1fr; }
+      .game-overview { align-items:start; flex-direction:column; }
+    }
+    @media (max-width: 700px) {
+      .container { width:calc(100% - 30px); }
+      .nav { justify-content:space-between; }
+      .nav-links { justify-content:flex-start; overflow-x:auto; flex-wrap:nowrap; padding:5px 0 8px; font-size:12px; }
+      .nav-links a { white-space:nowrap; }
+      .nav-actions { flex-wrap:wrap; justify-content:flex-end; }
+      .nav-actions .btn { min-height:46px; padding:11px 13px; font-size:12px; }
+      .hero-copy > p { font-size:16px; }
+      .matcher { padding:19px; }
+      .daily-challenge { padding:21px; gap:20px; }
+      .daily-challenge-actions { align-items:stretch; flex-direction:column; }
+      .library-search-tools { flex-direction:column; align-items:stretch; }
+      .duration-filter-label { justify-content:space-between; }
+      .duration-filter-label select { max-width:none; flex:1; }
+      .game-launch-panel { padding:18px; }
+      .game-mode-choices { grid-template-columns:1fr; }
+      .game-start-row { align-items:stretch; flex-direction:column; }
+      .game-start-row select { width:100%; }
+      .game-start-row .btn { width:100%; }
+      .mini-game-area { padding:17px; }
+      .game-round-top { align-items:flex-start; }
+      .game-round-top h3 { font-size:19px; }
+      .game-clock { min-width:85px; font-size:14px; }
+      .game-snippet p { font-size:17px; }
+      .game-stat-column { width:100%; min-width:0; }
+      .game-stat-row { width:100%; }
+      .game-stat { flex:1; min-width:0; padding:12px 8px; }
+      .book-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .profile-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .dialog { padding:23px 17px; }
+      .reader-tools { flex-wrap:wrap; justify-content:flex-end; }
+      .quote-toolbar-button { font-size:10px; padding:0 8px; }
+      .thought-poll-options { grid-template-columns:1fr; }
+    }
+    @media (max-width: 470px) {
+      .nav-actions { width:100%; justify-content:space-between; }
+      .nav-actions .btn { flex:1; }
+      #openAdd { flex:1.25; }
+      .book-grid { grid-template-columns:1fr; }
+      .library-summary { min-height:0; }
+      .game-stat-row { gap:6px; }
+      .game-stat b { font-size:22px; }
+      .profile-shelf-book { align-items:flex-start; }
+      .profile-shelf-book .btn { padding:8px; }
+      .profile-quote > div { align-items:flex-start; flex-direction:column; }
+      .game-result-actions { flex-direction:column; width:100%; }
+      .game-result-actions .btn { width:100%; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
@@ -443,6 +649,7 @@
         <a href="#match" data-view-link="match">Boshlash</a>
         <a href="#barriers" data-view-link="barriers">To‘siqlar</a>
         <a href="#library" data-view-link="library">Kutubxona</a>
+        <a href="#game" data-view-link="game">Mutolaa o‘yini</a>
         <a href="#saved" data-view-link="saved">Saqlanganlar</a>
         <a href="#about" data-view-link="about">Tamoyillar</a>
       </nav>
@@ -488,6 +695,10 @@
           </div>
         </div>
       </div>
+      <div class="container daily-challenge" id="dailyChallenge" aria-live="polite">
+        <div class="daily-challenge-copy"><span class="section-kicker">Bugungi kichik qadam</span><h2>Kunlik mini-vazifa</h2><p>Bugun bitta qisqa matnni yakunlang va u haqda bir jumla yozing. Kichik qadam ham hisob.</p><div class="challenge-checks"><span id="challengeReadState">○ Matnni yakunlash</span><span id="challengeNoteState">○ Bir jumla fikr yozish</span></div><div class="challenge-streak" id="challengeStreak">🔥 Ketma-ket kunlar: 0</div></div>
+        <div class="daily-challenge-progress"><div class="daily-progress-top"><span>Kunlik maqsad</span><b id="dailyGoalText">0 / 15 daq.</b></div><div class="daily-progress-track"><span id="dailyGoalBar"></span></div><div class="daily-challenge-actions"><button class="btn btn-primary" type="button" id="dailyChallengeStart">3 daqiqadan boshlash →</button><span id="dailyChallengeStatus">Shoshilmasdan boshlang.</span></div></div>
+      </div>
     </section>
 
     <section class="section view-panel" id="barriers">
@@ -525,7 +736,7 @@
         <div class="filter-row" id="categoryFilters" aria-label="Kategoriyalar"></div>
         <div class="filter-row" id="tagFilters" aria-label="Teglar"></div>
         <div class="library-tools">
-          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Sarlavha, muallif yoki teg bo‘yicha qidiring" aria-label="Kutubxonadan qidirish" /></label>
+          <div class="library-search-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Sarlavha, muallif yoki teg bo‘yicha qidiring" aria-label="Kutubxonadan qidirish" /></label><label class="duration-filter-label">Vaqt <select id="durationFilter" aria-label="O‘qish vaqti bo‘yicha filtrlash"><option value="all">Barchasi</option><option value="3">3 daqiqagacha</option><option value="7">7 daqiqagacha</option><option value="15">8–15 daqiqa</option></select></label></div>
           <div class="library-tool-right">
             <div class="result-count" id="resultCount" aria-live="polite">16 ta o‘qish</div>
             <div class="view-toggle" role="group" aria-label="Kutubxona ko‘rinishi">
@@ -542,6 +753,24 @@
           </table>
         </div>
         <p class="library-note">Izoh: ichki o‘qish oynasidagi qisqa parchalar Zarra uchun maxsus yozilgan original namunalar. Ular ko‘rsatilgan kitoblarning asl boblari yoki muallif matni emas. Tashqi havolalar manba sahifasini ochadi.</p>
+      </div>
+    </section>
+
+    <section class="section view-panel" id="game">
+      <div class="container">
+        <div class="section-heading"><div><div class="section-kicker">Diqqatni mashq qiling</div><h2>Mutolaa o‘yini</h2><p>Kitobdan kichik parcha, bitta savol va sokin mashq. Xato javob ham tajriba — bu yerda imtihon yo‘q.</p></div></div>
+        <div class="game-overview">
+          <div class="game-overview-copy"><span class="game-eyebrow">Focus Points · Streak XP</span><h3>O‘qiganingizni eslab ko‘ring.</h3><p>Har bir raund 30–60 soniya. To‘g‘ri javob Focus Points beradi, ketma-ket to‘g‘ri javoblar esa Streak XP ni oshiradi.</p></div>
+          <div class="game-stat-column"><div class="game-stat-row"><div class="game-stat"><b id="gamePointsTotal">0</b><span>Focus Points</span></div><div class="game-stat"><b id="gameBestStreak">0</b><span>Eng yaxshi streak</span></div><div class="game-stat"><b id="gameRoundsTotal">0</b><span>Raundlar</span></div></div><div class="game-goal-progress"><div class="daily-progress-top"><span>Bugungi mutolaa maqsadi</span><b id="gameDailyGoalText">0 / 15 daq.</b></div><div class="daily-progress-track"><span id="gameDailyGoalBar"></span></div></div></div>
+        </div>
+        <div class="game-launch-panel">
+          <div class="game-mode-choices" role="group" aria-label="O‘yin turini tanlang">
+            <button class="game-mode-card active" type="button" data-game-mode="idea" aria-pressed="true"><span class="game-mode-number">01</span><b>Keyingi fikrni top</b><small>Parchaning asosiy g‘oyasiga mos xulosani tanlang.</small></button>
+            <button class="game-mode-card" type="button" data-game-mode="detail" aria-pressed="false"><span class="game-mode-number">02</span><b>Diqqat sinovi</b><small>Parchani o‘qing, keyin kichik detalni eslang.</small></button>
+          </div>
+          <div class="game-start-row"><label for="gameDuration">Raund vaqti<select id="gameDuration"><option value="30">30 soniya</option><option value="45" selected>45 soniya</option><option value="60">60 soniya</option></select></label><button class="btn btn-primary" type="button" id="startMiniGame">Raundni boshlash →</button></div>
+          <div class="mini-game-area" id="miniGameArea" aria-live="polite"><div class="game-empty"><span>◌</span><b>Bir kichik parcha bilan sinab ko‘ring.</b><p>O‘yin uchun kutubxonadagi yoki o‘zingiz qo‘shgan matnlardan biri tanlanadi.</p></div></div>
+        </div>
       </div>
     </section>
 
@@ -578,8 +807,11 @@
       <form id="profileForm"><div class="form-grid">
         <div class="form-field"><label for="profileName">Kitobxon ismi</label><input id="profileName" name="name" maxlength="50" placeholder="Ismingiz" /></div>
         <div class="form-field"><label for="profileRole">O‘zingizni qanday ataysiz? (ixtiyoriy)</label><input id="profileRole" name="role" maxlength="40" placeholder="Masalan, o‘quvchi, talaba, kitobsevar" /></div>
-        <div class="form-field"><label for="profileGoal">Kunlik maqsad</label><select id="profileGoal" name="goal"><option value="3">3 daqiqa</option><option value="7">7 daqiqa</option><option value="15" selected>15 daqiqa</option><option value="20">20 daqiqa</option><option value="30">30 daqiqa</option></select></div>
-      </div><div class="profile-stats" id="profileStats"></div><div class="form-actions"><button class="btn btn-primary" type="submit">Profilni saqlash</button></div></form>
+        <div class="form-field"><label for="profileGoal">Kunlik maqsad</label><select id="profileGoal" name="goal"><option value="5">5 daqiqa</option><option value="15" selected>15 daqiqa</option><option value="30">30 daqiqa</option></select></div>
+      </div><div class="profile-goal-progress"><div class="daily-progress-top"><span>Bugungi mutolaa</span><b id="profileGoalProgressText">0 / 15 daq.</b></div><div class="daily-progress-track"><span id="profileGoalProgressBar"></span></div></div><div class="profile-stats" id="profileStats"></div>
+      <section class="profile-shelf-section"><div class="profile-subheading"><h3>Mening javonim</h3><span>Kitoblaringiz holati bo‘yicha</span></div><div class="profile-shelf-tabs" role="group" aria-label="Javon bo‘limlari"><button type="button" class="profile-shelf-tab active" data-profile-shelf="saved">Saqlanganlar</button><button type="button" class="profile-shelf-tab" data-profile-shelf="progress">O‘qilmoqda</button><button type="button" class="profile-shelf-tab" data-profile-shelf="completed">Tugallangan</button></div><div class="profile-shelf-list" id="profileShelfList"></div></section>
+      <section class="profile-quotes-section"><div class="profile-subheading"><h3>Iqtiboslar daftarim</h3><span id="quoteCountLabel">0 ta iqtibos</span></div><div class="profile-quote-list" id="profileQuoteList"></div></section>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Profilni saqlash</button></div></form>
     </div>
   </div>
 
@@ -615,6 +847,7 @@
         <div class="reader-tools">
           <button class="reader-tool" type="button" id="fontDown" aria-label="Shriftni kichraytirish">A−</button>
           <button class="reader-tool" type="button" id="fontUp" aria-label="Shriftni kattalashtirish">A+</button>
+          <button class="reader-tool quote-toolbar-button" type="button" id="saveSelectedQuote" title="Belgilangan jumlani iqtibos sifatida saqlash">＋ Iqtibos</button>
           <button class="reader-tool active" type="button" data-reader-theme="light" aria-label="Och rang">O</button>
           <button class="reader-tool" type="button" data-reader-theme="sepia" aria-label="Sepiya">S</button>
           <button class="reader-tool" type="button" data-reader-theme="dark" aria-label="To‘q rang">T</button>
@@ -640,7 +873,7 @@
     'use strict';
     const KEYS = {
       custom: 'zarra_custom_books_v1', progress: 'zarra_read_progress_v1', notes: 'zarra_reflections_v1',
-      barriers: 'zarra_barriers_v1', stats: 'zarra_daily_stats_v1', theme: 'zarra_ui_theme_v1', reader: 'zarra_reader_prefs_v1', saved: 'zarra_saved_books_v1', profile: 'zarra_profile_v1'
+      barriers: 'zarra_barriers_v1', stats: 'zarra_daily_stats_v1', theme: 'zarra_ui_theme_v1', reader: 'zarra_reader_prefs_v1', saved: 'zarra_saved_books_v1', profile: 'zarra_profile_v1', game: 'zarra_focus_game_v1', habit: 'zarra_daily_habit_v1', quotes: 'zarra_quotes_v1', polls: 'zarra_thought_polls_v1'
     };
     const palette = ['#566e61','#8c624d','#5c6781','#8a704c','#607c83','#7b5d68','#57725a','#80654d'];
     const seedBooks = [
@@ -827,7 +1060,7 @@
     let activeBarrier = null;
     let activeBook = null;
     let activeChapter = 0;
-    let readerFont = 19;
+    let readerFont = 22;
     let readerTheme = 'light';
     let focusInterval = null;
     let focusSeconds = 0;
@@ -836,6 +1069,13 @@
     let focusAwardedMinutes = 0;
     let toastTimer = null;
     let submitLocked = false;
+    let activeProfileShelf = 'saved';
+    let selectedGameMode = 'idea';
+    let gameRound = null;
+    let gameInterval = null;
+    let gameRemaining = 0;
+    let gamePhase = 'idle';
+    let gameDurationSeconds = 45;
 
     function clone(value) { try { return JSON.parse(JSON.stringify(value)); } catch (_) { return value; } }
     function safeRead(key, fallback) {
@@ -929,6 +1169,36 @@
       safeWrite(KEYS.stats, stats); renderToday();
     }
 
+    function getHabit() {
+      const v=safeRead(KEYS.habit,{}); return v && typeof v==='object' && !Array.isArray(v) ? v : {};
+    }
+    function saveHabit(habit) { safeWrite(KEYS.habit,habit); }
+    function dayNumber(value) { const parts=String(value||'').split('-').map(Number); if(parts.length!==3 || parts.some(n=>!n)) return NaN; return Math.floor(new Date(parts[0],parts[1]-1,parts[2],12).getTime()/86400000); }
+    function recordDailyRead() { const h=getHabit(); h.readDoneDate=todayKey(); saveHabit(h); refreshDailyChallenge(); }
+    function recordDailyNote() { const h=getHabit(); h.noteDoneDate=todayKey(); saveHabit(h); refreshDailyChallenge(); }
+    function checkDailyChallenge() {
+      const h=getHabit(), today=todayKey();
+      if(h.readDoneDate!==today || h.noteDoneDate!==today || h.doneDate===today) return;
+      const gap=dayNumber(today)-dayNumber(h.lastDoneDate);
+      h.streak=gap===1?Math.max(0,Number(h.streak)||0)+1:1;
+      h.bestStreak=Math.max(Number(h.bestStreak)||0,h.streak); h.lastDoneDate=today; h.doneDate=today;
+      saveHabit(h); toast('Kunlik mini-vazifa bajarildi. Barakalla — bugungi kichik qadam yakunlandi!');
+    }
+    function profileGoal() { const p=safeRead(KEYS.profile,{goal:15})||{}; return [5,15,30].includes(Number(p.goal))?Number(p.goal):15; }
+    function refreshDailyChallenge() {
+      checkDailyChallenge();
+      const h=getHabit(), today=todayKey(), readDone=h.readDoneDate===today, noteDone=h.noteDoneDate===today, done=h.doneDate===today;
+      const read=document.getElementById('challengeReadState'), note=document.getElementById('challengeNoteState'), streak=document.getElementById('challengeStreak');
+      if(read) read.textContent=`${readDone?'✓':'○'} Matnni yakunlash`;
+      if(note) note.textContent=`${noteDone?'✓':'○'} Bir jumla fikr yozish`;
+      if(streak) streak.textContent=`🔥 Ketma-ket kunlar: ${Number(h.streak)||0} · Eng yaxshi: ${Number(h.bestStreak)||0}`;
+      const stats=safeRead(KEYS.stats,{}), minutes=Math.max(0,Number(stats[today]||0)), goal=profileGoal(), pct=Math.min(100,Math.round(minutes/goal*100));
+      const goalText=document.getElementById('dailyGoalText'), goalBar=document.getElementById('dailyGoalBar');
+      if(goalText) goalText.textContent=`${Math.floor(minutes)} / ${goal} daq.`; if(goalBar) goalBar.style.width=`${pct}%`;
+      const status=document.getElementById('dailyChallengeStatus'); if(status) status.textContent=done?'Bugungi vazifa bajarildi. Ertaga yana kichik qadam.':readDone&&noteDone?'Bajarildi — qayd etilmoqda…':readDone?'Endi bir jumla fikr yozing.':noteDone?'Yozgan fikringiz bor. Endi matnni yakunlang.':'Bitta qisqa mutolaa va bitta jumla.';
+      const cta=document.getElementById('dailyChallengeStart'); if(cta) { cta.textContent=done?'✓ Bugungi vazifa bajarildi':'3 daqiqadan boshlash →'; cta.disabled=done; }
+    }
+
     // Session & focus matcher
     function updateChoiceStates() {
       document.querySelectorAll('[data-time]').forEach(btn=>btn.classList.toggle('selected', btn.dataset.time === chosenTime));
@@ -975,18 +1245,34 @@
       const list=getSavedIds().map(findBook).filter(Boolean);
       grid.innerHTML=list.length?list.map(book=>`<article class="library-card"><div class="library-card-top">${bookMark(book,true,book.category)}<div class="library-main"><div class="library-category">${esc(book.category)}</div><h3>${esc(book.title)}</h3><p class="library-author">${esc(book.author)}</p><span class="status-label">${readingStatus(book)}</span></div></div><p class="library-summary">${esc(book.summary)}</p><div class="card-actions"><button class="btn btn-primary" type="button" data-start="${esc(book.id)}">O‘qish</button><button class="save-btn" type="button" data-save="${esc(book.id)}" aria-pressed="true">✓ Saqlangan</button><button class="text-button" type="button" data-detail="${esc(book.id)}">Batafsil</button></div></article>`).join(''):'<div class="empty-state">Hozircha saqlangan kitob yo‘q. Kutubxonadan yoqqan o‘qishingizni saqlang.</div>';
     }
+    function renderProfileShelf(which=activeProfileShelf) {
+      activeProfileShelf=['saved','progress','completed'].includes(which)?which:'saved';
+      document.querySelectorAll('[data-profile-shelf]').forEach(btn=>{const active=btn.dataset.profileShelf===activeProfileShelf;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
+      const list=document.getElementById('profileShelfList'); if(!list) return;
+      const selected=books.filter(book=>{const status=readingStatus(book); return activeProfileShelf==='saved'?isSaved(book.id):activeProfileShelf==='progress'?status==='O‘qilmoqda':status==='Tugallangan';});
+      list.innerHTML=selected.length?selected.map(book=>`<article class="profile-shelf-book"><div><b>${esc(book.title)}</b><span>${esc(book.category)} · ${readingStatus(book)}</span></div><button class="btn btn-secondary" type="button" data-start="${esc(book.id)}">${readingStatus(book)==='O‘qilmoqda'?'Davom etish':'O‘qish'} →</button></article>`).join(''):`<div class="profile-empty">${activeProfileShelf==='saved'?'Hali saqlangan kitob yo‘q.':activeProfileShelf==='progress'?'Hozircha davom ettirilayotgan kitob yo‘q.':'Hali tugallangan kitob yo‘q.'}</div>`;
+    }
+    function renderQuoteDeck() {
+      const list=document.getElementById('profileQuoteList'); if(!list) return;
+      const quotes=safeRead(KEYS.quotes,[]), items=Array.isArray(quotes)?quotes:[];
+      const count=document.getElementById('quoteCountLabel'); if(count) count.textContent=`${items.length} ta iqtibos`;
+      list.innerHTML=items.length?items.slice().reverse().map(q=>`<article class="profile-quote"><blockquote>“${esc(q.text)}”</blockquote><div><span>${esc(q.bookTitle||'Shaxsiy iqtibos')}</span><div class="quote-card-actions"><button class="text-button" type="button" data-copy-quote="${esc(q.id)}">Nusxalash</button><button class="text-button quote-delete" type="button" data-delete-quote="${esc(q.id)}">O‘chirish</button></div></div></article>`).join(''):'<div class="profile-empty">O‘quvchida “＋ Iqtibos” tugmasini yoki paragraf yonidagi ♡ belgini bosing. Saqlangan jumlalar shu yerda ko‘rinadi.</div>';
+    }
     function openProfile() {
       const profile=safeRead(KEYS.profile,{name:'',goal:15})||{};
       document.getElementById('profileName').value=String(profile.name||'');
-      document.getElementById('profileGoal').value=String([3,7,15,20,30].includes(Number(profile.goal))?Number(profile.goal):15);
+      document.getElementById('profileGoal').value=String([5,15,30].includes(Number(profile.goal))?Number(profile.goal):15);
       document.getElementById('profileRole').value=String(profile.role||'');
-      const stats=safeRead(KEYS.stats,{}); const minutes=Math.max(0,Number(stats[todayKey()]||0));
+      const stats=safeRead(KEYS.stats,{}), minutes=Math.max(0,Number(stats[todayKey()]||0));
       const saved=getSavedIds().length, progress=getProgressMap();
       const started=Object.values(progress).filter(v=>v&&((Number(v.percent)||0)>0||(Number(v.chapter)||0)>0||(Number(v.scrollTop)||0)>0)).length;
       const completed=Object.values(progress).filter(v=>v&&Number(v.percent)>=100).length;
       const notes=Object.values(getNotes()).filter(v=>typeof v==='string'&&v.trim()).length;
-      document.getElementById('profileStats').innerHTML=`<div class="profile-stat"><b>${Math.floor(minutes)} daq.</b><span>Bugungi mutolaa</span></div><div class="profile-stat"><b>${saved}</b><span>Saqlangan kitoblar</span></div><div class="profile-stat"><b>${started} / ${completed}</b><span>Boshlangan / tugallangan</span></div><div class="profile-stat"><b>${notes}</b><span>Mulohaza qaydlari</span></div>`;
-      showOverlay('profileOverlay');
+      const game=safeRead(KEYS.game,{})||{}, points=Number(game.focusPoints)||0, rounds=Number(game.rounds)||0;
+      document.getElementById('profileStats').innerHTML=`<div class="profile-stat"><b>${Math.floor(minutes)} daq.</b><span>Bugungi mutolaa</span></div><div class="profile-stat"><b>${saved}</b><span>Saqlangan kitoblar</span></div><div class="profile-stat"><b>${started} / ${completed}</b><span>Boshlangan / tugallangan</span></div><div class="profile-stat"><b>${notes}</b><span>Mulohaza qaydlari</span></div><div class="profile-stat"><b>${points}</b><span>Focus Points</span></div><div class="profile-stat"><b>${Number(game.streakXP)||0}</b><span>Streak XP</span></div><div class="profile-stat"><b>${rounds}</b><span>O‘yin raundlari</span></div>`;
+      const goal=profileGoal(), pct=Math.min(100,Math.round(minutes/goal*100));
+      document.getElementById('profileGoalProgressText').textContent=`${Math.floor(minutes)} / ${goal} daq.`; document.getElementById('profileGoalProgressBar').style.width=`${pct}%`;
+      renderProfileShelf(activeProfileShelf); renderQuoteDeck(); showOverlay('profileOverlay');
     }
 
     // Categories, tags and compact library
@@ -998,3 +1284,498 @@
       document.getElementById('tagFilters').innerHTML = uniqueTags().map(tag=>`<button type="button" class="tag-chip ${activeTag===tag?'active':''}" data-tag="${esc(tag)}">#${esc(tag)}</button>`).join('');
     }
     function renderLibrary() {
+      const query = document.getElementById('searchInput').value.trim().toLocaleLowerCase('uz');
+      const duration = document.getElementById('durationFilter')?.value || 'all';
+      const result = books.filter(book=>{
+        const cat = activeCategory === 'Barchasi' || book.category === activeCategory;
+        const tag = !activeTag || (book.tags || []).includes(activeTag);
+        const all = `${book.title} ${book.author} ${book.category} ${book.tags.join(' ')} ${book.summary}`.toLocaleLowerCase('uz');
+        const timeMatch=duration==='all'||(duration==='3'&&book.minutes<=3)||(duration==='7'&&book.minutes<=7)||(duration==='15'&&book.minutes>7&&book.minutes<=15);
+        return cat && tag && all.includes(query) && timeMatch;
+      });
+      document.getElementById('resultCount').textContent = `${result.length} ta o‘qish`;
+      const grid = document.getElementById('bookGrid');
+      const tableWrap = document.getElementById('bookTableWrap');
+      const tableBody = document.getElementById('bookTableBody');
+      grid.hidden = libraryView !== 'cards';
+      tableWrap.hidden = libraryView !== 'table';
+      document.querySelectorAll('[data-library-view]').forEach(button=>{
+        const active = button.dataset.libraryView === libraryView;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      grid.innerHTML = result.length ? result.map(book=>`
+        <article class="library-card">
+          <div class="library-card-top">${bookMark(book,true,book.category)}<div class="library-main"><div class="library-category">${esc(book.category)}</div><h3>${esc(book.title)}</h3><p class="library-author">${esc(book.author)}</p></div></div>
+          <p class="library-summary">${esc(book.summary)}</p>
+          <div class="tag-list">${(book.tags || []).slice(0,3).map(tag=>`<span class="mini-tag">#${esc(tag)}</span>`).join('')}</div>
+          <div class="library-card-footer"><span class="library-time">◷ ${book.minutes} daqiqa · ${readingStatus(book)}</span><div class="card-actions"><button class="save-btn" type="button" data-save="${esc(book.id)}" aria-pressed="${isSaved(book.id)}">${isSaved(book.id)?'✓ Saqlangan':'＋ Saqlash'}</button><button class="text-button" type="button" data-detail="${esc(book.id)}">Batafsil →</button></div></div>
+        </article>`).join('') : '<div class="empty-state">Bunday o‘qish topilmadi. Qidiruv so‘zini yoki filtrni o‘zgartirib ko‘ring.</div>';
+      tableBody.innerHTML = result.length ? result.map(book=>{
+        const progress = progressFor(book.id);
+        const percent = Math.min(100, Math.max(0, Math.round(Number(progress.percent) || 0)));
+        const started = percent > 0 || Number(progress.chapter) > 0 || Number(progress.scrollTop) > 0;
+        const state = percent >= 100 ? 'done' : started ? 'started' : '';
+        const label = percent >= 100 ? 'Tugallangan' : started ? 'Boshlangan' : 'Boshlanmagan';
+        return `<tr>
+          <td><span class="library-book-title">${esc(book.title)}</span><span class="library-book-sub">${book.chapters.length} bo‘lim</span></td>
+          <td>${esc(book.author)}</td><td>${esc(book.category)}</td><td>${book.minutes} daq.</td>
+          <td><span class="progress-state ${state}">${label} · ${percent}%</span></td>
+          <td><button class="table-action" type="button" data-start="${esc(book.id)}">${started ? 'Davom etish' : 'O‘qish'} →</button> <button class="table-action" type="button" data-save="${esc(book.id)}">${isSaved(book.id)?'✓':'＋ Saqlash'}</button></td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="6"><div class="empty-state">Mos o‘qish topilmadi. Filtr yoki qidiruvni o‘zgartiring.</div></td></tr>';
+    }
+    function setLibraryView(view) {
+      libraryView = view === 'table' ? 'table' : 'cards';
+      renderLibrary();
+    }
+    function renderAll() { renderFilters(); renderLibrary(); renderToday(); renderSaved(); refreshDailyChallenge(); renderGameStats(); }
+
+    // Book detail
+    function openDetail(id) {
+      const book = findBook(id); if (!book) return;
+      const tags = (book.tags || []).map(tag=>`<span class="meta-pill">#${esc(tag)}</span>`).join('');
+      const source = safeUrl(book.sourceUrl);
+      document.getElementById('detailContent').innerHTML = `
+        <div class="detail-layout">${bookMark(book,false,book.category)}<div class="detail-content"><div class="section-kicker">${esc(book.category)} · ${book.minutes} daqiqa</div><h2 id="detailTitle">${esc(book.title)}</h2><div class="detail-author">${esc(book.author)}</div><div class="detail-meta"><span class="meta-pill">${book.chapters.length} qisqa bo‘lim</span><span class="meta-pill">${book.minutes} daqiqalik namuna</span>${tags}</div></div></div>
+        <p class="detail-summary">${esc(book.summary)}</p>
+        <div class="detail-actions"><button class="btn btn-primary" type="button" data-start="${esc(book.id)}">Qisqa parchani o‘qish →</button><button class="save-btn" type="button" data-save="${esc(book.id)}" aria-pressed="${isSaved(book.id)}">${isSaved(book.id)?'✓ Saqlangan':'＋ Saqlash'}</button>${source ? `<a class="btn btn-secondary" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(book.sourceLabel || 'Tashqi manbani ochish')} ↗</a>` : ''}</div>
+        ${source ? `<small class="source-caption">Manba turi: ${esc(book.sourceType || 'Tashqi manba')}. Havola boshqa sahifada ochiladi; kirish shartlari manba saytiga bog‘liq.</small>` : '<small class="source-caption">Bu namuna uchun hozircha tekshirilgan tashqi to‘liq matn havolasi biriktirilmagan.</small>'}
+        <small class="source-caption">Ichki parcha Zarra uchun yozilgan original namuna bo‘lib, asl kitob matni emas.</small>`;
+      showOverlay('detailOverlay');
+    }
+
+    // Reader, progress and reflections
+    function getProgressMap() { const v = safeRead(KEYS.progress, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+    function progressFor(id) { const map = getProgressMap(); return map[id] && typeof map[id] === 'object' ? map[id] : {chapter:0, scrollTop:0, percent:0}; }
+    function getNotes() { const v = safeRead(KEYS.notes, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+    function noteKey(bookId, chapter) { return `${bookId}::${chapter}`; }
+    function renderReflection(book, chapterIndex) {
+      const notes=getNotes(), existing=notes[noteKey(book.id,chapterIndex)]||'';
+      const pollKey=noteKey(book.id,chapterIndex), polls=safeRead(KEYS.polls,{}), chosen=polls[pollKey];
+      const options=['Asosiy g‘oya va uning sababini eslab qolish','Matndagi kichik detal va uning ta’sirini eslab qolish'];
+      const pollFeedback=chosen===0?'Siz asosiy fikrga e’tibor qaratdingiz. Bu matnni chuqurroq tushunishga yordam beradi.':chosen===1?'Siz tafsilotga e’tibor berdingiz. Kichik belgilar ham mazmunni ochishi mumkin.':'';
+      const thoughts=['Men uchun eng muhim joy — qahramonning tanlov qilishga majbur bo‘lgan lahzasi.','Bu parcha kundalik hayotimda ham shoshilmayroq qaror qilishim kerakligini eslatdi.'];
+      return `<section class="reflection"><span class="reflection-kicker">Bir fikrni olib qoling</span><h2>O‘qiganingizdan nima qoldingiz?</h2><p class="reflection-question">${esc(book.question||'Bu parcha sizda qanday savol uyg‘otdi?')}</p><div class="thought-poll" data-poll-key="${esc(pollKey)}"><b>Tezkor fikr testi</b><p>Bu bo‘limni eslaganingizda, qaysi jihat siz uchun muhimroq?</p><div class="thought-poll-options">${options.map((option,i)=>`<button type="button" class="thought-poll-option ${chosen===i?'selected':''}" data-thought-poll="${i}" aria-pressed="${chosen===i}">${esc(option)}</button>`).join('')}</div><div class="thought-poll-feedback" aria-live="polite">${esc(pollFeedback||'Javobingizni tanlang — bu yerda noto‘g‘ri javob yo‘q.')}</div></div><form id="reflectionForm" data-book="${esc(book.id)}" data-chapter="${chapterIndex}"><textarea id="reflectionNote" maxlength="260" rows="3" placeholder="Bir jumla kifoya — o‘z fikringizni yozing…">${esc(existing)}</textarea><div class="reflection-bottom"><span>Faqat shu qurilmada saqlanadi</span><button class="btn btn-secondary" type="submit">Fikrimni saqlash</button></div></form><div class="peer-thoughts"><b>Namuna fikrlar</b>${thoughts.map(t=>`<p>“${esc(t)}”</p>`).join('')}</div></section>`;
+    }
+    function setReaderPrefs() {
+      const shell = document.getElementById('readerShell');
+      shell.dataset.theme = readerTheme;
+      shell.style.setProperty('--reader-font', `${readerFont}px`);
+      document.querySelectorAll('[data-reader-theme]').forEach(btn=>btn.classList.toggle('active', btn.dataset.readerTheme === readerTheme));
+      safeWrite(KEYS.reader, {theme:readerTheme, font:readerFont});
+    }
+    function updateReaderProgress(save=true) {
+      if (!activeBook) return;
+      const scroll = document.getElementById('readerScroll');
+      const maxScroll = scroll.scrollHeight - scroll.clientHeight;
+      // Short text that fully fits the viewport is considered visible/read.
+      const local = maxScroll <= 2 ? 1 : Math.min(1, Math.max(0, scroll.scrollTop / maxScroll));
+      const percentage = Math.round(((activeChapter + local) / activeBook.chapters.length) * 100);
+      document.getElementById('readerProgress').style.width = `${Math.max(0,Math.min(100,percentage))}%`;
+      document.getElementById('readerProgressText').textContent = `${activeChapter+1}/${activeBook.chapters.length}-bo‘lim · ${Math.max(0,Math.min(100,percentage))}%`;
+      if (save) {
+        const map = getProgressMap();
+        map[activeBook.id] = {chapter:activeChapter, scrollTop:scroll.scrollTop || 0, percent:percentage, updatedAt:Date.now()};
+        safeWrite(KEYS.progress, map);
+      }
+    }
+    function renderReaderChapter(restoreTop=0) {
+      if (!activeBook) return;
+      const chapter = activeBook.chapters[activeChapter];
+      const paragraphs = String(chapter.text || '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+      const chapterBlocks = paragraphs.map((p,i)=>`<div class="reader-paragraph-wrap"><p>${esc(p).replace(/\n/g,'<br>')}</p><button class="quote-inline-button" type="button" data-quote-paragraph="${esc(p)}" aria-label="Ushbu paragrafni iqtiboslar daftariga saqlash">♡ Iqtibos</button></div>`).join('');
+      const isLast = activeChapter === activeBook.chapters.length - 1;
+      document.getElementById('readerTitle').textContent = `${activeBook.title} · ${chapter.title}`;
+      document.getElementById('readingPage').innerHTML = `
+        <div class="reader-overline">${esc(activeBook.category)} · ${activeChapter+1}-bo‘lim</div>
+        <h1>${esc(activeBook.title)}</h1><p class="reader-byline">${esc(activeBook.author)} · Zarra uchun qisqa namuna</p>
+        <div class="reader-demo-note">Eslatma: quyidagi matn Zarra uchun yozilgan original namuna. U ko‘rsatilgan asarning asl matni yoki muallifdan olingan parcha emas.</div>
+        <h2 class="chapter-heading">${esc(chapter.title)}</h2>${chapterBlocks}
+        <div class="reader-end"><div class="chapter-actions"><button class="btn btn-secondary" type="button" id="prevChapter" ${activeChapter===0?'disabled':''}>← Oldingi bo‘lim</button><button class="btn btn-primary" type="button" id="nextChapter">${isLast?'O‘qishni yakunlash':'Keyingi bo‘lim →'}</button></div>
+        ${renderReflection(activeBook, activeChapter)}</div>`;
+      const scroll = document.getElementById('readerScroll');
+      scroll.scrollTop = Math.max(0, Number(restoreTop) || 0);
+      setTimeout(()=>updateReaderProgress(true), 50);
+    }
+    function openReader(id) {
+      const book = findBook(id); if (!book || !book.chapters.length) return;
+      closeFocusTimer(false);
+      activeBook = book;
+      const saved = progressFor(id);
+      activeChapter = Math.min(Math.max(0, Number(saved.chapter) || 0), book.chapters.length-1);
+      const prefs = safeRead(KEYS.reader, {});
+      readerTheme = ['light','sepia','dark'].includes(prefs.theme) ? prefs.theme : 'light';
+      readerFont = Math.min(25, Math.max(16, Number(prefs.font) || 22));
+      setReaderPrefs(); renderReaderChapter(saved.scrollTop || 0);
+      showOverlay('readerOverlay');
+    }
+    function closeReader() {
+      updateReaderProgress(true); closeFocusTimer(false); hideOverlay('readerOverlay'); activeBook = null;
+      renderLibrary(); // Jadvaldagi o‘qish foizi darhol yangilansin.
+    }
+    function changeChapter(delta) {
+      if (!activeBook) return;
+      const next = activeChapter + delta;
+      if (next < 0) return;
+      if (next >= activeBook.chapters.length) {
+        const map=getProgressMap(); map[activeBook.id]={chapter:activeBook.chapters.length-1,scrollTop:document.getElementById('readerScroll').scrollTop||0,percent:100,updatedAt:Date.now()}; safeWrite(KEYS.progress,map); recordDailyRead(); renderLibrary(); renderProfileShelf(activeProfileShelf); updateReaderProgress(false); toast('Parcha tugallandi. Bir jumla fikr yozsangiz, kunlik vazifa ham yakunlanadi.'); return;
+      }
+      updateReaderProgress(true); activeChapter = next; renderReaderChapter(0);
+    }
+    function saveReflection(form) {
+      const bookId = form.dataset.book;
+      const chapter = Number(form.dataset.chapter);
+      const text = String(form.querySelector('textarea')?.value || '').trim();
+      const notes = getNotes(); notes[noteKey(bookId,chapter)] = text;
+      safeWrite(KEYS.notes, notes); if(text) recordDailyNote(); toast(text ? 'Fikringiz shu qurilmada saqlandi.' : 'Bo‘sh qayd saqlandi. Istalgan payt yangilashingiz mumkin.');
+    }
+    function changeFont(delta) { readerFont = Math.min(25, Math.max(16, readerFont + delta)); setReaderPrefs(); }
+
+    // Optional focus timer, independent from reading progress.
+    function creditFocusMinutes() {
+      const completed = Math.floor(focusElapsedSeconds / 60);
+      const earned = completed - focusAwardedMinutes;
+      if (earned > 0) {
+        addReadMinute(earned);
+        focusAwardedMinutes = completed;
+      }
+    }
+    function closeFocusTimer(showMessage=true) {
+      creditFocusMinutes();
+      if (focusInterval) clearInterval(focusInterval);
+      focusInterval = null; focusSeconds = 0; focusDuration = 0;
+      focusElapsedSeconds = 0; focusAwardedMinutes = 0;
+      const status = document.getElementById('focusStatus');
+      if (status) status.textContent = 'Ixtiyoriy';
+      if (showMessage) toast('Taymer to‘xtatildi. O‘qishni o‘z ritmingizda davom ettiring.');
+    }
+    function startFocusTimer(minutes) {
+      closeFocusTimer(false);
+      focusDuration = Math.max(1, Math.min(30, Number(minutes) || 3)) * 60;
+      focusSeconds = focusDuration;
+      updateFocusStatus();
+      focusInterval = setInterval(()=>{
+        focusSeconds = Math.max(0, focusSeconds - 1);
+        focusElapsedSeconds += 1;
+        creditFocusMinutes();
+        updateFocusStatus();
+        if (focusSeconds <= 0) {
+          clearInterval(focusInterval); focusInterval = null;
+          document.getElementById('focusStatus').textContent = 'Tugadi';
+          toast('Tanlagan vaqtingiz tugadi. Kichik qadam tashladingiz — shu yetarli.');
+        }
+      },1000);
+    }
+    function updateFocusStatus() {
+      const m = Math.floor(focusSeconds/60), s = focusSeconds%60;
+      document.getElementById('focusStatus').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    // Barrier tracker and tailored strategy
+    function getBarrierData() {
+      const value = safeRead(KEYS.barriers, {counts:{}, logs:[], tried:[]});
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return {counts:{},logs:[],tried:[]};
+      return {counts:value.counts && typeof value.counts === 'object' ? value.counts : {}, logs:Array.isArray(value.logs)?value.logs:[], tried:Array.isArray(value.tried)?value.tried:[]};
+    }
+    function renderBarriers() {
+      const data = getBarrierData();
+      const tableBody = document.getElementById('barrierTableBody');
+      if (tableBody) tableBody.innerHTML = barriers.map(item=>`<tr><td>${esc(item.title)}</td><td>${esc(item.subtitle)}</td><td>${esc(item.step)}</td><td><span class="table-count">${Math.max(0, Number(data.counts[item.id]) || 0)}</span></td></tr>`).join('');
+      document.getElementById('barrierGrid').innerHTML = barriers.map(item=>`<button class="barrier-card ${activeBarrier===item.id?'active':''}" type="button" data-barrier="${item.id}"><span class="barrier-count">${Number(data.counts[item.id]||0)} marta</span><span class="barrier-icon">${item.icon}</span><b>${esc(item.title)}</b><small>${esc(item.subtitle)}</small></button>`).join('');
+      const chosen = barriers.find(item=>item.id===activeBarrier);
+      const panel = document.getElementById('strategyPanel');
+      if (!chosen) {
+        panel.innerHTML = `<span class="strategy-label">Kichik amaliy yechim</span><h3>Avval to‘siqni tanlang</h3><p>Bu yerda ayblash yo‘q. Faqat keyingi safar boshlashni osonlashtiradigan kichik tajriba bor.</p><div class="strategy-step"><span>↗</span><div><b>3 daqiqalik qoida</b><small>Faqat kitobni oching va uch daqiqa o‘qing. Davom ettirish majburiy emas.</small></div></div>`;
+        return;
+      }
+      const tried = data.tried.includes(chosen.id);
+      panel.innerHTML = `<span class="strategy-label">Siz qayd etgan to‘siq</span><h3>${esc(chosen.heading)}</h3><p>${esc(chosen.why)}</p><div class="strategy-step"><span>↗</span><div><b>Keyingi safar sinab ko‘ring</b><small>${esc(chosen.step)}</small></div></div><button class="btn ${tried?'btn-secondary':'btn-primary'}" type="button" id="tryStrategy">${tried?'✓ Sinab ko‘rish rejalashtirilgan':'Bugun sinab ko‘raman'}</button>`;
+    }
+    function logBarrier(id) {
+      const item = barriers.find(x=>x.id===id); if (!item) return;
+      const data = getBarrierData(); data.counts[id] = Number(data.counts[id] || 0) + 1;
+      data.logs.unshift({id, date:todayKey()}); data.logs = data.logs.slice(0,40);
+      safeWrite(KEYS.barriers,data); activeBarrier=id; renderBarriers();
+      toast('Qayd etildi. Endi shu vaziyat uchun kichik usulni ko‘ring.');
+    }
+    function markStrategyTried() {
+      if (!activeBarrier) return;
+      const data=getBarrierData(); if (!data.tried.includes(activeBarrier)) data.tried.push(activeBarrier);
+      safeWrite(KEYS.barriers,data); renderBarriers(); toast('Yaxshi. Bu kichik tajribani keyingi safar sinab ko‘ring.');
+    }
+
+    // Adding own text: split chapters on a standalone --- line.
+    function parseChapters(raw) {
+      const blocks = String(raw || '').split(/^\s*---\s*$/m).map(x=>x.trim()).filter(Boolean);
+      return blocks.map((block,index)=>{
+        const lines = block.split(/\r?\n/);
+        let title = `${index+1}-parcha`;
+        if (lines.length > 1 && (/^#{1,2}\s/.test(lines[0]) || /^\d+[-.)]\s*/.test(lines[0]) || /:$/.test(lines[0]))) {
+          title = lines.shift().replace(/^#{1,2}\s*/, '').replace(/^\d+\s*[-.)]\s*(?:bob|bo‘lim|qism)?\s*:?\s*/i, '').replace(/:$/,'').trim() || title;
+        }
+        return {title, text:lines.join('\n').trim() || block};
+      }).filter(ch=>ch.text);
+    }
+    function openAddDialog() {
+      const form=document.getElementById('addBookForm'); form.reset();
+      document.getElementById('addCategory').value='Mustaqil matn';
+      showOverlay('addOverlay');
+    }
+    function saveNewBook(event) {
+      event.preventDefault();
+      if (submitLocked) return;
+      const form=event.currentTarget;
+      if (!form.reportValidity()) return;
+      const submit=document.getElementById('saveBookButton');
+      submitLocked=true; submit.disabled=true;
+      try {
+        const data=new FormData(form);
+        const sourceRaw=String(data.get('source')||'').trim();
+        const source=safeUrl(sourceRaw);
+        if (sourceRaw && !source) { toast('Havola http:// yoki https:// bilan boshlanishi kerak.'); return; }
+        const chapters=parseChapters(data.get('text'));
+        if (!chapters.length) { toast('Kamida bitta matn bo‘limini kiriting.'); return; }
+        const rawBook={
+          id:`custom-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,
+          title:String(data.get('title')||'').trim(), author:String(data.get('author')||'').trim() || 'Mustaqil muallif',
+          category:String(data.get('category')||'').trim() || 'Mustaqil matn', minutes:Number(data.get('minutes')||7),
+          tags:String(data.get('tags')||'').split(',').map(t=>t.trim()).filter(Boolean),
+          focus:['low','curious','deep'], color:palette[books.length % palette.length],
+          summary:String(data.get('summary')||'').trim(), question:String(data.get('question')||'').trim() || 'Bu matndan qanday bitta fikrni olib qolasiz?',
+          sourceUrl:source, sourceLabel:'Siz qo‘shgan manbani ochish', sourceType:'Foydalanuvchi qo‘shgan havola', chapters
+        };
+        const book=normalizeBook(rawBook);
+        if (!book) { toast('Kitob ma’lumotlarini tekshirib qayta urinib ko‘ring.'); return; }
+        const custom=safeRead(KEYS.custom,[]); const list=Array.isArray(custom)?custom:[];
+        list.push(book);
+        if (!safeWrite(KEYS.custom,list)) return;
+        books=loadBooks(); activeCategory='Barchasi'; activeTag='';
+        document.getElementById('searchInput').value=''; renderAll(); hideOverlay('addOverlay');
+        toast('Matningiz kutubxonaga qo‘shildi. Endi 3 daqiqadan boshlashingiz mumkin.');
+      } catch (error) {
+        toast('Matnni saqlashda xatolik yuz berdi. Maydonlarni qayta tekshiring.');
+      } finally {
+        submitLocked=false; submit.disabled=false;
+      }
+    }
+
+    // Personal quote deck. Users can save a whole paragraph or highlighted text.
+    function getQuotes() { const q=safeRead(KEYS.quotes,[]); return Array.isArray(q)?q:[]; }
+    function saveQuote(rawText, bookId=activeBook?.id) {
+      const text=String(rawText||'').replace(/\s+/g,' ').trim().slice(0,600);
+      if(!text) { toast('Avval matndan bir jumlani belgilang yoki paragraf tugmasini bosing.'); return; }
+      const list=getQuotes();
+      if(list.some(q=>q.text===text && q.bookId===bookId)) { toast('Bu iqtibos allaqachon saqlangan.'); return; }
+      const book=findBook(bookId);
+      list.push({id:`q-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,bookId:bookId||'',bookTitle:book?.title||'Shaxsiy iqtibos',text,createdAt:Date.now()});
+      if(safeWrite(KEYS.quotes,list)) { renderQuoteDeck(); toast('Iqtiboslar daftaringizga qo‘shildi.'); }
+    }
+    async function copyQuote(id) {
+      const quote=getQuotes().find(q=>q.id===id); if(!quote) return;
+      try {
+        if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(quote.text);
+        else { const area=document.createElement('textarea'); area.value=quote.text; area.style.position='fixed'; area.style.opacity='0'; document.body.appendChild(area); area.select(); document.execCommand('copy'); area.remove(); }
+        toast('Iqtibos nusxalandi.');
+      } catch (_) { toast('Nusxalash imkoni bo‘lmadi. Matnni belgilab nusxalashingiz mumkin.'); }
+    }
+    function deleteQuote(id) { const next=getQuotes().filter(q=>q.id!==id); safeWrite(KEYS.quotes,next); renderQuoteDeck(); toast('Iqtibos o‘chirildi.'); }
+    function saveSelectedQuote() {
+      const selection=window.getSelection?.(); const selected=String(selection||'').trim();
+      const page=document.getElementById('readingPage');
+      if(!page || !selection || !selection.rangeCount || !page.contains(selection.getRangeAt(0).commonAncestorContainer)) { toast('Avval o‘quvchi ichidagi jumlani sichqoncha bilan belgilang.'); return; }
+      saveQuote(selected,activeBook?.id); selection.removeAllRanges();
+    }
+    function saveThoughtPoll(button) {
+      const wrapper=button.closest('[data-poll-key]'); if(!wrapper) return;
+      const key=wrapper.dataset.pollKey, value=Number(button.dataset.thoughtPoll); if(![0,1].includes(value)) return;
+      const polls=safeRead(KEYS.polls,{}); polls[key]=value; safeWrite(KEYS.polls,polls);
+      const options=wrapper.querySelectorAll('[data-thought-poll]'); options.forEach((el,i)=>{const selected=i===value;el.classList.toggle('selected',selected);el.setAttribute('aria-pressed',String(selected));});
+      const feedback=wrapper.querySelector('.thought-poll-feedback'); if(feedback) feedback.textContent=value===0?'Siz asosiy fikrga e’tibor qaratdingiz. Bu matnni chuqurroq tushunishga yordam beradi.':'Siz tafsilotga e’tibor berdingiz. Kichik belgilar ham mazmunni ochishi mumkin.';
+    }
+
+    // Short comprehension mini-game, generated from the books in the library.
+    function shuffleList(list) { const a=list.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+    function sentenceList(text) { return (String(text||'').match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).map(x=>x.trim()).filter(x=>x.length>18); }
+    function gameParagraphs(book) { return book.chapters.flatMap((chapter,ci)=>String(chapter.text||'').split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean).map(text=>({text,chapter:ci,title:chapter.title}))); }
+    function buildGameRound(mode) {
+      const usable=books.filter(b=>b.chapters?.length);
+      if(!usable.length) return null;
+      const book=usable[Math.floor(Math.random()*usable.length)];
+      const paras=gameParagraphs(book); const passage=paras[Math.floor(Math.random()*Math.max(1,paras.length))]||{text:book.summary,chapter:0,title:'Parcha'};
+      const sentences=sentenceList(passage.text);
+      const snippet=passage.text.length>620?passage.text.slice(0,600).replace(/\s+\S*$/,'')+'…':passage.text;
+      let correct='', optionTexts=[];
+      if(mode==='idea') {
+        correct=String(book.summary||passage.text.slice(0,130));
+        const distractors=shuffleList(usable.filter(b=>b.id!==book.id).map(b=>String(b.summary||b.title)).filter(x=>x && x!==correct));
+        optionTexts=[correct,...distractors.slice(0,2)];
+      } else {
+        const inSnippet=sentenceList(snippet); correct=inSnippet[Math.min(inSnippet.length-1,Math.floor(Math.random()*Math.max(1,inSnippet.length)))]||snippet;
+        const pool=usable.flatMap(other=>gameParagraphs(other).flatMap(p=>sentenceList(p.text))).filter(x=>x!==correct && x.length>18);
+        const distractors=shuffleList([...new Set(pool)]).slice(0,2);
+        if(distractors.length<2) distractors.push('Matnda bu fikr haqida hech narsa aytilmagan.');
+        optionTexts=[correct,...distractors];
+      }
+      optionTexts=shuffleList(optionTexts.slice(0,3));
+      return {mode,bookId:book.id,bookTitle:book.title,chapterTitle:passage.title,snippet,options:optionTexts,correctIndex:optionTexts.indexOf(correct),answered:false};
+    }
+    function renderGameStats() {
+      const stats=safeRead(KEYS.game,{})||{};
+      const points=document.getElementById('gamePointsTotal'), streak=document.getElementById('gameBestStreak'), rounds=document.getElementById('gameRoundsTotal');
+      if(points) points.textContent=String(Number(stats.focusPoints)||0);
+      if(streak) streak.textContent=String(Number(stats.bestStreak)||0);
+      if(rounds) rounds.textContent=String(Number(stats.rounds)||0);
+      const daily=safeRead(KEYS.stats,{}), minutes=Math.max(0,Number(daily[todayKey()]||0)), goal=profileGoal(), pct=Math.min(100,Math.round(minutes/goal*100));
+      const goalText=document.getElementById('gameDailyGoalText'), goalBar=document.getElementById('gameDailyGoalBar');
+      if(goalText) goalText.textContent=`${Math.floor(minutes)} / ${goal} daq.`; if(goalBar) goalBar.style.width=`${pct}%`;
+    }
+    function gameClockLabel() { return `${Math.max(0,gameRemaining)} soniya`; }
+    function updateGameClock() { const clock=document.getElementById('gameClock'); if(clock) clock.textContent=gameClockLabel(); }
+    function renderGamePrompt() {
+      const area=document.getElementById('miniGameArea'); if(!area||!gameRound) return;
+      const book=findBook(gameRound.bookId); const modeTitle=gameRound.mode==='idea'?'Keyingi fikrni top':'Diqqat sinovi';
+      const header=`<div class="game-round-top"><div><span class="game-eyebrow">${modeTitle} · ${esc(gameRound.bookTitle)}</span><h3>${gameRound.mode==='idea'?'Parchaning asosiy fikrini tanlang':'Parchani eslab, to‘g‘ri jumlani toping'}</h3></div><div class="game-clock" id="gameClock">${gameClockLabel()}</div></div>`;
+      if(gamePhase==='preview') {
+        area.innerHTML=`${header}<div class="game-snippet"><span>Bir marta diqqat bilan o‘qing</span><p>${esc(gameRound.snippet)}</p></div><div class="game-preview-note">Savol ${gameRemaining} soniyadan keyin ochiladi. Tayyor bo‘lsangiz, kutmasdan davom eting.</div><button class="btn btn-primary" type="button" id="revealGameQuestion">Savolni ko‘rsatish →</button>`;
+      } else {
+        const prompt=gameRound.mode==='idea'?'Ushbu parcha qaysi asosiy fikr bilan uyg‘un?':'Parchada quyidagi jumlalardan qaysi biri bor edi?';
+        const passageView=gameRound.mode==='detail'?`<div class="game-recall-strip">Parcha yashirildi. Endi eslab, to‘g‘ri jumlani tanlang · ${esc(gameRound.chapterTitle)}</div>`:`<div class="game-snippet"><span>KITOBDAN PARCHA</span><p>${esc(gameRound.snippet)}</p></div>`;
+        area.innerHTML=`${header}${passageView}<h4 class="game-question">${prompt}</h4><div class="game-answer-list">${gameRound.options.map((option,i)=>`<button class="game-answer" type="button" data-game-answer="${i}"><span>${String.fromCharCode(65+i)}</span><b>${esc(option)}</b></button>`).join('')}</div>`;
+      }
+    }
+    function renderGameResult(correct, timedOut=false) {
+      const area=document.getElementById('miniGameArea'); if(!area||!gameRound) return;
+      const book=findBook(gameRound.bookId), stats=safeRead(KEYS.game,{})||{};
+      const msg=timedOut?'Vaqt tugadi. Bu faqat kichik mashq — keyingi raundda yana urinib ko‘ring.':correct?'To‘g‘ri! Siz parchadagi fikrni yaxshi ilg‘adingiz.':'Bu safar boshqa javob mos edi. Xato — o‘rganishning bir qismi.';
+      const reason=gameRound.mode==='idea'?`“${book?.title||'Ushbu kitob'}” tavsifi va parchaning mazmuni bir-birini to‘ldiradi. Tanlangan xulosa shu mavzuni aniqroq ifodalaydi.`:`To‘g‘ri jumla parchada aynan shu mazmunda keltirilgan. Bunday kichik detallar matnni diqqat bilan o‘qiganingizni tekshiradi.`;
+      area.innerHTML=`<div class="game-result ${correct?'is-correct':''}"><span class="game-result-mark">${timedOut?'◷':correct?'✓':'↗'}</span><span class="game-eyebrow">${correct?'Ajoyib diqqat':timedOut?'Raund yakunlandi':'Mashq davom etadi'}</span><h3>${msg}</h3><p>${reason}</p><div class="game-reward"><b>+${correct?gameRound.awardedPoints:timedOut?0:2} Focus Points</b><span>Joriy streak: ${Number(stats.streak)||0} · Streak XP: ${Number(stats.streakXP)||0}</span></div><div class="game-result-actions"><button class="btn btn-primary" type="button" id="playAgain">Yana bir raund →</button><button class="btn btn-secondary" type="button" data-play-full-book="${esc(gameRound.bookId)}">Shu kitobni to‘liq o‘qish</button></div></div>`;
+    }
+    function stopGameClock() { if(gameInterval) clearInterval(gameInterval); gameInterval=null; }
+    function revealGameQuestion() { if(!gameRound||gamePhase!=='preview') return; gamePhase='question'; renderGamePrompt(); }
+    function finishGame(answerIndex, timedOut=false) {
+      if(!gameRound||gameRound.answered) return;
+      gameRound.answered=true; stopGameClock();
+      const correct=!timedOut && answerIndex===gameRound.correctIndex;
+      const stats=safeRead(KEYS.game,{})||{}; stats.rounds=(Number(stats.rounds)||0)+1;
+      if(correct) { stats.streak=(Number(stats.streak)||0)+1; stats.bestStreak=Math.max(Number(stats.bestStreak)||0,stats.streak); const streakBonus=Math.min(10,(stats.streak-1)*2); gameRound.awardedPoints=10+streakBonus; stats.focusPoints=(Number(stats.focusPoints)||0)+gameRound.awardedPoints; stats.streakXP=(Number(stats.streakXP)||0)+streakBonus; stats.correct=(Number(stats.correct)||0)+1; }
+      else { stats.streak=0; const bonus=timedOut?0:2; gameRound.awardedPoints=bonus; stats.focusPoints=(Number(stats.focusPoints)||0)+bonus; }
+      stats.lastPlayed=todayKey(); safeWrite(KEYS.game,stats); gamePhase='result'; renderGameStats(); renderGameResult(correct,timedOut);
+    }
+    function startMiniGame(mode=selectedGameMode) {
+      stopGameClock(); selectedGameMode=mode==='detail'?'detail':'idea'; gameDurationSeconds=[30,45,60].includes(Number(document.getElementById('gameDuration')?.value))?Number(document.getElementById('gameDuration').value):45;
+      gameRound=buildGameRound(selectedGameMode); if(!gameRound) { toast('O‘yin uchun avval kutubxonaga matn qo‘shing.'); return; }
+      gameRemaining=gameDurationSeconds; gamePhase=selectedGameMode==='detail'?'preview':'question';
+      renderGamePrompt();
+      gameInterval=setInterval(()=>{
+        if(!gameRound||gameRound.answered) { stopGameClock(); return; }
+        gameRemaining=Math.max(0,gameRemaining-1);
+        if(gamePhase==='preview' && gameRemaining<=gameDurationSeconds-7) revealGameQuestion();
+        updateGameClock();
+        if(gameRemaining<=0) finishGame(-1,true);
+      },1000);
+    }
+
+    // Theme preferences
+    function applyTheme(theme) {
+      const dark=theme==='dark'; document.body.classList.toggle('dark',dark);
+      document.getElementById('themeToggle').textContent=dark?'☼':'◐';
+      document.getElementById('themeToggle').setAttribute('aria-label',dark?'Yorug‘ mavzuni yoqish':'Qorong‘i mavzuni yoqish');
+      safeWrite(KEYS.theme,dark?'dark':'light');
+    }
+
+    // Hash-based multi-view navigation: only one workspace is visible at a time.
+    const VALID_VIEWS = ['match','barriers','library','game','saved','about'];
+    function currentViewFromHash() {
+      const raw = String(window.location.hash || '').slice(1);
+      const alias = raw === 'home' ? 'match' : (raw === 'about-zarra' ? 'about' : raw);
+      return VALID_VIEWS.includes(alias) ? alias : 'match';
+    }
+    function activateView(view, updateHistory=true) {
+      const active = VALID_VIEWS.includes(view) ? view : 'match';
+      document.querySelectorAll('.view-panel').forEach(panel=>panel.classList.toggle('active', panel.id === active));
+      document.querySelectorAll('[data-view-link]').forEach(link=>{
+        const selected = link.dataset.viewLink === active;
+        link.classList.toggle('active', selected);
+        if (selected) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
+      });
+      if (updateHistory && window.location.hash !== `#${active}`) history.pushState({view:active},'',`#${active}`);
+      window.scrollTo({top:0, behavior:'auto'});
+    }
+    document.querySelectorAll('[data-view-link]').forEach(link=>link.addEventListener('click', event=>{
+      event.preventDefault(); activateView(link.dataset.viewLink, true);
+    }));
+    window.addEventListener('popstate', ()=>activateView(currentViewFromHash(), false));
+    window.addEventListener('hashchange', ()=>activateView(currentViewFromHash(), false));
+
+    // Event delegation keeps newly rendered controls functional.
+    document.addEventListener('click', event=>{
+      const target=event.target.closest('button, [data-close]');
+      if (!target) return;
+      if (target.dataset.close) { hideOverlay(target.dataset.close); return; }
+      if (target.dataset.time) { chosenTime=target.dataset.time; updateChoiceStates(); return; }
+      if (target.dataset.focus) { chosenFocus=target.dataset.focus; updateChoiceStates(); return; }
+      if (target.id==='findMatch') { renderMatches(); return; }
+      if (target.dataset.save) { toggleSaved(target.dataset.save); renderProfileShelf(activeProfileShelf); return; }
+      if (target.id==='dailyChallengeStart') { const pick=books.find(b=>b.minutes<=7)||books[0]; if(pick) openReader(pick.id); return; }
+      if (target.dataset.profileShelf) { renderProfileShelf(target.dataset.profileShelf); return; }
+      if (target.dataset.quoteParagraph) { saveQuote(target.dataset.quoteParagraph,activeBook?.id); return; }
+      if (target.id==='saveSelectedQuote') { saveSelectedQuote(); return; }
+      if (target.dataset.copyQuote) { copyQuote(target.dataset.copyQuote); return; }
+      if (target.dataset.deleteQuote) { deleteQuote(target.dataset.deleteQuote); return; }
+      if (target.dataset.thoughtPoll!==undefined) { saveThoughtPoll(target); return; }
+      if (target.dataset.gameMode) { selectedGameMode=target.dataset.gameMode; document.querySelectorAll('[data-game-mode]').forEach(btn=>{const active=btn.dataset.gameMode===selectedGameMode;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));}); return; }
+      if (target.id==='startMiniGame' || target.id==='playAgain') { startMiniGame(selectedGameMode); return; }
+      if (target.id==='revealGameQuestion') { revealGameQuestion(); return; }
+      if (target.dataset.gameAnswer!==undefined) { finishGame(Number(target.dataset.gameAnswer),false); return; }
+      if (target.dataset.playFullBook) { stopGameClock(); openReader(target.dataset.playFullBook); return; }
+      if (target.id==='openProfile') { openProfile(); return; }
+      if (target.dataset.start) { const id=target.dataset.start; hideOverlay('detailOverlay'); openReader(id); return; }
+      if (target.dataset.detail) { openDetail(target.dataset.detail); return; }
+      if (target.dataset.category) { activeCategory=target.dataset.category; activeTag=''; renderFilters(); renderLibrary(); return; }
+      if (target.dataset.tag) { activeTag=activeTag===target.dataset.tag?'':target.dataset.tag; renderFilters(); renderLibrary(); return; }
+      if (target.dataset.libraryView) { setLibraryView(target.dataset.libraryView); return; }
+      if (target.dataset.barrier) { logBarrier(target.dataset.barrier); return; }
+      if (target.id==='tryStrategy') { markStrategyTried(); return; }
+      if (target.id==='openAdd' || target.id==='libraryAdd') { openAddDialog(); return; }
+      if (target.id==='themeToggle') { applyTheme(document.body.classList.contains('dark')?'light':'dark'); return; }
+      if (target.id==='readerBack' || target.id==='readerCloseBottom') { closeReader(); return; }
+      if (target.id==='fontDown') { changeFont(-1); return; }
+      if (target.id==='fontUp') { changeFont(1); return; }
+      if (target.dataset.readerTheme) { readerTheme=target.dataset.readerTheme; setReaderPrefs(); return; }
+      if (target.dataset.focusTimer) { startFocusTimer(Number(target.dataset.focusTimer)); return; }
+      if (target.id==='focusStop') { closeFocusTimer(true); return; }
+      if (target.id==='prevChapter') { changeChapter(-1); return; }
+      if (target.id==='nextChapter') { changeChapter(1); return; }
+    });
+    document.getElementById('addBookForm').addEventListener('submit', saveNewBook);
+    document.getElementById('profileForm').addEventListener('submit', event=>{ event.preventDefault(); const data=new FormData(event.currentTarget); safeWrite(KEYS.profile,{name:String(data.get('name')||'').trim().slice(0,50),role:String(data.get('role')||'').trim().slice(0,40),goal:Number(data.get('goal')||15)}); hideOverlay('profileOverlay'); refreshDailyChallenge(); toast('Profilingiz saqlandi.'); });
+    document.getElementById('searchInput').addEventListener('input', renderLibrary);
+    document.getElementById('durationFilter').addEventListener('change', renderLibrary);
+    document.getElementById('readerScroll').addEventListener('scroll', ()=>updateReaderProgress(true), {passive:true});
+    document.addEventListener('submit', event=>{
+      if (event.target && event.target.id==='reflectionForm') { event.preventDefault(); saveReflection(event.target); }
+    });
+    document.querySelectorAll('.overlay').forEach(overlay=>overlay.addEventListener('click', event=>{
+      if (event.target===overlay && overlay.id!=='readerOverlay') hideOverlay(overlay.id);
+    }));
+    document.addEventListener('keydown', event=>{
+      if (event.key==='Escape') {
+        const open=document.querySelector('.overlay.open');
+        if (open && open.id==='readerOverlay') closeReader();
+        else if (open) hideOverlay(open.id);
+      }
+    });
+
+    // Initialize safely from local preferences.
+    const savedTheme=safeRead(KEYS.theme,'light'); applyTheme(savedTheme==='dark'?'dark':'light');
+    const savedReader=safeRead(KEYS.reader,{});
+    readerTheme=['light','sepia','dark'].includes(savedReader.theme)?savedReader.theme:'light';
+    readerFont=Math.min(25,Math.max(16,Number(savedReader.font)||22));
+    updateChoiceStates(); renderAll(); renderBarriers(); renderMatches(); renderGameStats(); refreshDailyChallenge();
+    const initialView = currentViewFromHash();
+    if (window.location.hash !== `#${initialView}`) history.replaceState({view:initialView},'', `#${initialView}`);
+    activateView(initialView, false);
+  </script>
+</body>
+</html>
