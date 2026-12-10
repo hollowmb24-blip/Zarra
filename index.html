@@ -246,6 +246,21 @@
     .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
     .footer-brand { color: var(--ink); font-weight: 800; font-size: 14px; }
 
+    .profile-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:18px 0; }
+    .profile-stat { padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); }
+    .profile-stat b { display:block; font-family:'Literata',Georgia,serif; font-size:23px; color:var(--ink); }
+    .profile-stat span { color:var(--muted); font-size:10px; }
+    .saved-actions,.card-actions,.match-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .save-btn { min-height:44px; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-size:12px; font-weight:700; }
+    .save-btn[aria-pressed="true"] { border-color:var(--accent); color:var(--accent-strong); background:var(--accent-soft); }
+    .status-label { display:inline-flex; padding:4px 7px; border-radius:999px; background:var(--surface-2); color:var(--muted); font-size:9px; font-weight:700; }
+    .nav-actions .btn,.btn { font-size:13px; font-weight:700; }
+    .btn { padding:14px 22px; }
+    .icon-btn,.reader-tool { min-width:44px; min-height:44px; }
+    .reader-tool { min-width:42px; min-height:42px; }
+    .recommendation-chip { cursor:pointer; }
+    @media(max-width:700px) { .profile-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .nav-actions { gap:7px; } .nav-actions .btn { padding:10px 12px; } }
+
     /* Dialogs */
     .overlay { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(20,24,21,.58); backdrop-filter: blur(7px); }
     .overlay.open { display: flex; animation: fade-in .18s ease both; }
@@ -428,10 +443,12 @@
         <a href="#match" data-view-link="match">Boshlash</a>
         <a href="#barriers" data-view-link="barriers">To‘siqlar</a>
         <a href="#library" data-view-link="library">Kutubxona</a>
+        <a href="#saved" data-view-link="saved">Saqlanganlar</a>
         <a href="#about" data-view-link="about">Tamoyillar</a>
       </nav>
       <div class="nav-actions">
         <div class="today-pill" id="todayPill">Bugun: <b>0 daqiqa</b></div>
+        <button class="btn btn-secondary" type="button" id="openProfile">Profil</button>
         <button class="icon-btn" type="button" id="themeToggle" aria-label="Qorong‘i mavzuni yoqish" title="Mavzuni almashtirish">◐</button>
         <button class="btn btn-primary" type="button" id="openAdd">＋ Kitob qo‘shish</button>
       </div>
@@ -467,7 +484,7 @@
           </div>
           <button type="button" class="btn btn-primary matcher-submit" id="findMatch">Menga mos o‘qishni topish <span>→</span></button>
           <div class="match-area" id="matchArea" aria-live="polite">
-            <div class="match-placeholder">Vaqt va diqqat holatingizni tanlang. Zarra sizga bitta asosiy tavsiya va ikkita tezkor muqobilni ko‘rsatadi.</div>
+            <div class="match-placeholder">Vaqt va diqqat holatingizni tanlang. Zarra sizga bitta asosiy tavsiya va yana oltitagacha mos o‘qishni ko‘rsatadi.</div>
           </div>
         </div>
       </div>
@@ -528,6 +545,13 @@
       </div>
     </section>
 
+    <section class="section view-panel" id="saved">
+      <div class="container">
+        <div class="section-heading"><div><div class="section-kicker">Shaxsiy javon</div><h2>Saqlangan kitoblar</h2><p>Keyinroq qaytmoqchi bo‘lgan o‘qishlaringiz shu yerda turadi.</p></div></div>
+        <div class="book-grid" id="savedBookGrid"></div>
+      </div>
+    </section>
+
     <section class="section view-panel" id="about">
       <div class="container">
         <div class="section-heading"><div><div class="section-kicker">Yengilroq boshlash tamoyillari</div><h2>Odatni iroda bilan emas, muhit bilan qo‘llang.</h2></div></div>
@@ -545,6 +569,18 @@
   <!-- Kitob tafsilotlari -->
   <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="dialog"><button class="dialog-close" type="button" data-close="detailOverlay" aria-label="Yopish">×</button><div id="detailContent"></div></div>
+  </div>
+
+  <!-- Shaxsiy profil -->
+  <div class="overlay" id="profileOverlay" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="dialog"><button class="dialog-close" type="button" data-close="profileOverlay" aria-label="Yopish">×</button>
+      <h2 id="profileTitle">Sizning profilingiz</h2><p class="dialog-intro">Maqsadingizni belgilang. Ma’lumotlar faqat shu brauzerda saqlanadi.</p>
+      <form id="profileForm"><div class="form-grid">
+        <div class="form-field"><label for="profileName">Kitobxon ismi</label><input id="profileName" name="name" maxlength="50" placeholder="Ismingiz" /></div>
+        <div class="form-field"><label for="profileRole">O‘zingizni qanday ataysiz? (ixtiyoriy)</label><input id="profileRole" name="role" maxlength="40" placeholder="Masalan, o‘quvchi, talaba, kitobsevar" /></div>
+        <div class="form-field"><label for="profileGoal">Kunlik maqsad</label><select id="profileGoal" name="goal"><option value="3">3 daqiqa</option><option value="7">7 daqiqa</option><option value="15" selected>15 daqiqa</option><option value="20">20 daqiqa</option><option value="30">30 daqiqa</option></select></div>
+      </div><div class="profile-stats" id="profileStats"></div><div class="form-actions"><button class="btn btn-primary" type="submit">Profilni saqlash</button></div></form>
+    </div>
   </div>
 
   <!-- Kitob / parcha qo‘shish -->
@@ -604,7 +640,7 @@
     'use strict';
     const KEYS = {
       custom: 'zarra_custom_books_v1', progress: 'zarra_read_progress_v1', notes: 'zarra_reflections_v1',
-      barriers: 'zarra_barriers_v1', stats: 'zarra_daily_stats_v1', theme: 'zarra_ui_theme_v1', reader: 'zarra_reader_prefs_v1'
+      barriers: 'zarra_barriers_v1', stats: 'zarra_daily_stats_v1', theme: 'zarra_ui_theme_v1', reader: 'zarra_reader_prefs_v1', saved: 'zarra_saved_books_v1', profile: 'zarra_profile_v1'
     };
     const palette = ['#566e61','#8c624d','#5c6781','#8a704c','#607c83','#7b5d68','#57725a','#80654d'];
     const seedBooks = [
@@ -912,20 +948,45 @@
         if (chosenTime === '3' && book.minutes > 7) score -= 2;
         return {book, score};
       }).sort((a,b)=>b.score-a.score || a.book.minutes-b.book.minutes);
-      return ranked.slice(0,3).map(x=>x.book);
+      return ranked.slice(0,7).map(x=>x.book);
     }
     function renderMatches() {
       const matches = findMatches();
       const main = matches[0];
       const timeText = `${chosenTime} daqiqalik reja`;
-      const alt = matches.slice(1);
-      const chipSet = (duplicate=false) => matches.map((book,index)=>`<button class="recommendation-chip ${index===0?'is-primary':''}" type="button" style="--book-color:${/^#[0-9a-f]{6}$/i.test(book.color || '') ? book.color : palette[0]}" data-detail="${esc(book.id)}" ${duplicate?'tabindex="-1" aria-hidden="true"':''} aria-label="${index===0?'Asosiy tanlov':'Muqobil kitob'}: ${esc(book.title)}. Tafsilotlarni ochish."><span class="chip-rank">${index===0?'01 · Asosiy tanlov':'Muqobil'}</span><b class="chip-title">${esc(book.title)}</b><small class="chip-meta">${esc(book.author)} · ${book.minutes} daq.</small></button>`).join('');
+      const chipSet = (duplicate=false) => matches.map((book,index)=>`<div class="recommendation-item"><button class="recommendation-chip ${index===0?'is-primary':''}" type="button" style="--book-color:${/^#[0-9a-f]{6}$/i.test(book.color || '') ? book.color : palette[0]}" data-detail="${esc(book.id)}" ${duplicate?'tabindex="-1" aria-hidden="true"':''} aria-label="${index===0?'Asosiy tanlov':'Mos keladi'}: ${esc(book.title)}"><span class="chip-rank">${index===0?'01 · ASOSIY TANLOV':index<4?'MOS KELADI':'MUQOBIL'}</span><b class="chip-title">${esc(book.title)}</b><small class="chip-meta">${esc(book.author)} · ${book.minutes} daq.</small></button><button class="save-btn strip-save" type="button" data-save="${esc(book.id)}" ${duplicate?'tabindex="-1" aria-hidden="true"':''}>${isSaved(book.id)?'✓ Saqlangan':'＋ Saqlash'}</button></div>`).join('');
       document.getElementById('matchArea').innerHTML = `
         <div class="match-heading"><strong>Siz uchun eng mos boshlanish</strong><span>${timeText} · ${chosenFocus === 'low' ? 'past quvvat' : chosenFocus === 'curious' ? 'qiziquvchan' : 'chuqur diqqat'}</span></div>
-        <div class="match-primary">${bookMark(main,false,main.category)}<div class="match-copy"><span class="match-kicker">01 · Birinchi tavsiya</span><h3>${esc(main.title)}</h3><div class="match-author">${esc(main.author)} · ${main.minutes} daqiqalik namuna</div><p class="match-reason">${esc(focusReason[chosenFocus])} ${main.minutes > Number(chosenTime) ? 'To‘liq parcha biroz uzunroq — xohlasangiz, uni kichik bo‘lakda boshlang.' : 'Tanlagan vaqtingizga sig‘adi.'}</p><div class="match-actions"><button class="btn btn-primary" type="button" data-start="${esc(main.id)}">Hozir boshlash →</button><button class="btn btn-secondary" type="button" data-detail="${esc(main.id)}">Batafsil</button></div></div></div>
-        <div class="recommendation-strip" aria-label="Sizga mos boshqa o‘qishlar">
-          <div class="recommendation-track"><div class="recommendation-set" aria-hidden="true">${chipSet(true)}</div><div class="recommendation-set">${chipSet(false)}</div></div>
-        </div>`;
+        <div class="match-primary">${bookMark(main,false,main.category)}<div class="match-copy"><span class="match-kicker">01 · ASOSIY TANLOV</span><h3>${esc(main.title)}</h3><div class="match-author">${esc(main.author)} · ${main.minutes} daqiqalik namuna</div><p class="match-reason">${esc(focusReason[chosenFocus])} ${main.minutes > Number(chosenTime) ? 'To‘liq parcha biroz uzunroq — xohlasangiz, uni kichik bo‘lakda boshlang.' : 'Tanlagan vaqtingizga sig‘adi.'}</p><div class="match-actions"><button class="btn btn-primary" type="button" data-start="${esc(main.id)}">Hozir boshlash →</button><button class="btn btn-secondary" type="button" data-detail="${esc(main.id)}">Batafsil</button><button class="save-btn" type="button" data-save="${esc(main.id)}" aria-pressed="${isSaved(main.id)}">${isSaved(main.id)?'✓ Saqlangan':'＋ Saqlash'}</button></div></div></div>
+        <div class="recommendation-strip" aria-label="Sizga mos boshqa o‘qishlar"><div class="recommendation-track"><div class="recommendation-set" aria-hidden="true">${chipSet(true)}</div><div class="recommendation-set">${chipSet(false)}</div></div></div>`;
+    }
+
+    function getSavedIds() { const v=safeRead(KEYS.saved,[]); return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]; }
+    function isSaved(id) { return getSavedIds().includes(String(id)); }
+    function toggleSaved(id) {
+      if (!findBook(id)) return;
+      const ids=getSavedIds(); const exists=ids.includes(id);
+      const next=exists?ids.filter(x=>x!==id):[id,...ids];
+      if (safeWrite(KEYS.saved,next)) { renderSaved(); renderLibrary(); renderMatches(); toast(exists?'Saqlanganlardan olib tashlandi.':'Kitob saqlanganlarga qo‘shildi.'); }
+    }
+    function readingStatus(book) { const p=progressFor(book.id); const percent=Math.max(0,Math.min(100,Number(p.percent)||0)); return percent>=100?'Tugallangan':percent>0||Number(p.chapter)>0||Number(p.scrollTop)>0?'O‘qilmoqda':'Boshlanmagan'; }
+    function renderSaved() {
+      const grid=document.getElementById('savedBookGrid'); if(!grid) return;
+      const list=getSavedIds().map(findBook).filter(Boolean);
+      grid.innerHTML=list.length?list.map(book=>`<article class="library-card"><div class="library-card-top">${bookMark(book,true,book.category)}<div class="library-main"><div class="library-category">${esc(book.category)}</div><h3>${esc(book.title)}</h3><p class="library-author">${esc(book.author)}</p><span class="status-label">${readingStatus(book)}</span></div></div><p class="library-summary">${esc(book.summary)}</p><div class="card-actions"><button class="btn btn-primary" type="button" data-start="${esc(book.id)}">O‘qish</button><button class="save-btn" type="button" data-save="${esc(book.id)}" aria-pressed="true">✓ Saqlangan</button><button class="text-button" type="button" data-detail="${esc(book.id)}">Batafsil</button></div></article>`).join(''):'<div class="empty-state">Hozircha saqlangan kitob yo‘q. Kutubxonadan yoqqan o‘qishingizni saqlang.</div>';
+    }
+    function openProfile() {
+      const profile=safeRead(KEYS.profile,{name:'',goal:15})||{};
+      document.getElementById('profileName').value=String(profile.name||'');
+      document.getElementById('profileGoal').value=String([3,7,15,20,30].includes(Number(profile.goal))?Number(profile.goal):15);
+      document.getElementById('profileRole').value=String(profile.role||'');
+      const stats=safeRead(KEYS.stats,{}); const minutes=Math.max(0,Number(stats[todayKey()]||0));
+      const saved=getSavedIds().length, progress=getProgressMap();
+      const started=Object.values(progress).filter(v=>v&&((Number(v.percent)||0)>0||(Number(v.chapter)||0)>0||(Number(v.scrollTop)||0)>0)).length;
+      const completed=Object.values(progress).filter(v=>v&&Number(v.percent)>=100).length;
+      const notes=Object.values(getNotes()).filter(v=>typeof v==='string'&&v.trim()).length;
+      document.getElementById('profileStats').innerHTML=`<div class="profile-stat"><b>${Math.floor(minutes)} daq.</b><span>Bugungi mutolaa</span></div><div class="profile-stat"><b>${saved}</b><span>Saqlangan kitoblar</span></div><div class="profile-stat"><b>${started} / ${completed}</b><span>Boshlangan / tugallangan</span></div><div class="profile-stat"><b>${notes}</b><span>Mulohaza qaydlari</span></div>`;
+      showOverlay('profileOverlay');
     }
 
     // Categories, tags and compact library
@@ -937,365 +998,3 @@
       document.getElementById('tagFilters').innerHTML = uniqueTags().map(tag=>`<button type="button" class="tag-chip ${activeTag===tag?'active':''}" data-tag="${esc(tag)}">#${esc(tag)}</button>`).join('');
     }
     function renderLibrary() {
-      const query = document.getElementById('searchInput').value.trim().toLocaleLowerCase('uz');
-      const result = books.filter(book=>{
-        const cat = activeCategory === 'Barchasi' || book.category === activeCategory;
-        const tag = !activeTag || (book.tags || []).includes(activeTag);
-        const all = `${book.title} ${book.author} ${book.category} ${book.tags.join(' ')} ${book.summary}`.toLocaleLowerCase('uz');
-        return cat && tag && all.includes(query);
-      });
-      document.getElementById('resultCount').textContent = `${result.length} ta o‘qish`;
-      const grid = document.getElementById('bookGrid');
-      const tableWrap = document.getElementById('bookTableWrap');
-      const tableBody = document.getElementById('bookTableBody');
-      grid.hidden = libraryView !== 'cards';
-      tableWrap.hidden = libraryView !== 'table';
-      document.querySelectorAll('[data-library-view]').forEach(button=>{
-        const active = button.dataset.libraryView === libraryView;
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
-      grid.innerHTML = result.length ? result.map(book=>`
-        <article class="library-card">
-          <div class="library-card-top">${bookMark(book,true,book.category)}<div class="library-main"><div class="library-category">${esc(book.category)}</div><h3>${esc(book.title)}</h3><p class="library-author">${esc(book.author)}</p></div></div>
-          <p class="library-summary">${esc(book.summary)}</p>
-          <div class="tag-list">${(book.tags || []).slice(0,3).map(tag=>`<span class="mini-tag">#${esc(tag)}</span>`).join('')}</div>
-          <div class="library-card-footer"><span class="library-time">◷ ${book.minutes} daqiqa</span><button class="text-button" type="button" data-detail="${esc(book.id)}">Ko‘rish va o‘qish →</button></div>
-        </article>`).join('') : '<div class="empty-state">Bunday o‘qish topilmadi. Qidiruv so‘zini yoki filtrni o‘zgartirib ko‘ring.</div>';
-      tableBody.innerHTML = result.length ? result.map(book=>{
-        const progress = progressFor(book.id);
-        const percent = Math.min(100, Math.max(0, Math.round(Number(progress.percent) || 0)));
-        const started = percent > 0 || Number(progress.chapter) > 0 || Number(progress.scrollTop) > 0;
-        const state = percent >= 100 ? 'done' : started ? 'started' : '';
-        const label = percent >= 100 ? 'Tugallangan' : started ? 'Boshlangan' : 'Boshlanmagan';
-        return `<tr>
-          <td><span class="library-book-title">${esc(book.title)}</span><span class="library-book-sub">${book.chapters.length} bo‘lim</span></td>
-          <td>${esc(book.author)}</td><td>${esc(book.category)}</td><td>${book.minutes} daq.</td>
-          <td><span class="progress-state ${state}">${label} · ${percent}%</span></td>
-          <td><button class="table-action" type="button" data-start="${esc(book.id)}">${started ? 'Davom etish' : 'O‘qish'} →</button></td>
-        </tr>`;
-      }).join('') : '<tr><td colspan="6"><div class="empty-state">Mos o‘qish topilmadi. Filtr yoki qidiruvni o‘zgartiring.</div></td></tr>';
-    }
-    function setLibraryView(view) {
-      libraryView = view === 'table' ? 'table' : 'cards';
-      renderLibrary();
-    }
-    function renderAll() { renderFilters(); renderLibrary(); renderToday(); }
-
-    // Book detail
-    function openDetail(id) {
-      const book = findBook(id); if (!book) return;
-      const tags = (book.tags || []).map(tag=>`<span class="meta-pill">#${esc(tag)}</span>`).join('');
-      const source = safeUrl(book.sourceUrl);
-      document.getElementById('detailContent').innerHTML = `
-        <div class="detail-layout">${bookMark(book,false,book.category)}<div class="detail-content"><div class="section-kicker">${esc(book.category)} · ${book.minutes} daqiqa</div><h2 id="detailTitle">${esc(book.title)}</h2><div class="detail-author">${esc(book.author)}</div><div class="detail-meta"><span class="meta-pill">${book.chapters.length} qisqa bo‘lim</span><span class="meta-pill">${book.minutes} daqiqalik namuna</span>${tags}</div></div></div>
-        <p class="detail-summary">${esc(book.summary)}</p>
-        <div class="detail-actions"><button class="btn btn-primary" type="button" data-start="${esc(book.id)}">Qisqa parchani o‘qish →</button>${source ? `<a class="btn btn-secondary" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(book.sourceLabel || 'Tashqi manbani ochish')} ↗</a>` : ''}</div>
-        ${source ? `<small class="source-caption">Manba turi: ${esc(book.sourceType || 'Tashqi manba')}. Havola boshqa sahifada ochiladi; kirish shartlari manba saytiga bog‘liq.</small>` : '<small class="source-caption">Bu namuna uchun hozircha tekshirilgan tashqi to‘liq matn havolasi biriktirilmagan.</small>'}
-        <small class="source-caption">Ichki parcha Zarra uchun yozilgan original namuna bo‘lib, asl kitob matni emas.</small>`;
-      showOverlay('detailOverlay');
-    }
-
-    // Reader, progress and reflections
-    function getProgressMap() { const v = safeRead(KEYS.progress, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
-    function progressFor(id) { const map = getProgressMap(); return map[id] && typeof map[id] === 'object' ? map[id] : {chapter:0, scrollTop:0, percent:0}; }
-    function getNotes() { const v = safeRead(KEYS.notes, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
-    function noteKey(bookId, chapter) { return `${bookId}::${chapter}`; }
-    function renderReflection(book, chapterIndex) {
-      const notes = getNotes();
-      const existing = notes[noteKey(book.id, chapterIndex)] || '';
-      const thoughts = [
-        'Men uchun eng muhim joy — qahramonning tanlov qilishga majbur bo‘lgan lahzasi.',
-        'Bu parcha kundalik hayotimda ham shoshilmayroq qaror qilishim kerakligini eslatdi.'
-      ];
-      return `<section class="reflection"><span class="reflection-kicker">Bir fikrni olib qoling</span><h2>O‘qiganingizdan nima qoldingiz?</h2><p class="reflection-question">${esc(book.question || 'Bu parcha sizda qanday savol uyg‘otdi?')}</p><form id="reflectionForm" data-book="${esc(book.id)}" data-chapter="${chapterIndex}"><textarea id="reflectionNote" maxlength="260" rows="3" placeholder="Bir jumla kifoya — o‘z fikringizni yozing…">${esc(existing)}</textarea><div class="reflection-bottom"><span>Faqat shu qurilmada saqlanadi</span><button class="btn btn-secondary" type="submit">Fikrimni saqlash</button></div></form><div class="peer-thoughts"><b>Namuna fikrlar</b>${thoughts.map(t=>`<p>“${esc(t)}”</p>`).join('')}</div></section>`;
-    }
-    function setReaderPrefs() {
-      const shell = document.getElementById('readerShell');
-      shell.dataset.theme = readerTheme;
-      shell.style.setProperty('--reader-font', `${readerFont}px`);
-      document.querySelectorAll('[data-reader-theme]').forEach(btn=>btn.classList.toggle('active', btn.dataset.readerTheme === readerTheme));
-      safeWrite(KEYS.reader, {theme:readerTheme, font:readerFont});
-    }
-    function updateReaderProgress(save=true) {
-      if (!activeBook) return;
-      const scroll = document.getElementById('readerScroll');
-      const maxScroll = scroll.scrollHeight - scroll.clientHeight;
-      // Short text that fully fits the viewport is considered visible/read.
-      const local = maxScroll <= 2 ? 1 : Math.min(1, Math.max(0, scroll.scrollTop / maxScroll));
-      const percentage = Math.round(((activeChapter + local) / activeBook.chapters.length) * 100);
-      document.getElementById('readerProgress').style.width = `${Math.max(0,Math.min(100,percentage))}%`;
-      document.getElementById('readerProgressText').textContent = `${activeChapter+1}/${activeBook.chapters.length}-bo‘lim · ${Math.max(0,Math.min(100,percentage))}%`;
-      if (save) {
-        const map = getProgressMap();
-        map[activeBook.id] = {chapter:activeChapter, scrollTop:scroll.scrollTop || 0, percent:percentage, updatedAt:Date.now()};
-        safeWrite(KEYS.progress, map);
-      }
-    }
-    function renderReaderChapter(restoreTop=0) {
-      if (!activeBook) return;
-      const chapter = activeBook.chapters[activeChapter];
-      const paragraphs = String(chapter.text || '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
-      const chapterBlocks = paragraphs.map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
-      const isLast = activeChapter === activeBook.chapters.length - 1;
-      document.getElementById('readerTitle').textContent = `${activeBook.title} · ${chapter.title}`;
-      document.getElementById('readingPage').innerHTML = `
-        <div class="reader-overline">${esc(activeBook.category)} · ${activeChapter+1}-bo‘lim</div>
-        <h1>${esc(activeBook.title)}</h1><p class="reader-byline">${esc(activeBook.author)} · Zarra uchun qisqa namuna</p>
-        <div class="reader-demo-note">Eslatma: quyidagi matn Zarra uchun yozilgan original namuna. U ko‘rsatilgan asarning asl matni yoki muallifdan olingan parcha emas.</div>
-        <h2 class="chapter-heading">${esc(chapter.title)}</h2>${chapterBlocks}
-        <div class="reader-end"><div class="chapter-actions"><button class="btn btn-secondary" type="button" id="prevChapter" ${activeChapter===0?'disabled':''}>← Oldingi bo‘lim</button><button class="btn btn-primary" type="button" id="nextChapter">${isLast?'O‘qishni yakunlash':'Keyingi bo‘lim →'}</button></div>
-        ${renderReflection(activeBook, activeChapter)}</div>`;
-      const scroll = document.getElementById('readerScroll');
-      scroll.scrollTop = Math.max(0, Number(restoreTop) || 0);
-      setTimeout(()=>updateReaderProgress(true), 50);
-    }
-    function openReader(id) {
-      const book = findBook(id); if (!book || !book.chapters.length) return;
-      closeFocusTimer(false);
-      activeBook = book;
-      const saved = progressFor(id);
-      activeChapter = Math.min(Math.max(0, Number(saved.chapter) || 0), book.chapters.length-1);
-      const prefs = safeRead(KEYS.reader, {});
-      readerTheme = ['light','sepia','dark'].includes(prefs.theme) ? prefs.theme : 'light';
-      readerFont = Math.min(25, Math.max(16, Number(prefs.font) || 19));
-      setReaderPrefs(); renderReaderChapter(saved.scrollTop || 0);
-      showOverlay('readerOverlay');
-    }
-    function closeReader() {
-      updateReaderProgress(true); closeFocusTimer(false); hideOverlay('readerOverlay'); activeBook = null;
-      renderLibrary(); // Jadvaldagi o‘qish foizi darhol yangilansin.
-    }
-    function changeChapter(delta) {
-      if (!activeBook) return;
-      const next = activeChapter + delta;
-      if (next < 0) return;
-      if (next >= activeBook.chapters.length) {
-        updateReaderProgress(true); toast('Parcha yakunlandi. Bir fikrni yozib qoldirishni unutmang.'); return;
-      }
-      updateReaderProgress(true); activeChapter = next; renderReaderChapter(0);
-    }
-    function saveReflection(form) {
-      const bookId = form.dataset.book;
-      const chapter = Number(form.dataset.chapter);
-      const text = String(form.querySelector('textarea')?.value || '').trim();
-      const notes = getNotes(); notes[noteKey(bookId,chapter)] = text;
-      safeWrite(KEYS.notes, notes); toast(text ? 'Fikringiz shu qurilmada saqlandi.' : 'Bo‘sh qayd saqlandi. Istalgan payt yangilashingiz mumkin.');
-    }
-    function changeFont(delta) { readerFont = Math.min(25, Math.max(16, readerFont + delta)); setReaderPrefs(); }
-
-    // Optional focus timer, independent from reading progress.
-    function creditFocusMinutes() {
-      const completed = Math.floor(focusElapsedSeconds / 60);
-      const earned = completed - focusAwardedMinutes;
-      if (earned > 0) {
-        addReadMinute(earned);
-        focusAwardedMinutes = completed;
-      }
-    }
-    function closeFocusTimer(showMessage=true) {
-      creditFocusMinutes();
-      if (focusInterval) clearInterval(focusInterval);
-      focusInterval = null; focusSeconds = 0; focusDuration = 0;
-      focusElapsedSeconds = 0; focusAwardedMinutes = 0;
-      const status = document.getElementById('focusStatus');
-      if (status) status.textContent = 'Ixtiyoriy';
-      if (showMessage) toast('Taymer to‘xtatildi. O‘qishni o‘z ritmingizda davom ettiring.');
-    }
-    function startFocusTimer(minutes) {
-      closeFocusTimer(false);
-      focusDuration = Math.max(1, Math.min(30, Number(minutes) || 3)) * 60;
-      focusSeconds = focusDuration;
-      updateFocusStatus();
-      focusInterval = setInterval(()=>{
-        focusSeconds = Math.max(0, focusSeconds - 1);
-        focusElapsedSeconds += 1;
-        creditFocusMinutes();
-        updateFocusStatus();
-        if (focusSeconds <= 0) {
-          clearInterval(focusInterval); focusInterval = null;
-          document.getElementById('focusStatus').textContent = 'Tugadi';
-          toast('Tanlagan vaqtingiz tugadi. Kichik qadam tashladingiz — shu yetarli.');
-        }
-      },1000);
-    }
-    function updateFocusStatus() {
-      const m = Math.floor(focusSeconds/60), s = focusSeconds%60;
-      document.getElementById('focusStatus').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-    }
-
-    // Barrier tracker and tailored strategy
-    function getBarrierData() {
-      const value = safeRead(KEYS.barriers, {counts:{}, logs:[], tried:[]});
-      if (!value || typeof value !== 'object' || Array.isArray(value)) return {counts:{},logs:[],tried:[]};
-      return {counts:value.counts && typeof value.counts === 'object' ? value.counts : {}, logs:Array.isArray(value.logs)?value.logs:[], tried:Array.isArray(value.tried)?value.tried:[]};
-    }
-    function renderBarriers() {
-      const data = getBarrierData();
-      const tableBody = document.getElementById('barrierTableBody');
-      if (tableBody) tableBody.innerHTML = barriers.map(item=>`<tr><td>${esc(item.title)}</td><td>${esc(item.subtitle)}</td><td>${esc(item.step)}</td><td><span class="table-count">${Math.max(0, Number(data.counts[item.id]) || 0)}</span></td></tr>`).join('');
-      document.getElementById('barrierGrid').innerHTML = barriers.map(item=>`<button class="barrier-card ${activeBarrier===item.id?'active':''}" type="button" data-barrier="${item.id}"><span class="barrier-count">${Number(data.counts[item.id]||0)} marta</span><span class="barrier-icon">${item.icon}</span><b>${esc(item.title)}</b><small>${esc(item.subtitle)}</small></button>`).join('');
-      const chosen = barriers.find(item=>item.id===activeBarrier);
-      const panel = document.getElementById('strategyPanel');
-      if (!chosen) {
-        panel.innerHTML = `<span class="strategy-label">Kichik amaliy yechim</span><h3>Avval to‘siqni tanlang</h3><p>Bu yerda ayblash yo‘q. Faqat keyingi safar boshlashni osonlashtiradigan kichik tajriba bor.</p><div class="strategy-step"><span>↗</span><div><b>3 daqiqalik qoida</b><small>Faqat kitobni oching va uch daqiqa o‘qing. Davom ettirish majburiy emas.</small></div></div>`;
-        return;
-      }
-      const tried = data.tried.includes(chosen.id);
-      panel.innerHTML = `<span class="strategy-label">Siz qayd etgan to‘siq</span><h3>${esc(chosen.heading)}</h3><p>${esc(chosen.why)}</p><div class="strategy-step"><span>↗</span><div><b>Keyingi safar sinab ko‘ring</b><small>${esc(chosen.step)}</small></div></div><button class="btn ${tried?'btn-secondary':'btn-primary'}" type="button" id="tryStrategy">${tried?'✓ Sinab ko‘rish rejalashtirilgan':'Bugun sinab ko‘raman'}</button>`;
-    }
-    function logBarrier(id) {
-      const item = barriers.find(x=>x.id===id); if (!item) return;
-      const data = getBarrierData(); data.counts[id] = Number(data.counts[id] || 0) + 1;
-      data.logs.unshift({id, date:todayKey()}); data.logs = data.logs.slice(0,40);
-      safeWrite(KEYS.barriers,data); activeBarrier=id; renderBarriers();
-      toast('Qayd etildi. Endi shu vaziyat uchun kichik usulni ko‘ring.');
-    }
-    function markStrategyTried() {
-      if (!activeBarrier) return;
-      const data=getBarrierData(); if (!data.tried.includes(activeBarrier)) data.tried.push(activeBarrier);
-      safeWrite(KEYS.barriers,data); renderBarriers(); toast('Yaxshi. Bu kichik tajribani keyingi safar sinab ko‘ring.');
-    }
-
-    // Adding own text: split chapters on a standalone --- line.
-    function parseChapters(raw) {
-      const blocks = String(raw || '').split(/^\s*---\s*$/m).map(x=>x.trim()).filter(Boolean);
-      return blocks.map((block,index)=>{
-        const lines = block.split(/\r?\n/);
-        let title = `${index+1}-parcha`;
-        if (lines.length > 1 && (/^#{1,2}\s/.test(lines[0]) || /^\d+[-.)]\s*/.test(lines[0]) || /:$/.test(lines[0]))) {
-          title = lines.shift().replace(/^#{1,2}\s*/, '').replace(/^\d+\s*[-.)]\s*(?:bob|bo‘lim|qism)?\s*:?\s*/i, '').replace(/:$/,'').trim() || title;
-        }
-        return {title, text:lines.join('\n').trim() || block};
-      }).filter(ch=>ch.text);
-    }
-    function openAddDialog() {
-      const form=document.getElementById('addBookForm'); form.reset();
-      document.getElementById('addCategory').value='Mustaqil matn';
-      showOverlay('addOverlay');
-    }
-    function saveNewBook(event) {
-      event.preventDefault();
-      if (submitLocked) return;
-      const form=event.currentTarget;
-      if (!form.reportValidity()) return;
-      const submit=document.getElementById('saveBookButton');
-      submitLocked=true; submit.disabled=true;
-      try {
-        const data=new FormData(form);
-        const sourceRaw=String(data.get('source')||'').trim();
-        const source=safeUrl(sourceRaw);
-        if (sourceRaw && !source) { toast('Havola http:// yoki https:// bilan boshlanishi kerak.'); return; }
-        const chapters=parseChapters(data.get('text'));
-        if (!chapters.length) { toast('Kamida bitta matn bo‘limini kiriting.'); return; }
-        const rawBook={
-          id:`custom-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,
-          title:String(data.get('title')||'').trim(), author:String(data.get('author')||'').trim() || 'Mustaqil muallif',
-          category:String(data.get('category')||'').trim() || 'Mustaqil matn', minutes:Number(data.get('minutes')||7),
-          tags:String(data.get('tags')||'').split(',').map(t=>t.trim()).filter(Boolean),
-          focus:['low','curious','deep'], color:palette[books.length % palette.length],
-          summary:String(data.get('summary')||'').trim(), question:String(data.get('question')||'').trim() || 'Bu matndan qanday bitta fikrni olib qolasiz?',
-          sourceUrl:source, sourceLabel:'Siz qo‘shgan manbani ochish', sourceType:'Foydalanuvchi qo‘shgan havola', chapters
-        };
-        const book=normalizeBook(rawBook);
-        if (!book) { toast('Kitob ma’lumotlarini tekshirib qayta urinib ko‘ring.'); return; }
-        const custom=safeRead(KEYS.custom,[]); const list=Array.isArray(custom)?custom:[];
-        list.push(book);
-        if (!safeWrite(KEYS.custom,list)) return;
-        books=loadBooks(); activeCategory='Barchasi'; activeTag='';
-        document.getElementById('searchInput').value=''; renderAll(); hideOverlay('addOverlay');
-        toast('Matningiz kutubxonaga qo‘shildi. Endi 3 daqiqadan boshlashingiz mumkin.');
-      } catch (error) {
-        toast('Matnni saqlashda xatolik yuz berdi. Maydonlarni qayta tekshiring.');
-      } finally {
-        submitLocked=false; submit.disabled=false;
-      }
-    }
-
-    // Theme preferences
-    function applyTheme(theme) {
-      const dark=theme==='dark'; document.body.classList.toggle('dark',dark);
-      document.getElementById('themeToggle').textContent=dark?'☼':'◐';
-      document.getElementById('themeToggle').setAttribute('aria-label',dark?'Yorug‘ mavzuni yoqish':'Qorong‘i mavzuni yoqish');
-      safeWrite(KEYS.theme,dark?'dark':'light');
-    }
-
-    // Hash-based multi-view navigation: only one workspace is visible at a time.
-    const VALID_VIEWS = ['match','barriers','library','about'];
-    function currentViewFromHash() {
-      const raw = String(window.location.hash || '').slice(1);
-      const alias = raw === 'home' ? 'match' : (raw === 'about-zarra' ? 'about' : raw);
-      return VALID_VIEWS.includes(alias) ? alias : 'match';
-    }
-    function activateView(view, updateHistory=true) {
-      const active = VALID_VIEWS.includes(view) ? view : 'match';
-      document.querySelectorAll('.view-panel').forEach(panel=>panel.classList.toggle('active', panel.id === active));
-      document.querySelectorAll('[data-view-link]').forEach(link=>{
-        const selected = link.dataset.viewLink === active;
-        link.classList.toggle('active', selected);
-        if (selected) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
-      });
-      if (updateHistory && window.location.hash !== `#${active}`) history.pushState({view:active},'',`#${active}`);
-      window.scrollTo({top:0, behavior:'auto'});
-    }
-    document.querySelectorAll('[data-view-link]').forEach(link=>link.addEventListener('click', event=>{
-      event.preventDefault(); activateView(link.dataset.viewLink, true);
-    }));
-    window.addEventListener('popstate', ()=>activateView(currentViewFromHash(), false));
-    window.addEventListener('hashchange', ()=>activateView(currentViewFromHash(), false));
-
-    // Event delegation keeps newly rendered controls functional.
-    document.addEventListener('click', event=>{
-      const target=event.target.closest('button, [data-close]');
-      if (!target) return;
-      if (target.dataset.close) { hideOverlay(target.dataset.close); return; }
-      if (target.dataset.time) { chosenTime=target.dataset.time; updateChoiceStates(); return; }
-      if (target.dataset.focus) { chosenFocus=target.dataset.focus; updateChoiceStates(); return; }
-      if (target.id==='findMatch') { renderMatches(); return; }
-      if (target.dataset.start) { const id=target.dataset.start; hideOverlay('detailOverlay'); openReader(id); return; }
-      if (target.dataset.detail) { openDetail(target.dataset.detail); return; }
-      if (target.dataset.category) { activeCategory=target.dataset.category; activeTag=''; renderFilters(); renderLibrary(); return; }
-      if (target.dataset.tag) { activeTag=activeTag===target.dataset.tag?'':target.dataset.tag; renderFilters(); renderLibrary(); return; }
-      if (target.dataset.libraryView) { setLibraryView(target.dataset.libraryView); return; }
-      if (target.dataset.barrier) { logBarrier(target.dataset.barrier); return; }
-      if (target.id==='tryStrategy') { markStrategyTried(); return; }
-      if (target.id==='openAdd' || target.id==='libraryAdd') { openAddDialog(); return; }
-      if (target.id==='themeToggle') { applyTheme(document.body.classList.contains('dark')?'light':'dark'); return; }
-      if (target.id==='readerBack' || target.id==='readerCloseBottom') { closeReader(); return; }
-      if (target.id==='fontDown') { changeFont(-1); return; }
-      if (target.id==='fontUp') { changeFont(1); return; }
-      if (target.dataset.readerTheme) { readerTheme=target.dataset.readerTheme; setReaderPrefs(); return; }
-      if (target.dataset.focusTimer) { startFocusTimer(Number(target.dataset.focusTimer)); return; }
-      if (target.id==='focusStop') { closeFocusTimer(true); return; }
-      if (target.id==='prevChapter') { changeChapter(-1); return; }
-      if (target.id==='nextChapter') { changeChapter(1); return; }
-    });
-    document.getElementById('addBookForm').addEventListener('submit', saveNewBook);
-    document.getElementById('searchInput').addEventListener('input', renderLibrary);
-    document.getElementById('readerScroll').addEventListener('scroll', ()=>updateReaderProgress(true), {passive:true});
-    document.addEventListener('submit', event=>{
-      if (event.target && event.target.id==='reflectionForm') { event.preventDefault(); saveReflection(event.target); }
-    });
-    document.querySelectorAll('.overlay').forEach(overlay=>overlay.addEventListener('click', event=>{
-      if (event.target===overlay && overlay.id!=='readerOverlay') hideOverlay(overlay.id);
-    }));
-    document.addEventListener('keydown', event=>{
-      if (event.key==='Escape') {
-        const open=document.querySelector('.overlay.open');
-        if (open && open.id==='readerOverlay') closeReader();
-        else if (open) hideOverlay(open.id);
-      }
-    });
-
-    // Initialize safely from local preferences.
-    const savedTheme=safeRead(KEYS.theme,'light'); applyTheme(savedTheme==='dark'?'dark':'light');
-    const savedReader=safeRead(KEYS.reader,{});
-    readerTheme=['light','sepia','dark'].includes(savedReader.theme)?savedReader.theme:'light';
-    readerFont=Math.min(25,Math.max(16,Number(savedReader.font)||19));
-    updateChoiceStates(); renderAll(); renderBarriers(); renderMatches();
-    const initialView = currentViewFromHash();
-    if (window.location.hash !== `#${initialView}`) history.replaceState({view:initialView},'', `#${initialView}`);
-    activateView(initialView, false);
-  </script>
-</body>
-</html>
